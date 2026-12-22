@@ -1,8 +1,8 @@
 # EBV–MS systems bioinformatics: network analysis workflow
 
-Analyses, figures and tables for the article **"Systems Bioinformatics Investigation of
+Analyses, figures and tables for the article **_"Systems Bioinformatics Investigation of
 the EBV–MS Axis: Integrative Network Analysis of Epstein–Barr Virus and Multiple
-Sclerosis Subtypes"**.
+Sclerosis Subtypes"_**.
 
 Multiple sclerosis (MS) is a complex neuroinflammatory disease with both autoimmune and
 neurodegenerative components, for which viral exposures — particularly Epstein–Barr virus
