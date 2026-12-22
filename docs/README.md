@@ -168,12 +168,6 @@ If you use this code or data, please cite the article and this repository:
 
 See `CITATION.cff` for machine-readable metadata.
 
-## Licence
-
-Code in this repository is released under [choose a licence — MIT and GPL-3.0 are the
-usual choices for research code]. The input datasets keep the licences of their original
-providers; see `THIRD_PARTY_DATA.md`.
-
 ## Contact
 
 George M. Spyrou — georges@cing.ac.cy
