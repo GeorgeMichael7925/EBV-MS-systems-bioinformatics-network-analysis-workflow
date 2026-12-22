@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+title: "EBV-MS systems bioinformatics: network analysis workflow"
+message: "If you use this software, please cite both the software and the article."
+type: software
+authors:
+  - family-names: Michael
+    given-names: George
+    affiliation: "Bioinformatics Department, The Cyprus Institute of Neurology & Genetics, Nicosia, Cyprus"
+  - family-names: Afxenti
+    given-names: Sotiroula
+    affiliation: "Bioinformatics Department, The Cyprus Institute of Neurology & Genetics, Nicosia, Cyprus"
+  - family-names: "Torres Cleuren"
+    given-names: "Yamila N."
+    affiliation: "Department of Clinical Medicine, University of Bergen, Bergen, Norway"
+  - family-names: Torkildsen
+    given-names: "Øivind"
+    affiliation: "Department of Neurology, Neuro-SysMed, Haukeland University Hospital, Bergen, Norway"
+  - family-names: Spyrou
+    given-names: "George M."
+    affiliation: "Bioinformatics Department, The Cyprus Institute of Neurology & Genetics, Nicosia, Cyprus"
+    email: georges@cing.ac.cy
+repository-code: "https://github.com/<user>/EBV-MS-systems-bioinformatics-network-analysis-workflow"
+license: MIT
+preferred-citation:
+  type: article
+  title: "Systems Bioinformatics Investigation of the EBV-MS Axis: Integrative Network Analysis of Epstein-Barr Virus and Multiple Sclerosis Subtypes"
+  authors:
+    - family-names: Michael
+      given-names: George
+    - family-names: Afxenti
+      given-names: Sotiroula
+    - family-names: "Torres Cleuren"
+      given-names: "Yamila N."
+    - family-names: Torkildsen
+      given-names: "Øivind"
+    - family-names: Spyrou
+      given-names: "George M."
+  journal: "<journal>"
+  year: <year>
+  doi: "<doi>"
