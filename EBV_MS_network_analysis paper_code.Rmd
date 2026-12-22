@@ -1,0 +1,2292 @@
+---
+title: "EBV–MS systems bioinformatics: network analysis workflow"
+subtitle: "Disease–disease, virus–virus and integrated networks and functional enrichment"
+date: "`r format(Sys.time(), '%d %B %Y')`"
+params:
+  data_dir: "."
+  annotation_cache: ""
+  hgnc_reference: ""
+  ensembl_host: "https://e116.ensembl.org"
+  category_column: ""
+  run_enrichment: true
+  enrichment_top_n: 10
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    toc_depth: 3
+    number_sections: true
+    code_folding: show
+---
+
+# About this notebook {-}
+
+This notebook contains the analyses, figures and tables of the article *Systems
+Bioinformatics Investigation of the EBV–MS Axis: Integrative Network Analysis of
+Epstein–Barr Virus and Multiple Sclerosis Subtypes*.
+
+**How to run.** Put the four input files in one folder and knit, for example:
+
+```r
+rmarkdown::render("EBV_MS_network_analysis.Rmd",
+                  params = list(data_dir = "path/to/data",
+                                annotation_cache = "path/to/results/archive/uniprot_to_hgnc_biomart.csv",
+                                hgnc_reference = "path/to/results/archive/hgnc_complete_set.tsv.gz"))
+```
+
+| Input file | Content |
+|---|---|
+| `human_disease_stacked11082025.tsv` | DISEASES (JensenLab) gene–disease associations |
+| `mondo_filtered_diseases_bottom_level.csv` | Bottom-level autoimmune and neurodegenerative diseases from MONDO, with DOIDs |
+| `df_DO_not_MONDO.csv` | Additional Disease Ontology diseases that are not in MONDO |
+| `matched_with_all_phi14082025_1.tsv` | Merged PHISTO + VirHostNet herpesvirus–human protein–protein interactions |
+
+**Parameters** (YAML header):
+
+- `data_dir`: folder with the four input files.
+- `results_dir`: output folder; defaults to `<data_dir>/results`.
+- `annotation_cache`: optional archived UniProt→HGNC mapping, so that the virus annotation does not depend on the current Ensembl release. Use `archive/uniprot_to_hgnc_biomart.csv` or `archive/virus_annotation_baseline.rds` written by a previous run.
+- `hgnc_reference`: archived HGNC complete set (`archive/hgnc_complete_set.tsv.gz` written by a previous run). It resolves gene symbols that HGNChelper cannot resolve, checks virus gene symbols against the genes HGNC links to their UniProt accessions, and ranks the genes when BioMart maps one accession to several. Leave empty to download the current set from HGNC; set it to reproduce a run exactly.
+- `ensembl_host`: Ensembl site queried with BioMart for the UniProt→HGNC mapping. Since July 2026 www.ensembl.org runs the new Ensembl platform, which has no BioMart, and the Asia and US East mirrors are retired. BioMart is frozen at release 116 and stays on Ensembl's archive servers. The default, `https://e116.ensembl.org`, is the host Ensembl recommends for it, and it fixes the release used. If release 116 has service problems, Ensembl recommends `https://e115.ensembl.org`. Hosts of the form `https://<month><year>.archive.ensembl.org` also work, but older biomaRt versions first download Ensembl's archive list for them.
+- `category_column`: column of the MONDO/DO lists that holds the autoimmune / neurodegenerative category. Leave empty to detect it automatically.
+- `run_enrichment`: set to `false` to skip the functional enrichment (Figures S1–S3).
+- `enrichment_top_n`: number of terms per database shown in Figures S1–S3 (`Inf` shows all significant terms).
+
+**Network access.** Three steps use online services: the UniProt→HGNC mapping (Ensembl
+BioMart at `ensembl_host`, skipped when `annotation_cache` is set), the HGNC complete set (skipped when
+`hgnc_reference` is set) and KEGG enrichment (KEGG REST API).
+
+**Outputs** (under `results_dir`):
+
+| Folder | Content |
+|---|---|
+| `figures/` | Figures 2–9 and S1–S3 (PNG at 300 dpi and PDF) |
+| `tables/` | Tables 1–5 and supplementary tables (CSV) |
+| `cytoscape/` | Node and edge tables of every network figure, for use in Cytoscape |
+| `enrichment/` | Functional enrichment results, inputs and annotation metadata |
+| `symbol_audit/` | Gene-symbol audit: records renamed, replaced or removed by the HGNC rules, UniProt accessions mapped to several genes, and the sensitivity of the virus network to the annotation rules |
+| `archive/` | Input manifest (MD5), UniProt mapping, HGNC reference, session information, package versions, list of outputs |
+
+# Setup
+
+## Packages, parameters and output folders
+
+```{r setup, message=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = TRUE, warning = TRUE, error = FALSE,
+                      fig.width = 10, fig.height = 8, dpi = 110, fig.align = "center")
+options(dplyr.summarise.inform = FALSE, width = 120)
+
+# Parameters come from the YAML header when knitting. The defaults below are used when
+# chunks are run interactively.
+default_cfg <- list(
+  data_dir = "C:/Users/georgemi/Downloads/milestone1", results_dir = "",
+  annotation_cache = Sys.getenv("EBV_MS_ANNOTATION_CACHE", ""), hgnc_reference = "",
+  ensembl_host = "https://e116.ensembl.org", category_column = "",
+  run_enrichment = TRUE, enrichment_top_n = 10)
+cfg <- utils::modifyList(default_cfg, if (exists("params")) as.list(params) else list())
+cfg$data_dir <- "C:/Users/georgemi/Downloads/milestone1"
+check_packages <- function(pkgs, purpose) {
+  missing <- pkgs[!vapply(pkgs, requireNamespace, logical(1), quietly = TRUE)]
+  if (length(missing)) {
+    stop(sprintf("Missing R packages needed for %s: %s", purpose,
+                 paste(missing, collapse = ", ")), call. = FALSE)
+  }
+  invisible(TRUE)
+}
+check_packages(c("readr", "dplyr", "tibble", "stringr", "Matrix", "igraph", "tidygraph",
+                 "ggraph", "ggplot2", "scales", "UpSetR", "HGNChelper"),
+               "the core workflow")
+
+# Only these three are attached; every other function is called with its package prefix
+# (igraph and AnnotationDbi mask several dplyr/base functions).
+suppressPackageStartupMessages({
+  library(dplyr)
+  library(ggplot2)
+  library(ggraph)
+})
+set.seed(42)
+```
+
+```{r paths}
+data_dir <- normalizePath(cfg$data_dir, mustWork = TRUE)
+results_dir <- if (nzchar(cfg$results_dir)) cfg$results_dir else file.path(data_dir, "results")
+out <- lapply(c(fig = "figures", tab = "tables", cyto = "cytoscape", enr = "enrichment",
+                sym = "symbol_audit", arch = "archive"),
+              function(d) file.path(results_dir, d))
+invisible(lapply(out, dir.create, recursive = TRUE, showWarnings = FALSE))
+
+input_files <- c(diseases     = "human_disease_stacked11082025.tsv",
+                 mondo        = "mondo_filtered_diseases_bottom_level.csv",
+                 do_not_mondo = "df_DO_not_MONDO.csv",
+                 virus_host   = "matched_with_all_phi14082025_1.tsv")
+input_paths <- setNames(file.path(data_dir, input_files), names(input_files))
+if (!all(file.exists(input_paths))) {
+  stop("Input file(s) not found in ", data_dir, ": ",
+       paste(input_files[!file.exists(input_paths)], collapse = ", "), call. = FALSE)
+}
+
+# File identity (size and MD5) of the inputs used for this run.
+input_manifest <- tibble::tibble(Role = names(input_files), File = unname(input_files),
+                                 Bytes = unname(file.size(input_paths)),
+                                 MD5 = unname(tools::md5sum(input_paths)))
+readr::write_csv(input_manifest, file.path(out$arch, "input_manifest.csv"))
+knitr::kable(input_manifest, caption = "Input files")
+```
+
+## Helper functions
+
+```{r helpers}
+# ---- Saving outputs ----------------------------------------------------------------
+save_table <- function(x, name, dir = out$tab) {
+  path <- file.path(dir, paste0(name, ".csv"))
+  readr::write_csv(x, path, na = "")
+  invisible(path)
+}
+# cairo_pdf embeds fonts and handles non-ASCII names; plain pdf() is the fallback.
+use_cairo <- isTRUE(capabilities("cairo"))
+save_plot <- function(plot, name, width, height, dir = out$fig) {
+  ggsave(file.path(dir, paste0(name, ".png")), plot, width = width, height = height,
+         dpi = 300, bg = "white")
+  ggsave(file.path(dir, paste0(name, ".pdf")), plot, width = width, height = height,
+         device = if (use_cairo) grDevices::cairo_pdf else "pdf", bg = "white")
+  invisible(plot)
+}
+save_upset <- function(upset_plot, name, width, height, dir = out$fig) {
+  grDevices::png(file.path(dir, paste0(name, ".png")), width = width, height = height,
+                 units = "in", res = 300)
+  print(upset_plot)
+  grDevices::dev.off()
+  pdf_path <- file.path(dir, paste0(name, ".pdf"))
+  if (use_cairo) grDevices::cairo_pdf(pdf_path, width = width, height = height) else
+    grDevices::pdf(pdf_path, width = width, height = height)
+  print(upset_plot)
+  grDevices::dev.off()
+  invisible(upset_plot)
+}
+export_cytoscape <- function(g, name) {
+  readr::write_csv(igraph::as_data_frame(g, what = "vertices"),
+                   file.path(out$cyto, paste0(name, "_nodes.csv")), na = "")
+  readr::write_csv(igraph::as_data_frame(g, what = "edges"),
+                   file.path(out$cyto, paste0(name, "_edges.csv")), na = "")
+}
+sort_c <- function(x) sort(x, method = "radix")   # locale-independent (C) ordering
+
+# ---- Colours (from the figure legends; checked for colour-vision deficiency) ----------
+cat_colours <- c(Autoimmune = "#F28CB1", Neurodegenerative = "#56B4E9", MS = "#7B2D8E")
+# Okabe-Ito palette, community 2 = green; extra colours cover more than three communities.
+community_colours <- setNames(c("#D55E00", "#009E73", "#0072B2", "#CC79A7", "#E69F00", "#56B4E9",
+                                "#F0E442", "#000000"), 1:8)
+lilac <- "#A678D0"
+```
+
+# HGNC reference for gene symbols
+
+Gene symbols in both data sets follow the same rule. HGNChelper first corrects outdated
+symbols and aliases. A symbol that HGNChelper cannot resolve to one gene is then checked
+against the current HGNC complete set. The record is kept, under the current HGNC symbol,
+when the set points to exactly one gene: the symbol is approved, or it is a previous symbol
+or alias of one gene, or (virus records) HGNC links the record's UniProt accession to one
+gene. Otherwise the record is removed. Virus records are checked even when HGNChelper
+resolves the symbol: when HGNC links the record's UniProt accession to any gene, the gene
+must be one of them. A record that fails this check is treated like an unresolved symbol,
+so it takes the gene HGNC links to the accession when there is exactly one, and is removed
+otherwise. The same set ranks the candidate genes when Ensembl BioMart maps one UniProt
+accession to several genes (see the virus section). The set is downloaded once and
+archived as `archive/hgnc_complete_set.tsv.gz`; set `hgnc_reference` to that file to
+reproduce a run exactly.
+
+```{r hgnc-reference}
+hgnc_url  <- "https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt"
+hgnc_cols <- c("hgnc_id", "symbol", "name", "locus_group", "status", "prev_symbol", "alias_symbol",
+               "uniprot_ids", "date_modified", "ensembl_gene_id")
+load_hgnc_reference <- function(path) {
+  if (!nzchar(path)) {
+    path <- tempfile(fileext = ".txt")
+    old <- options(timeout = max(600, getOption("timeout")))
+    on.exit(options(old), add = TRUE)
+    failed <- function(e) {
+      stop("The HGNC complete set could not be downloaded (", conditionMessage(e), "). Retry, or set ",
+           "params$hgnc_reference to an archived copy (archive/hgnc_complete_set.tsv.gz).", call. = FALSE)
+    }
+    tryCatch(utils::download.file(hgnc_url, path, mode = "wb", quiet = TRUE), error = failed, warning = failed)
+  }
+  ref <- readr::read_tsv(path, col_types = readr::cols(.default = readr::col_character()), progress = FALSE)
+  # ensembl_gene_id is optional: an archive written before it was added lacks it.
+  if (!"ensembl_gene_id" %in% names(ref)) {
+    warning("The HGNC reference has no ensembl_gene_id column, so the Ensembl gene ID criterion of the ",
+            "UniProt mapping is not applied. Leave hgnc_reference empty once to download a set that has it.",
+            call. = FALSE)
+    ref$ensembl_gene_id <- NA_character_
+  }
+  lacking <- base::setdiff(hgnc_cols, names(ref))
+  if (length(lacking)) stop("HGNC reference lacks column(s): ", paste(lacking, collapse = ", "), call. = FALSE)
+  ref[, hgnc_cols]
+}
+hgnc_path <- if (is.null(cfg$hgnc_reference)) "" else cfg$hgnc_reference
+hgnc_ref  <- load_hgnc_reference(hgnc_path)
+if (!nzchar(hgnc_path)) readr::write_tsv(hgnc_ref, file.path(out$arch, "hgnc_complete_set.tsv.gz"), na = "")
+hgnc_source <- sprintf("%s; %s approved genes; latest record change %s",
+                       if (nzchar(hgnc_path)) basename(hgnc_path) else paste("downloaded", format(Sys.Date())),
+                       format(sum(hgnc_ref$status == "Approved", na.rm = TRUE), big.mark = ","),
+                       suppressWarnings(format(max(as.Date(hgnc_ref$date_modified, optional = TRUE),
+                                                   na.rm = TRUE))))
+
+# Lookup tables: approved genes, previous symbols, aliases, UniProt links, readthrough loci.
+build_hgnc_index <- function(ref) {
+  approved <- dplyr::filter(ref, status == "Approved")
+  long <- function(col) {
+    v <- strsplit(dplyr::coalesce(approved[[col]], ""), "|", fixed = TRUE)
+    tibble::tibble(key = toupper(trimws(unlist(v))), gene = rep(approved$symbol, lengths(v))) %>%
+      dplyr::filter(key != "") %>%
+      dplyr::distinct()
+  }
+  keyed <- function(tab) {
+    tab %>%
+      dplyr::group_by(key) %>%
+      dplyr::summarise(genes = paste(sort_c(unique(gene)), collapse = " | "), .groups = "drop")
+  }
+  uniprot <- long("uniprot_ids")
+  ensembl <- long("ensembl_gene_id")
+  list(approved = approved, prev = keyed(long("prev_symbol")), alias = keyed(long("alias_symbol")),
+       uniprot = keyed(uniprot), links = paste(uniprot$key, toupper(uniprot$gene)),
+       ensembl_links = paste(toupper(ensembl$gene), ensembl$key),
+       readthrough = approved$symbol[grepl("readthrough", approved$name, ignore.case = TRUE)])
+}
+hgnc_index <- build_hgnc_index(hgnc_ref)
+
+# Current HGNC gene of a symbol (and, for virus records, of a UniProt accession): the gene
+# HGNC links to the accession when there is exactly one; otherwise the symbol itself when it
+# is approved; otherwise the gene of a previous symbol or alias that belongs to one gene only.
+hgnc_identity <- function(symbol, accession = NA_character_, index = hgnc_index) {
+  n <- length(symbol)
+  find <- function(tab, keys) tab$genes[match(keys, tab$key)]
+  S   <- dplyr::na_if(toupper(trimws(symbol)), "")
+  acc <- dplyr::na_if(toupper(sub("-[0-9]+$", "", trimws(rep_len(accession, n)))), "")
+  approved <- index$approved$symbol[match(S, toupper(index$approved$symbol))]
+  prev  <- find(index$prev, S)
+  alias <- find(index$alias, S)
+  xref  <- find(index$uniprot, acc)
+  single <- function(x) !is.na(x) & !grepl("|", x, fixed = TRUE)
+  approved_in_xref <- vapply(seq_len(n), function(i) {
+    !is.na(approved[i]) && !is.na(xref[i]) && approved[i] %in% strsplit(xref[i], " | ", fixed = TRUE)[[1]]
+  }, logical(1))
+  current <- dplyr::case_when(
+    single(xref) ~ xref,
+    !is.na(approved) & (is.na(xref) | approved_in_xref) ~ approved,
+    is.na(xref) & is.na(approved) & single(prev) ~ prev,
+    is.na(xref) & is.na(approved) & is.na(prev) & single(alias) ~ alias,
+    TRUE ~ NA_character_)
+  tibble::tibble(
+    HGNC_status = dplyr::case_when(is.na(S) ~ "No symbol",
+                                   !is.na(approved) ~ "Approved symbol",
+                                   !is.na(prev) ~ paste("Previous symbol of", prev),
+                                   !is.na(alias) ~ paste("Alias of", alias),
+                                   TRUE ~ "Not in HGNC"),
+    HGNC_genes_for_UniProt = xref,
+    Current_HGNC_gene = current,
+    Current_HGNC_name = index$approved$name[match(current, index$approved$symbol)])
+}
+# Symbols translated to current HGNC symbols; symbols without one stay as they are.
+to_current <- function(sym) {
+  u <- unique(sym)
+  dplyr::coalesce(hgnc_identity(u)$Current_HGNC_gene, u)[match(sym, u)]
+}
+knitr::kable(tibble::tibble(`HGNC reference` = hgnc_source))
+```
+
+# Disease data
+
+DISEASES gene–disease associations are kept for the autoimmune and neurodegenerative
+diseases selected from MONDO and the Disease Ontology (DOID is the common key). They are
+filtered at confidence ≥ 2.5, and gene symbols are standardised with HGNChelper and the
+HGNC reference (see above).
+
+## Load DISEASES and the MONDO/DO disease lists
+
+```{r load-diseases}
+disease_cols <- c("gene_identifier", "gene_name", "disease_identifier", "disease_name",
+                  "z_score", "confidence_score", "url")
+raw_data <- readr::read_tsv(input_paths[["diseases"]], col_names = disease_cols,
+                            col_types = readr::cols(.default = readr::col_character()),
+                            progress = FALSE)
+
+read_disease_list <- function(path) {
+  x <- readr::read_csv(path, col_types = readr::cols(.default = readr::col_character()),
+                       progress = FALSE)
+  if (!"DOID" %in% names(x)) stop(basename(path), " has no 'DOID' column.", call. = FALSE)
+  x
+}
+mondo_data   <- read_disease_list(input_paths[["mondo"]])
+do_not_mondo <- read_disease_list(input_paths[["do_not_mondo"]])
+
+disease_list_summary <- tibble::tibble(
+  File = unname(input_files[c("mondo", "do_not_mondo")]),
+  Rows = c(nrow(mondo_data), nrow(do_not_mondo)),
+  Unique_DOIDs = c(dplyr::n_distinct(mondo_data$DOID), dplyr::n_distinct(do_not_mondo$DOID)),
+  Columns = c(paste(names(mondo_data), collapse = ", "), paste(names(do_not_mondo), collapse = ", ")))
+knitr::kable(disease_list_summary, caption = "Disease lists")
+
+# DOIDs listed more than once (within a list or in both lists), with all their list rows.
+# The join below repeats their DISEASES records; each record is counted once from the
+# confidence step on.
+duplicated_doids <- dplyr::bind_rows(`MONDO list` = mondo_data, `DO list` = do_not_mondo, .id = "List") %>%
+  dplyr::group_by(DOID) %>%
+  dplyr::filter(dplyr::n() > 1) %>%
+  dplyr::ungroup() %>%
+  dplyr::arrange(DOID, List)
+save_table(duplicated_doids, "Supp_duplicated_DOIDs")
+if (nrow(duplicated_doids)) {
+  warning(dplyr::n_distinct(duplicated_doids$DOID), " DOID(s) appear more than once in the disease lists ",
+          "(see Supp_duplicated_DOIDs.csv); each DISEASES record is counted once.")
+  knitr::kable(duplicated_doids, caption = "DOIDs listed more than once")
+}
+
+# DISEASES records for the selected diseases.
+matched_data <- dplyr::bind_rows(
+    dplyr::inner_join(raw_data, mondo_data,   by = c("disease_identifier" = "DOID"), relationship = "many-to-many"),
+  dplyr::inner_join(raw_data, do_not_mondo, by = c("disease_identifier" = "DOID"), relationship = "many-to-many"))
+```
+
+## Disease categories
+
+The category (autoimmune or neurodegenerative) colours Figures 2 and 4. It is taken from
+the column(s) of the disease lists whose values mention "autoimmune" or
+"neurodegenerative", unless `category_column` names the column. The three MS subtypes are
+labelled "MS".
+
+```{r categories}
+classify_category <- function(x) {
+  x <- tolower(as.character(x))
+  dplyr::case_when(grepl("autoimmun", x) ~ "Autoimmune",
+                   grepl("neurodegenerat", x) ~ "Neurodegenerative",
+                   TRUE ~ NA_character_)
+}
+if (nzchar(cfg$category_column)) {
+  if (!cfg$category_column %in% names(matched_data)) {
+    stop("category_column '", cfg$category_column, "' is not a column of the disease lists.",
+         call. = FALSE)
+  }
+  category_columns <- cfg$category_column
+} else {
+  candidate_cols <- base::setdiff(names(matched_data), disease_cols)
+  coverage <- vapply(candidate_cols, function(cl) mean(!is.na(classify_category(matched_data[[cl]]))),
+                     numeric(1))
+  category_columns <- names(sort(coverage[coverage > 0], decreasing = TRUE))
+}
+
+if (length(category_columns)) {
+  row_category <- Reduce(dplyr::coalesce,
+                         lapply(category_columns, function(cl) classify_category(matched_data[[cl]])))
+  disease_category <- tibble::tibble(disease_identifier = matched_data$disease_identifier,
+                                     category = row_category) %>%
+    dplyr::distinct() %>%
+    dplyr::group_by(disease_identifier) %>%
+    dplyr::summarise(category = paste(sort_c(unique(stats::na.omit(category))), collapse = "/"),
+                     .groups = "drop") %>%
+    dplyr::mutate(category = dplyr::na_if(category, ""))
+  message("Disease category taken from column(s): ", paste(category_columns, collapse = ", "))
+} else {
+  warning("No column with autoimmune/neurodegenerative categories was found. ",
+          "Set params$category_column; Figures 2 and 4 will show categories as NA.")
+  disease_category <- tibble::tibble(disease_identifier = unique(matched_data$disease_identifier),
+                                     category = NA_character_)
+}
+
+# For each list row, the column and value that decided its category (the first category
+# column with a recognised value, as in the coalesce above). They document diseases whose
+# category is contradictory, for example a DOID listed in both lists with different
+# categories (checked when the network is built).
+decided_by <- rep(NA_character_, nrow(matched_data))
+for (cl in rev(category_columns)) {
+  recognised <- !is.na(classify_category(matched_data[[cl]]))
+  decided_by[recognised] <- paste0(cl, ": ", matched_data[[cl]][recognised])
+}
+category_values <- tibble::tibble(disease_identifier = matched_data$disease_identifier, value = decided_by) %>%
+  dplyr::filter(!is.na(value)) %>%
+  dplyr::group_by(disease_identifier) %>%
+  dplyr::summarise(Category_values_in_lists = paste(sort_c(unique(value)), collapse = "; "), .groups = "drop")
+```
+
+## Confidence filtering and HGNC symbol standardisation
+
+```{r confidence-hgnc}
+conf_threshold <- 2.5
+# One copy of each DISEASES record (a DOID listed twice joins its records twice).
+matched_records <- matched_data[!duplicated(matched_data[, disease_cols]), ]
+filtered_joined <- matched_records %>%
+  dplyr::mutate(confidence_score = suppressWarnings(as.numeric(confidence_score))) %>%
+  dplyr::filter(confidence_score >= conf_threshold)
+n_records_conf  <- nrow(filtered_joined)
+n_genes_conf    <- dplyr::n_distinct(filtered_joined$gene_name)
+n_diseases_conf <- dplyr::n_distinct(filtered_joined$disease_identifier)
+
+# HGNChelper corrects outdated symbols and aliases. A symbol it cannot resolve to one gene
+# (no suggestion, or several) is checked against the HGNC reference: kept under its current
+# HGNC symbol when it points to exactly one gene, removed otherwise.
+hgnc_disease <- suppressWarnings(
+  HGNChelper::checkGeneSymbols(filtered_joined$gene_name, unmapped.as.na = TRUE))
+sym_in  <- hgnc_disease$x
+sym_out <- hgnc_disease$Suggested.Symbol
+needs_hgnc <- is.na(sym_out) | grepl(" /// ", sym_out, fixed = TRUE)
+sym_final <- sym_out
+sym_final[needs_hgnc] <- hgnc_identity(sym_in[needs_hgnc])$Current_HGNC_gene
+outcome_levels <- c("Unchanged (HGNChelper)", "Updated by HGNChelper", "Resolved through the HGNC reference",
+                    "Removed (no single HGNC gene)")
+symbol_outcome <- dplyr::case_when(!needs_hgnc & sym_in == sym_out ~ outcome_levels[1],
+                                   !needs_hgnc ~ outcome_levels[2],
+                                   !is.na(sym_final) ~ outcome_levels[3],
+                                   TRUE ~ outcome_levels[4])
+disease_symbol_resolution <- tibble::tibble(Outcome = factor(symbol_outcome, levels = outcome_levels),
+                                            Symbol = sym_in) %>%
+  dplyr::group_by(Outcome, .drop = FALSE) %>%
+  dplyr::summarise(Symbols = dplyr::n_distinct(Symbol), Records = dplyr::n(), .groups = "drop")
+save_table(disease_symbol_resolution, "Supp_disease_symbol_resolution")
+
+hgnc_changes_disease <- tibble::tibble(Original_symbol = sym_in, HGNC_symbol = sym_final,
+                                       Outcome = symbol_outcome) %>%
+  dplyr::filter(Outcome != outcome_levels[1]) %>%
+  dplyr::count(Original_symbol, HGNC_symbol, Outcome, name = "Records") %>%
+  dplyr::arrange(match(Outcome, outcome_levels), Original_symbol)
+save_table(hgnc_changes_disease, "Supp_HGNC_symbol_changes_disease_genes")
+
+# Records that needed the HGNC reference, for the gene-symbol audit.
+disease_symbol_issues <- filtered_joined %>%
+  dplyr::mutate(HGNC_suggested = sym_out, Symbol_used = sym_final, Outcome = symbol_outcome) %>%
+  dplyr::filter(needs_hgnc)
+
+filtered_joined <- filtered_joined %>%
+  dplyr::mutate(gene_name_original = gene_name, gene_name = sym_final) %>%
+  dplyr::filter(!is.na(gene_name), gene_name != "")
+
+disease_flow <- tibble::tibble(
+  Step = c("DISEASES records (all diseases)", "Records of the selected MONDO/DO diseases",
+           "Confidence score >= 2.5", "After HGNC standardisation"),
+  Records  = c(nrow(raw_data), nrow(matched_records), n_records_conf, nrow(filtered_joined)),
+  Genes    = c(dplyr::n_distinct(raw_data$gene_name), dplyr::n_distinct(matched_data$gene_name),
+               n_genes_conf, dplyr::n_distinct(filtered_joined$gene_name)),
+  Diseases = c(dplyr::n_distinct(raw_data$disease_identifier),
+               dplyr::n_distinct(matched_data$disease_identifier), n_diseases_conf,
+               dplyr::n_distinct(filtered_joined$disease_identifier)))
+save_table(disease_flow, "Supp_disease_data_flow")
+knitr::kable(disease_flow, caption = "Disease data at each step")
+knitr::kable(disease_symbol_resolution, caption = "Gene-symbol resolution (disease data)")
+knitr::kable(hgnc_changes_disease, caption = "Symbols updated, resolved or removed")
+```
+
+# Disease–disease network (Figure 2, Table 1)
+
+Each disease is represented by its set of genes. Two diseases are linked when they share
+at least one gene; the edge weight is the cosine similarity of their binary gene vectors,
+$\cos(i,j) = |G_i \cap G_j| / \sqrt{|G_i|\,|G_j|}$.
+
+## Gene sets and pairwise cosine similarity
+
+```{r disease-network}
+# MS subtypes are identified by DOID.
+ms_subtypes <- c(RRMS = "DOID:2378", SPMS = "DOID:0050783", PPMS = "DOID:0050784")
+
+disease_names <- filtered_joined %>% dplyr::distinct(disease_identifier, disease_name)
+if (anyDuplicated(disease_names$disease_identifier)) {
+  stop("Some DOIDs have more than one disease name; resolve before building the network.",
+       call. = FALSE)
+}
+# Disease names are display labels of the DOIDs. A name shared by several DOIDs gets its
+# DOID appended, so that name-keyed tables (Figures 8-9, Table 5) never merge two diseases.
+shared_names <- unique(disease_names$disease_name[duplicated(disease_names$disease_name)])
+if (length(shared_names)) {
+  warning(length(shared_names), " disease name(s) are shared by several DOIDs; their DOIDs are appended: ",
+          paste(utils::head(shared_names, 10), collapse = ", "))
+  filtered_joined <- filtered_joined %>%
+    dplyr::mutate(disease_name = ifelse(disease_name %in% shared_names,
+                                        paste0(disease_name, " (", disease_identifier, ")"), disease_name))
+  disease_names <- filtered_joined %>% dplyr::distinct(disease_identifier, disease_name)
+}
+stopifnot(!anyDuplicated(disease_names$disease_name))
+
+gene_sets <- filtered_joined %>%
+  dplyr::group_by(disease_identifier) %>%
+  dplyr::summarise(genes = list(unique(gene_name)), .groups = "drop")
+disease2genes <- setNames(gene_sets$genes, gene_sets$disease_identifier)
+
+disease_nodes <- filtered_joined %>%
+  dplyr::group_by(disease_identifier, disease_name) %>%
+  dplyr::summarise(size = dplyr::n_distinct(gene_name), .groups = "drop") %>%
+  dplyr::left_join(disease_category, by = "disease_identifier") %>%
+  dplyr::mutate(category = ifelse(disease_identifier %in% ms_subtypes, "MS", category))
+stopifnot(identical(disease_nodes$disease_identifier, names(disease2genes)))
+
+if (!all(ms_subtypes %in% disease_nodes$disease_identifier)) {
+  stop("MS subtype DOID(s) missing after filtering: ",
+       paste(ms_subtypes[!ms_subtypes %in% disease_nodes$disease_identifier], collapse = ", "),
+       call. = FALSE)
+}
+ms_labels <- setNames(disease_nodes$disease_name[match(ms_subtypes, disease_nodes$disease_identifier)],
+                      names(ms_subtypes))
+
+# Diseases without a category, or with contradictory categories (for example a DOID listed
+# in both disease lists with different categories). They are counted in the network
+# overview, listed in Supp_disease_category_issues.csv and drawn in grey in Figures 2 and 4.
+category_issues <- disease_nodes %>%
+  dplyr::filter(is.na(category) | !category %in% names(cat_colours)) %>%
+  dplyr::left_join(category_values, by = "disease_identifier") %>%
+  dplyr::transmute(DOID = disease_identifier, Disease = disease_name, Category = category,
+                   Issue = ifelse(is.na(category), "No category", "Conflicting categories"),
+                   Listed_more_than_once = DOID %in% duplicated_doids$DOID, Category_values_in_lists)
+save_table(category_issues, "Supp_disease_category_issues")
+if (nrow(category_issues)) {
+  warning(nrow(category_issues), " disease(s) have no category or conflicting categories ",
+          "(see Supp_disease_category_issues.csv); they are drawn in grey in Figures 2 and 4.")
+}
+# Fill scale of Figures 2 and 4: a conflicting category keeps its combined label (dark grey);
+# diseases without a category are light grey.
+extra_categories <- sort_c(base::setdiff(stats::na.omit(unique(disease_nodes$category)), names(cat_colours)))
+category_fill_scale <- function(present) {
+  lv <- c(names(cat_colours), base::intersect(extra_categories, present))
+  all_colours <- c(cat_colours, stats::setNames(rep("grey55", length(extra_categories)), extra_categories))
+  scale_fill_manual(values = all_colours[lv], limits = lv, name = "Disease category", na.value = "grey80")
+}
+
+# Overlaps of all disease pairs in one sparse matrix product. Pairs are kept in combn()
+# order: the Louvain result depends on vertex and edge order.
+disease_ids   <- names(disease2genes)
+gene_universe <- sort_c(unique(unlist(disease2genes, use.names = FALSE)))
+incidence <- Matrix::sparseMatrix(
+  i = rep(seq_along(disease2genes), lengths(disease2genes)),
+  j = match(unlist(disease2genes, use.names = FALSE), gene_universe),
+  x = 1, dims = c(length(disease_ids), length(gene_universe)))
+overlap_mat <- as.matrix(Matrix::tcrossprod(incidence))
+set_sizes <- unname(lengths(disease2genes))
+upper <- which(upper.tri(overlap_mat), arr.ind = TRUE)
+upper <- upper[order(upper[, 1], upper[, 2]), , drop = FALSE]
+
+disease_pairs <- tibble::tibble(
+  disease1 = disease_ids[upper[, 1]], disease2 = disease_ids[upper[, 2]],
+  overlap  = as.integer(overlap_mat[upper]),
+  size1    = set_sizes[upper[, 1]], size2 = set_sizes[upper[, 2]]) %>%
+  dplyr::mutate(cosine = overlap / sqrt(size1 * size2))
+
+disease_edges <- disease_pairs %>%
+  dplyr::filter(overlap > 0) %>%
+  dplyr::mutate(
+    disease1_name = disease_nodes$disease_name[match(disease1, disease_nodes$disease_identifier)],
+    disease2_name = disease_nodes$disease_name[match(disease2, disease_nodes$disease_identifier)],
+    shared_genes  = unname(mapply(function(a, b) {
+      paste(sort_c(base::intersect(disease2genes[[a]], disease2genes[[b]])), collapse = "; ")
+    }, disease1, disease2)))
+
+g_disease <- igraph::graph_from_data_frame(
+  d = disease_edges %>% dplyr::select(from = disease1, to = disease2, overlap, cosine, shared_genes),
+  vertices = disease_nodes %>% dplyr::transmute(name = disease_identifier, label = disease_name,
+                                                size, category),
+  directed = FALSE)
+igraph::E(g_disease)$weight <- igraph::E(g_disease)$cosine
+stopifnot(igraph::is_simple(g_disease), all(igraph::E(g_disease)$weight > 0))
+
+save_table(disease_edges, "Supp_disease_disease_edges")
+save_table(disease_nodes, "Supp_disease_nodes")
+export_cytoscape(g_disease, "Figure_2_disease_network")
+
+category_counts <- table(factor(disease_nodes$category, levels = c("Neurodegenerative", "Autoimmune", "MS")))
+network_overview <- tibble::tibble(
+  Measure = c("Diseases (nodes)", "Connected diseases", "Isolated diseases (kept as nodes)",
+              "Edges (>= 1 shared gene)", "Neurodegenerative diseases", "Autoimmune diseases", "MS subtypes",
+              "Diseases with conflicting categories", "Diseases without category"),
+  Value = c(igraph::vcount(g_disease), sum(igraph::degree(g_disease) > 0), sum(igraph::degree(g_disease) == 0),
+            igraph::ecount(g_disease), as.numeric(category_counts),
+            sum(category_issues$Issue == "Conflicting categories"), sum(category_issues$Issue == "No category")))
+knitr::kable(network_overview, caption = "Disease-disease network")
+```
+
+## Topology (Table 1)
+
+Degree and the local clustering coefficient use the unweighted topology. Strength and
+eigenvector centrality use the cosine weights. Betweenness is computed unweighted and
+weighted; the weighted version uses 1/cosine as the path length, because igraph reads
+edge weights as distances. All metrics are computed on the complete network, isolated
+nodes included. Ranks are descending, on unrounded values, with ties sharing the minimum
+rank. The weighting of each metric is stated in Table 1 (column `Weighting`) and in
+`Supp_centrality_metric_definitions.csv`, which applies to Table 4 as well.
+
+Betweenness is normalised by (N − 1)(N − 2)/2, where N counts every node, isolated nodes
+included; the virus–virus network (Table 4) is treated the same way. The local clustering
+coefficient is undefined for nodes with fewer than two neighbours and is set to 0 for
+them. Network means are therefore given over all nodes (`Network_mean`) and over
+connected nodes (`Network_mean_connected`). The mean clustering coefficient over the
+nodes where it is defined (degree ≥ 2) is in `Supp_disease_network_summary.csv`.
+
+Eigenvector centrality is undefined outside the leading component of a disconnected
+graph; igraph returns values of about 1e-16 there. These are set to 0 so that they tie
+instead of receiving arbitrary ranks.
+
+```{r centrality}
+centrality_metrics <- c("Degree", "Strength", "Betweenness_weighted", "Betweenness_unweighted",
+                        "Eigenvector", "Clustering")
+compute_centrality <- function(g, zap = 1e-10) {
+  w <- igraph::E(g)$weight
+  stopifnot(all(is.finite(w)), all(w > 0))
+  eig <- igraph::eigen_centrality(g, directed = FALSE, weights = w)$vector
+  eig[abs(eig) < zap] <- 0
+  m <- tibble::tibble(
+    ID          = igraph::V(g)$name,
+    Degree      = as.numeric(igraph::degree(g)),
+    Strength    = as.numeric(igraph::strength(g, weights = w)),
+    Betweenness_weighted   = as.numeric(igraph::betweenness(g, directed = FALSE, weights = 1 / w,
+                                                            normalized = TRUE)),
+    Betweenness_unweighted = as.numeric(igraph::betweenness(g, directed = FALSE, weights = NA,
+                                                            normalized = TRUE)),
+    Eigenvector = as.numeric(eig),
+    Clustering  = as.numeric(igraph::transitivity(g, type = "local", isolates = "zero")))
+  for (mm in centrality_metrics) m[[paste0(mm, "_rank")]] <- dplyr::min_rank(-m[[mm]])
+  m
+}
+
+# Weighting and definition of each metric (Tables 1 and 4).
+metric_definitions <- tibble::tibble(
+  Metric = centrality_metrics,
+  Weighting = c("Unweighted", "Cosine-weighted", "Weighted: edge length = 1/cosine", "Unweighted",
+                "Cosine-weighted", "Unweighted"),
+  Definition = c(
+    "Number of neighbours",
+    "Sum of the cosine similarities of the node's edges",
+    "Share of shortest paths through the node, normalised by (N-1)(N-2)/2; N includes isolated nodes",
+    "Share of shortest paths (counted in edges) through the node, normalised by (N-1)(N-2)/2; N includes isolated nodes",
+    "Leading eigenvector of the cosine-weighted adjacency matrix, scaled to a maximum of 1; 0 outside the leading component",
+    "Share of the node's neighbour pairs that are linked; set to 0 for nodes with fewer than two neighbours"))
+save_table(metric_definitions, "Supp_centrality_metric_definitions")
+
+# Network-level statistics over all nodes and over connected nodes (both networks).
+network_summary <- function(g, metrics) {
+  conn <- metrics$Degree > 0
+  mean_over <- function(x, keep) if (any(keep)) mean(x[keep]) else NA_real_
+  c(Nodes = igraph::vcount(g), Connected_nodes = sum(conn), Isolated_nodes = sum(!conn),
+    Edges = igraph::ecount(g), Components = igraph::components(g)$no, Density = igraph::edge_density(g),
+    Mean_degree = mean(metrics$Degree), Mean_strength = mean(metrics$Strength),
+    Min_strength = min(metrics$Strength), Max_strength = max(metrics$Strength),
+    Mean_degree_connected_nodes = mean_over(metrics$Degree, conn),
+    Mean_strength_connected_nodes = mean_over(metrics$Strength, conn),
+    Mean_clustering = mean(metrics$Clustering),
+    Mean_clustering_connected_nodes = mean_over(metrics$Clustering, conn),
+    Mean_clustering_degree_2_or_more = mean_over(metrics$Clustering, metrics$Degree >= 2),
+    Global_transitivity = igraph::transitivity(g, type = "global"))
+}
+
+disease_metrics <- compute_centrality(g_disease) %>%
+  dplyr::rename(DOID = ID) %>%
+  dplyr::left_join(disease_nodes %>% dplyr::select(DOID = disease_identifier, Disease = disease_name,
+                                                   Category = category, Genes = size), by = "DOID") %>%
+  dplyr::relocate(Disease, Category, Genes, .after = DOID)
+save_table(disease_metrics, "Table_1_full_disease_centrality")
+disease_network_summary <- network_summary(g_disease, disease_metrics)
+save_table(tibble::enframe(disease_network_summary, name = "Statistic", value = "Value"),
+           "Supp_disease_network_summary")
+
+table1_metrics <- c(Strength = "Strength", `Betweenness (weighted)` = "Betweenness_weighted",
+                    Eigenvector = "Eigenvector", `Clustering coefficient` = "Clustering")
+connected_diseases <- disease_metrics$Degree > 0
+table1 <- dplyr::bind_rows(lapply(names(table1_metrics), function(mt) {
+  cl <- table1_metrics[[mt]]
+  ms_rows <- disease_metrics[match(ms_subtypes, disease_metrics$DOID), ]
+  tibble::tibble(Metric = mt, Weighting = metric_definitions$Weighting[match(cl, metric_definitions$Metric)],
+                 MS_subtype = names(ms_subtypes),
+                 Rank = ms_rows[[paste0(cl, "_rank")]], Value = ms_rows[[cl]],
+                 Network_mean = mean(disease_metrics[[cl]]),
+                 Network_mean_connected = mean(disease_metrics[[cl]][connected_diseases]),
+                 Network_min = min(disease_metrics[[cl]]),
+                 Network_max = max(disease_metrics[[cl]]))
+}))
+save_table(table1, "Table_1_MS_subtype_topology")
+knitr::kable(table1 %>% dplyr::mutate(dplyr::across(c(Value, Network_mean, Network_mean_connected, Network_min,
+                                                      Network_max), ~ signif(.x, 3))),
+             caption = paste("Table 1. MS subtypes in the disease-disease network",
+                             "(network means over all diseases and over connected diseases)"))
+knitr::kable(metric_definitions, caption = "Centrality metrics of Tables 1 and 4")
+knitr::kable(tibble::enframe(disease_network_summary, name = "Statistic", value = "Value"), digits = 4,
+             caption = "Disease-disease network (all diseases; isolated nodes included)")
+```
+
+## Figure 2: disease–disease network
+
+Autoimmune diseases pink, neurodegenerative sky blue, MS subtypes purple; node size =
+degree; edge width = cosine similarity. Labels are shown for the MS subtypes and the eight
+best-connected diseases.
+
+```{r figure-2, fig.width=13, fig.height=10}
+igraph::V(g_disease)$degree <- igraph::degree(g_disease)
+hub_ids <- disease_metrics %>%
+  dplyr::filter(!DOID %in% ms_subtypes) %>%
+  dplyr::arrange(dplyr::desc(Degree), DOID) %>%
+  dplyr::slice_head(n = 8) %>%
+  dplyr::pull(DOID)
+igraph::V(g_disease)$plot_label <- ifelse(igraph::V(g_disease)$name %in% c(ms_subtypes, hub_ids),
+                                          igraph::V(g_disease)$label, NA)
+
+set.seed(2)
+fig2 <- ggraph(g_disease, layout = "fr") +
+  geom_edge_link(aes(edge_width = weight), colour = "grey55", alpha = 0.45) +
+  geom_node_point(aes(size = degree, fill = category), shape = 21, colour = "grey25", stroke = 0.3) +
+  geom_node_text(aes(label = plot_label, filter = !is.na(plot_label)), repel = TRUE, size = 2.8,
+                 max.overlaps = Inf, seed = 42, box.padding = 0.4) +
+  scale_edge_width(range = c(0.15, 2), name = "Cosine similarity") +
+  scale_size(range = c(1.2, 7), name = "Degree") +
+  category_fill_scale(igraph::V(g_disease)$category) +
+  guides(fill = guide_legend(override.aes = list(size = 4), order = 1)) +
+  theme_void(base_size = 11) +
+  labs(title = "Disease-disease network of neurodegenerative and autoimmune diseases",
+       subtitle = sprintf("%d diseases, %d edges; edges = shared genes weighted by cosine similarity",
+                          igraph::vcount(g_disease), igraph::ecount(g_disease)))
+save_plot(fig2, "Figure_2_disease_network", width = 13, height = 10)
+fig2
+```
+
+# MS-centred subnetwork (Figures 3–5, Tables 2–3)
+
+The MS subnetwork contains the three MS subtypes, their first-degree neighbours, and
+every edge among these nodes (induced subgraph of the cosine network).
+
+## First-degree neighbours (Figure 4, Table 2)
+
+```{r ms-subnetwork}
+# Neighbours of each subtype, excluding the other MS subtypes.
+ms_neighbors_by_subtype <- lapply(ms_subtypes, function(id) {
+  base::setdiff(igraph::as_ids(igraph::neighbors(g_disease, id)), ms_subtypes)
+})
+ms_neighbors <- base::setdiff(
+  unique(unlist(lapply(unname(ms_subtypes), function(id) igraph::as_ids(igraph::neighbors(g_disease, id))))),
+  ms_subtypes)
+ms_core_ids <- unique(c(unname(ms_subtypes), ms_neighbors))
+g_ms <- igraph::induced_subgraph(g_disease, vids = ms_core_ids)
+igraph::V(g_ms)$node_type <- ifelse(igraph::V(g_ms)$name %in% ms_subtypes, "MS subtype", "Other disease")
+igraph::V(g_ms)$wrapped <- stringr::str_wrap(igraph::V(g_ms)$label, 24)
+
+# Table 2. Subtypes are listed in C-locale order of their full names (PPMS; SPMS; RRMS);
+# diseases connected to more subtypes come first.
+subtype_order <- names(ms_subtypes)[order(ms_labels, method = "radix")]
+table2 <- tibble::tibble(DOID = ms_neighbors) %>%
+  dplyr::mutate(
+    Disease  = disease_nodes$disease_name[match(DOID, disease_nodes$disease_identifier)],
+    Category = disease_nodes$category[match(DOID, disease_nodes$disease_identifier)],
+    MS_subtypes = vapply(DOID, function(id) {
+      paste(subtype_order[vapply(subtype_order, function(s) id %in% ms_neighbors_by_subtype[[s]],
+                                 logical(1))], collapse = ";")
+    }, character(1), USE.NAMES = FALSE),
+    N_subtypes = lengths(strsplit(MS_subtypes, ";", fixed = TRUE))) %>%
+  dplyr::arrange(dplyr::desc(N_subtypes), Disease)
+save_table(table2, "Table_2_diseases_connected_to_MS_subtypes")
+export_cytoscape(g_ms, "Figure_4_MS_subnetwork")
+knitr::kable(table2 %>% dplyr::select(Disease, Category, MS_subtypes),
+             caption = "Table 2. Diseases connected with MS subtypes")
+knitr::kable(tibble::tibble(MS_subtype = names(ms_neighbors_by_subtype),
+                            Neighbouring_diseases = lengths(ms_neighbors_by_subtype)),
+             caption = "First-degree neighbours per MS subtype")
+```
+
+Figure 4: MS subtypes purple, autoimmune diseases pink, neurodegenerative diseases sky
+blue; edge width = cosine similarity.
+
+```{r figure-4, fig.width=12, fig.height=10}
+set.seed(4)
+fig4 <- ggraph(g_ms, layout = "fr") +
+  geom_edge_link(aes(edge_width = weight), colour = "grey50", alpha = 0.4) +
+  geom_node_point(aes(fill = category), shape = 21, size = 6, colour = "grey20", stroke = 0.4) +
+  geom_node_text(aes(label = wrapped, fontface = ifelse(node_type == "MS subtype", "bold", "plain")),
+                 repel = TRUE, size = 3.2, lineheight = 0.9, max.overlaps = Inf, seed = 42,
+                 box.padding = 0.6) +
+  scale_edge_width(range = c(0.2, 2.6), name = "Cosine similarity") +
+  category_fill_scale(igraph::V(g_ms)$category) +
+  theme_void(base_size = 11) +
+  labs(title = "MS subnetwork and first-degree neighbours",
+       subtitle = sprintf("%d MS subtypes and %d neighbouring diseases; %d edges",
+                          length(ms_subtypes), length(ms_neighbors), igraph::ecount(g_ms)))
+save_plot(fig4, "Figure_4_MS_subnetwork", width = 12, height = 10)
+fig4
+```
+
+## Shared and unique neighbours (Figure 5)
+
+```{r figure-5, fig.width=10, fig.height=6.5}
+upset_ms_sets <- setNames(lapply(names(ms_subtypes), function(s) {
+  disease_nodes$disease_name[match(ms_neighbors_by_subtype[[s]], disease_nodes$disease_identifier)]
+}), ms_labels[names(ms_subtypes)])
+fig5 <- UpSetR::upset(
+  UpSetR::fromList(upset_ms_sets), nsets = length(upset_ms_sets), nintersects = NA,
+  order.by = "freq", sets.bar.color = "skyblue3", main.bar.color = "tomato",
+  mainbar.y.label = "Intersection size (shared diseases)", sets.x.label = "Diseases per MS subtype",
+  text.scale = c(1.4, 1.2, 1.2, 1.1, 1.3, 1.3))
+save_upset(fig5, "Figure_5_MS_subtype_neighbour_upset", width = 10, height = 6.5)
+fig5
+```
+
+## Strongest connections (Table 3)
+
+Table 3 lists, for each subtype, the five connected diseases with the highest cosine
+similarity. Ties at the fifth place are kept, because several subtype–disease pairs have
+exactly the same cosine similarity.
+
+```{r table-3}
+ms_pair_edges <- disease_edges %>%
+  dplyr::filter(xor(disease1 %in% ms_subtypes, disease2 %in% ms_subtypes)) %>%
+  dplyr::mutate(ms_id = ifelse(disease1 %in% ms_subtypes, disease1, disease2),
+                other_id = ifelse(disease1 %in% ms_subtypes, disease2, disease1)) %>%
+  dplyr::transmute(MS_subtype = names(ms_subtypes)[match(ms_id, ms_subtypes)],
+                   DOID = other_id,
+                   Disease = disease_nodes$disease_name[match(other_id, disease_nodes$disease_identifier)],
+                   Cosine = cosine, Shared_genes_n = overlap, Shared_genes = shared_genes)
+save_table(ms_pair_edges, "Supp_all_MS_subtype_disease_connections")
+
+table3 <- ms_pair_edges %>%
+  dplyr::group_by(MS_subtype) %>%
+  dplyr::slice_max(Cosine, n = 5, with_ties = TRUE) %>%
+  dplyr::ungroup() %>%
+  dplyr::mutate(MS_subtype = factor(MS_subtype, levels = c("PPMS", "SPMS", "RRMS"))) %>%
+  dplyr::arrange(MS_subtype, dplyr::desc(Cosine), Disease)
+save_table(table3, "Table_3_strongest_MS_subtype_connections")
+knitr::kable(table3 %>% dplyr::mutate(Cosine = round(Cosine, 2)) %>%
+               dplyr::select(MS_subtype, Disease, Cosine, Shared_genes_n, Shared_genes),
+             caption = "Table 3. Strongest disease-MS subtype connections")
+
+# All disease-MS subtype pairs sharing at least three genes.
+pairs_ge3 <- ms_pair_edges %>% dplyr::filter(Shared_genes_n >= 3) %>%
+  dplyr::arrange(Disease, MS_subtype)
+save_table(pairs_ge3, "Supp_MS_subtype_disease_pairs_ge3_shared_genes")
+knitr::kable(pairs_ge3 %>% dplyr::mutate(Cosine = round(Cosine, 3)),
+             caption = "Disease-MS subtype pairs sharing at least three genes")
+```
+
+## Louvain communities (Figure 3)
+
+Louvain (igraph `cluster_louvain`) is run on the MS subnetwork with cosine weights. The
+algorithm visits nodes in random order, so the seed is set immediately before the call.
+The partition can also depend on the igraph version, which is recorded in
+`archive/run_summary.txt`.
+
+```{r louvain, fig.width=13, fig.height=9}
+set.seed(123)
+louvain_ms <- igraph::cluster_louvain(g_ms, weights = igraph::E(g_ms)$weight)
+igraph::V(g_ms)$community <- as.integer(igraph::membership(louvain_ms))
+louvain_k <- length(louvain_ms)
+louvain_q <- igraph::modularity(louvain_ms)
+# The fixed palette covers eight communities; more communities get an extended palette.
+louvain_colours <- if (louvain_k <= length(community_colours)) community_colours else
+  stats::setNames(grDevices::hcl.colors(louvain_k, "Dark 3"), seq_len(louvain_k))
+
+louvain_membership <- tibble::tibble(DOID = igraph::V(g_ms)$name, Disease = igraph::V(g_ms)$label,
+                                     Category = igraph::V(g_ms)$category,
+                                     Community = igraph::V(g_ms)$community) %>%
+  dplyr::arrange(Community, Disease)
+save_table(louvain_membership, "Supp_Louvain_MS_subnetwork_membership")
+knitr::kable(louvain_membership %>% dplyr::group_by(Community) %>%
+               dplyr::summarise(Diseases = paste(Disease, collapse = "; ")),
+             caption = sprintf("Louvain communities (k = %d, modularity = %.3f)", louvain_k, louvain_q))
+
+set.seed(3)
+fig3 <- ggraph(g_ms, layout = "fr") +
+  geom_edge_link(aes(edge_width = weight), colour = "grey60", alpha = 0.45) +
+  geom_node_point(aes(colour = factor(community), shape = node_type, size = size)) +
+  geom_node_text(aes(label = wrapped), repel = TRUE, size = 3, lineheight = 0.9,
+                 max.overlaps = Inf, seed = 42, box.padding = 0.5) +
+  scale_colour_manual(values = louvain_colours, name = "Louvain community") +
+  scale_shape_manual(values = c(`MS subtype` = 16, `Other disease` = 17), name = "Node type") +
+  scale_size(range = c(2.5, 9), name = "Genes (n)") +
+  scale_edge_width(range = c(0.2, 2.4), name = "Cosine similarity") +
+  guides(colour = guide_legend(override.aes = list(size = 4), order = 1),
+         shape = guide_legend(override.aes = list(size = 4), order = 2)) +
+  theme_void(base_size = 11) +
+  labs(title = sprintf("MS subnetwork: Louvain communities (k = %d, modularity = %.3f)",
+                       louvain_k, louvain_q),
+       subtitle = "Edge width = cosine similarity; circles = MS subtypes, triangles = other diseases")
+save_plot(fig3, "Figure_3_Louvain_MS_subnetwork", width = 13, height = 9)
+fig3
+```
+
+# Virus–host data and virus–virus network (Figures 6–7, Table 4)
+
+Human interaction partners are mapped from UniProt accessions to HGNC symbols with
+Ensembl BioMart, then standardised with HGNChelper. When BioMart maps an accession to
+several genes, the candidates are ranked by the evidence that links them to the accession:
+a valid HGNC symbol, then the gene that HGNC links to the accession, the reviewed
+(Swiss-Prot) cross-reference, an Ensembl gene ID that matches HGNC, a gene that is not a
+readthrough locus, and finally a row with both a symbol and an Ensembl gene ID. Genes still
+tied after all criteria are not chosen alphabetically by default. When HGNC links the
+accession to every tied gene, the accession is a single UniProtKB entry (one protein
+sequence) assigned to all of them, and the first gene alphabetically is kept; these
+accessions are listed with this evidence in the gene-symbol audit. Otherwise the mapping is
+unresolved, and the record is kept only when HGNC links the accession to exactly one gene.
+When BioMart has no symbol for an accession, the UniProt entry name (for example
+`NFL_HUMAN` → `NFL`) is passed to HGNChelper instead. Every symbol is then checked against
+the genes HGNC links to the record's accession (see "HGNC reference for gene symbols").
+Records without a single HGNC gene are removed. These records are listed in
+`Supp_virus_host_symbol_issues.csv` and examined in the gene-symbol audit section.
+
+## Load and annotate virus–host interactions
+
+```{r virus-load}
+virus_gene_df <- readr::read_tsv(input_paths[["virus_host"]],
+                                 col_types = readr::cols(.default = readr::col_character()),
+                                 progress = FALSE)
+needed_cols <- c("Human_Uniprot_ID", "Human Protein", "Pathogen", "Pathogen_Uniprot_ID")
+if (!all(needed_cols %in% names(virus_gene_df))) {
+  stop("Virus-host file lacks column(s): ",
+       paste(base::setdiff(needed_cols, names(virus_gene_df)), collapse = ", "), call. = FALSE)
+}
+if (anyNA(virus_gene_df$Pathogen)) warning(sum(is.na(virus_gene_df$Pathogen)), " record(s) have no Pathogen name.")
+
+# Since July 2026 www.ensembl.org runs the new Ensembl platform, which has no BioMart, and the
+# Asia and US East mirrors are retired. BioMart is frozen at release 116 on Ensembl's archive
+# servers and is queried there (params$ensembl_host, default https://e116.ensembl.org).
+query_biomart <- function(uniprot_ids, host = "") {
+  check_packages("biomaRt", "the UniProt-to-HGNC mapping (or set params$annotation_cache)")
+  args <- list(biomart = "ensembl", dataset = "hsapiens_gene_ensembl")
+  if (nzchar(host)) args$host <- host
+  mart <- tryCatch(do.call(biomaRt::useEnsembl, args), error = function(e) {
+    stop("Ensembl BioMart is not reachable at ", if (nzchar(host)) host else "www.ensembl.org", " (",
+         conditionMessage(e), "). Retry later, set params$ensembl_host to https://e115.ensembl.org ",
+         "(release 115, Ensembl's fallback), or set params$annotation_cache to an archived mapping ",
+         "(archive/uniprot_to_hgnc_biomart.csv).",
+         call. = FALSE)
+  })
+  # Release of the queried site (listMarts() takes a host in every biomaRt version; listEnsembl() not).
+  release <- tryCatch({
+    lm <- if (nzchar(host)) biomaRt::listMarts(host = host) else biomaRt::listEnsembl()
+    paste(lm$version[lm$biomart %in% c("ENSEMBL_MART_ENSEMBL", "genes")], collapse = "; ")
+  }, error = function(e) NA_character_)
+  fetch <- function(filter) {
+    biomaRt::getBM(attributes = c(filter, "hgnc_symbol", "ensembl_gene_id", "gene_biotype"),
+                   filters = filter, values = uniprot_ids, mart = mart) %>%
+      dplyr::rename(uniprot_id = dplyr::all_of(filter)) %>%
+      dplyr::mutate(dplyr::across(dplyr::everything(), as.character), source = filter)
+  }
+  list(mapping = dplyr::bind_rows(fetch("uniprotswissprot"), fetch("uniprotsptrembl")),
+       release = release)
+}
+
+# Candidate genes of an accession are ranked by the evidence that links them to it
+# (rule = "evidence", the main analysis):
+#  1. the BioMart symbol is a valid HGNC symbol (approved, or a previous symbol or alias of
+#     one gene);
+#  2. HGNC links the accession to that gene;
+#  3. the row comes from the reviewed (Swiss-Prot) cross-reference, then TrEMBL; a missing
+#     source is unknown and comes last;
+#  4. the Ensembl gene ID is the one HGNC gives for the gene;
+#  5. the gene is not a readthrough locus;
+#  6. the row has both a symbol and an Ensembl gene ID.
+# Genes still tied after all six criteria are handled by select_mapping(). Two other orders
+# are used only in the sensitivity analysis: "completeness" (criterion 6 and the source
+# first, the HGNC criteria only for the remaining ties) and "alphabetical" (criterion 6 and
+# the source, then the first symbol alphabetically).
+rank_mapping <- function(mapping, index = hgnc_index, rule = c("evidence", "completeness", "alphabetical")) {
+  rule <- match.arg(rule)
+  mapping <- mapping %>% dplyr::mutate(dplyr::across(dplyr::everything(), as.character))
+  for (cl in c("source", "ensembl_gene_id", "gene_biotype")) if (!cl %in% names(mapping)) mapping[[cl]] <- NA_character_
+  symbols <- unique(stats::na.omit(dplyr::na_if(mapping$hgnc_symbol, "")))
+  current <- stats::setNames(hgnc_identity(symbols, NA_character_, index)$Current_HGNC_gene, symbols)
+  ranked <- mapping %>%
+    dplyr::mutate(hgnc_symbol = dplyr::na_if(hgnc_symbol, ""),
+                  ensembl_gene_id = dplyr::na_if(ensembl_gene_id, ""),
+                  hgnc_current = unname(current[hgnc_symbol]),
+                  hgnc_valid = !is.na(hgnc_current),
+                  hgnc_linked = hgnc_valid &
+                    paste(toupper(sub("-[0-9]+$", "", uniprot_id)), toupper(hgnc_current)) %in% index$links,
+                  source_rank = dplyr::case_when(source == "uniprotswissprot" ~ 1L,
+                                                 source == "uniprotsptrembl" ~ 2L, TRUE ~ 3L),
+                  ensembl_consistent = hgnc_valid & !is.na(ensembl_gene_id) &
+                    paste(toupper(hgnc_current), toupper(ensembl_gene_id)) %in% index$ensembl_links,
+                  not_readthrough = !hgnc_current %in% index$readthrough,
+                  complete = !is.na(hgnc_symbol) & !is.na(ensembl_gene_id),
+                  has_symbol = !is.na(hgnc_symbol), has_ensembl = !is.na(ensembl_gene_id))
+  keys <- switch(rule,
+    evidence     = c("hgnc_valid", "hgnc_linked", "source_rank", "ensembl_consistent", "not_readthrough",
+                     "complete", "has_symbol", "has_ensembl"),
+    completeness = c("complete", "has_symbol", "has_ensembl", "source_rank", "hgnc_linked", "hgnc_valid",
+                     "not_readthrough"),
+    alphabetical = c("complete", "has_symbol", "has_ensembl", "source_rank"))
+  # TRUE sorts before FALSE and source_rank ascending; the remaining ties alphabetically.
+  sort_by <- lapply(keys, function(k) if (k == "source_rank") ranked[[k]] else !ranked[[k]])
+  ranked <- ranked[do.call(base::order, c(list(ranked$uniprot_id), sort_by,
+                                          list(ranked$hgnc_symbol, ranked$ensembl_gene_id, method = "radix"))), ]
+  ranked$rank_key <- do.call(paste, c(unname(as.list(ranked[keys])), sep = "|"))
+  ranked
+}
+
+# One row per accession: the first ranked row. With classify_ties = TRUE (main analysis), genes
+# still tied with it on every criterion are listed in Tied_genes. When HGNC links the accession
+# to every tied gene, the accession is one UniProtKB entry, that is one protein sequence,
+# assigned to all of them, and the first gene alphabetically is kept (Mapping_tie =
+# "Identical protein"). Otherwise the tie is "Unresolved", and the record is kept only when
+# HGNC links the accession to exactly one gene (resolve_with_hgnc()).
+select_mapping <- function(ranked, classify_ties = TRUE) {
+  ranked %>%
+    dplyr::group_by(uniprot_id) %>%
+    dplyr::summarise(Tied_genes = paste(sort_c(unique(stats::na.omit(hgnc_symbol[rank_key == rank_key[1]]))),
+                                        collapse = "; "),
+                     n_tied = dplyr::n_distinct(hgnc_symbol[rank_key == rank_key[1]], na.rm = TRUE),
+                     linked = hgnc_linked[1], symbol_1 = hgnc_symbol[1], ensembl_1 = ensembl_gene_id[1],
+                     biotype_1 = gene_biotype[1], .groups = "drop") %>%
+    dplyr::transmute(uniprot_id, hgnc_symbol = symbol_1, ensembl_gene_id = ensembl_1, gene_biotype = biotype_1,
+                     Mapping_tie = dplyr::case_when(!classify_ties | n_tied < 2 ~ NA_character_,
+                                                    linked ~ "Identical protein", TRUE ~ "Unresolved"),
+                     Tied_genes = dplyr::if_else(is.na(Mapping_tie), NA_character_, Tied_genes))
+}
+
+# One gene per record. A single HGNChelper suggestion is used when it is one of the genes HGNC
+# links to the record's UniProt accession (as given or as its current HGNC symbol), or when HGNC
+# links the accession to no gene. Every other record takes the gene the HGNC reference points
+# to: the gene HGNC links to the accession when there is exactly one, otherwise the record's
+# symbol when it is approved and consistent with the links (hgnc_identity()). Without one, the
+# record is removed (HGNC_symbol_final = NA). These are records without a symbol, symbols
+# HGNChelper cannot resolve to one gene, unresolved multi-gene mappings (resolved through the
+# accession only) and, with check_accession = TRUE, suggestions that conflict with the
+# accession link.
+resolve_with_hgnc <- function(annot, index = hgnc_index, check_accession = TRUE) {
+  n <- nrow(annot)
+  for (cl in c("Mapping_tie", "Tied_genes")) if (!cl %in% names(annot)) annot[[cl]] <- NA_character_
+  sugg <- annot$HGNC_suggested
+  unresolved_tie <- annot$Mapping_tie %in% "Unresolved"
+  single <- !is.na(sugg) & !grepl(" /// ", sugg, fixed = TRUE) & !unresolved_tie
+  linked_genes <- hgnc_identity(rep(NA_character_, n), annot$Human_Uniprot_ID, index)$HGNC_genes_for_UniProt
+  conflict <- rep(FALSE, n)
+  if (check_accession) {
+    chk <- which(single & !is.na(linked_genes))
+    sugg_now <- hgnc_identity(sugg[chk], NA_character_, index)$Current_HGNC_gene
+    agrees <- vapply(seq_along(chk), function(k) {
+      g <- strsplit(linked_genes[chk[k]], " | ", fixed = TRUE)[[1]]
+      sugg[chk[k]] %in% g || (!is.na(sugg_now[k]) && sugg_now[k] %in% g)
+    }, logical(1))
+    conflict[chk] <- !agrees
+  }
+  via_hgnc <- !single | conflict
+  ids <- hgnc_identity(ifelse(unresolved_tie, NA_character_, annot$symbol_for_cleanup)[via_hgnc],
+                       annot$Human_Uniprot_ID[via_hgnc], index)
+  annot$HGNC_genes_for_UniProt <- linked_genes
+  annot$Needs_HGNC <- via_hgnc
+  annot$Symbol_issue <- dplyr::case_when(
+    !via_hgnc ~ NA_character_,
+    unresolved_tie ~ "Unresolved multi-gene mapping",
+    is.na(annot$symbol_for_cleanup) | annot$symbol_for_cleanup == "" ~ "No symbol",
+    is.na(sugg) ~ "Not resolved by HGNChelper",
+    grepl(" /// ", sugg, fixed = TRUE) ~ "Several HGNChelper suggestions",
+    TRUE ~ "Conflicts with the HGNC accession link")
+  annot$HGNC_symbol_final <- ifelse(via_hgnc, NA_character_, sugg)
+  annot$HGNC_symbol_final[via_hgnc] <- ids$Current_HGNC_gene
+  annot$Symbol_resolution <- "HGNChelper"
+  annot$Symbol_resolution[via_hgnc] <- ifelse(is.na(ids$Current_HGNC_gene), "Removed (no single HGNC gene)",
+                                              "Resolved through the HGNC reference")
+  annot
+}
+
+# rule, hgnc_rules and check_accession differ from the defaults only in the sensitivity analysis.
+annotate_virus_records <- function(virus_df, mapping, index = hgnc_index, rule = "evidence",
+                                   hgnc_rules = TRUE, check_accession = TRUE) {
+  best <- select_mapping(rank_mapping(mapping, index, rule), classify_ties = rule == "evidence")
+  annot <- virus_df %>%
+    dplyr::left_join(best, by = c("Human_Uniprot_ID" = "uniprot_id")) %>%
+    dplyr::mutate(entryname_symbol_guess = stringr::str_remove(`Human Protein`, "_HUMAN$"),
+                  symbol_for_cleanup = ifelse(is.na(hgnc_symbol) | hgnc_symbol == "",
+                                              entryname_symbol_guess, hgnc_symbol))
+  # HGNChelper once per distinct symbol.
+  u <- unique(annot$symbol_for_cleanup)
+  chk <- suppressWarnings(HGNChelper::checkGeneSymbols(u, unmapped.as.na = TRUE))
+  i <- match(annot$symbol_for_cleanup, u)
+  annot <- dplyr::mutate(annot, HGNC_suggested = chk$Suggested.Symbol[i], HGNC_final_approved = chk$Approved[i])
+  if (hgnc_rules) return(resolve_with_hgnc(annot, index, check_accession))
+  # Earlier handling (sensitivity analysis only): HGNChelper alone, unresolved symbols unchanged.
+  dplyr::mutate(annot, HGNC_symbol_final = dplyr::coalesce(HGNC_suggested, symbol_for_cleanup))
+}
+
+cache <- cfg$annotation_cache
+uniprot_ids <- virus_gene_df %>%
+  dplyr::filter(!is.na(Human_Uniprot_ID), Human_Uniprot_ID != "") %>%
+  dplyr::distinct(Human_Uniprot_ID) %>%
+  dplyr::pull()
+ensembl_release <- "not queried (archived mapping used)"
+if (nzchar(cache) && grepl("\\.rds$", cache, ignore.case = TRUE)) {
+  # Archived annotated table from a previous run, for exactly these input rows.
+  virus_gene_annot_baseline <- readRDS(cache)
+  same_rows <- identical(as.data.frame(virus_gene_annot_baseline[, names(virus_gene_df)]),
+                         as.data.frame(virus_gene_df))
+  if (!same_rows) stop("annotation_cache does not correspond to the virus-host input file.", call. = FALSE)
+  if (!"HGNC_suggested" %in% names(virus_gene_annot_baseline)) {
+    virus_gene_annot_baseline$HGNC_suggested <- suppressWarnings(HGNChelper::checkGeneSymbols(
+      virus_gene_annot_baseline$symbol_for_cleanup, unmapped.as.na = TRUE))$Suggested.Symbol
+  }
+    virus_gene_annot_baseline <- resolve_with_hgnc(virus_gene_annot_baseline)
+  warning("annotation_cache is an annotated table: the tie-break between genes of one UniProt accession ",
+          "cannot be re-applied. Use archive/uniprot_to_hgnc_biomart.csv to apply it.")
+  annotation_source <- paste("archived annotated table:", basename(cache))
+} else {
+  if (nzchar(cache)) {
+    uniprot_mapping <- readr::read_csv(cache, col_types = readr::cols(.default = readr::col_character()))
+    annotation_source <- paste("archived UniProt mapping:", basename(cache))
+  } else {
+    bm <- query_biomart(uniprot_ids, cfg$ensembl_host)
+    uniprot_mapping <- bm$mapping
+    ensembl_release <- bm$release
+    annotation_source <- paste("Ensembl BioMart query:",
+                               if (nzchar(cfg$ensembl_host)) cfg$ensembl_host else "www.ensembl.org")
+  }
+  save_table(uniprot_mapping, "uniprot_to_hgnc_biomart", dir = out$arch)
+  virus_gene_annot_baseline <- annotate_virus_records(virus_gene_df, uniprot_mapping)
+}
+saveRDS(virus_gene_annot_baseline, file.path(out$arch, "virus_annotation_baseline.rds"))
+message("Virus annotation source: ", annotation_source, " (Ensembl release: ", ensembl_release, ")")
+```
+
+## SMS accession correction
+
+UniProt P52788 (SPSY_HUMAN, spermine synthase) is not mapped by BioMart, and its entry
+name `SPSY` is not an HGNC symbol. The record is assigned its approved symbol, *SMS*,
+before any network is built. The HGNC reference usually resolves this accession too; the
+explicit correction keeps the result independent of it.
+
+```{r sms-correction}
+correction_uniprot <- "P52788"
+stopifnot(any(virus_gene_annot_baseline$Human_Uniprot_ID == correction_uniprot &
+                virus_gene_annot_baseline$Pathogen_Uniprot_ID == "Q6SWD3", na.rm = TRUE))
+is_corrected_row <- virus_gene_annot_baseline$Human_Uniprot_ID %in% correction_uniprot
+virus_gene_annot <- virus_gene_annot_baseline %>%
+  dplyr::mutate(HGNC_symbol_final = ifelse(is_corrected_row, "SMS", HGNC_symbol_final),
+                HGNC_final_approved = ifelse(is_corrected_row, TRUE, HGNC_final_approved),
+                Symbol_resolution = ifelse(is_corrected_row, "Manual correction (SMS)", Symbol_resolution))
+annotation_correction_log <- tibble::tibble(
+  Human_UniProt = correction_uniprot, Human_protein_entry = "SPSY_HUMAN",
+  Previous_symbol = paste(unique(virus_gene_annot_baseline$HGNC_symbol_final[is_corrected_row]), collapse = "; "),
+  Corrected_symbol = "SMS", Records_corrected = sum(is_corrected_row),
+  Viral_entities = paste(unique(virus_gene_annot_baseline$Pathogen[is_corrected_row]), collapse = "; "),
+  Viral_UniProt = paste(unique(virus_gene_annot_baseline$Pathogen_Uniprot_ID[is_corrected_row]), collapse = "; "))
+save_table(annotation_correction_log, "Supp_annotation_correction_log")
+knitr::kable(annotation_correction_log)
+
+make_virus_gene_pairs <- function(annot) {
+  annot %>%
+    dplyr::filter(!is.na(HGNC_symbol_final), HGNC_symbol_final != "") %>%
+    dplyr::distinct(virus = Pathogen, gene = HGNC_symbol_final)
+}
+virus_gene_pairs          <- make_virus_gene_pairs(virus_gene_annot)
+virus_gene_pairs_baseline <- make_virus_gene_pairs(virus_gene_annot_baseline)
+pairs_removed <- dplyr::anti_join(virus_gene_pairs_baseline, virus_gene_pairs, by = c("virus", "gene"))
+pairs_added   <- dplyr::anti_join(virus_gene_pairs, virus_gene_pairs_baseline, by = c("virus", "gene"))
+save_table(virus_gene_pairs, "Supp_virus_gene_pairs")
+
+# Records that needed the HGNC reference (see resolve_with_hgnc()), and what happened to them.
+needs_hgnc_virus <- virus_gene_annot$Needs_HGNC & !is_corrected_row
+no_symbol  <- is.na(virus_gene_annot$symbol_for_cleanup) | virus_gene_annot$symbol_for_cleanup == ""
+from_biomart <- !is.na(virus_gene_annot$hgnc_symbol) & virus_gene_annot$hgnc_symbol != ""
+virus_outcome <- dplyr::case_when(
+  is_corrected_row ~ "Manual correction (SMS)",
+  !virus_gene_annot$Needs_HGNC & virus_gene_annot$symbol_for_cleanup == virus_gene_annot$HGNC_suggested ~ outcome_levels[1],
+  !virus_gene_annot$Needs_HGNC ~ outcome_levels[2],
+  !is.na(virus_gene_annot$HGNC_symbol_final) ~ outcome_levels[3],
+  TRUE ~ outcome_levels[4])
+virus_symbol_issues <- virus_gene_annot %>%
+  dplyr::mutate(Issue = Symbol_issue,
+                Symbol_source = dplyr::case_when(no_symbol ~ "None",
+                                                 from_biomart ~ "Ensembl BioMart",
+                                                 TRUE ~ "UniProt entry name")) %>%
+  dplyr::filter(needs_hgnc_virus) %>%
+  dplyr::select(Issue, Symbol_source, Outcome = Symbol_resolution, Pathogen, Pathogen_Uniprot_ID,
+                Human_Uniprot_ID, `Human Protein`, hgnc_symbol, Tied_genes, symbol_for_cleanup, HGNC_suggested,
+                HGNC_symbol_final)
+save_table(virus_symbol_issues, "Supp_virus_host_symbol_issues")
+
+virus_symbol_resolution <- tibble::tibble(
+  Outcome = factor(virus_outcome, levels = c(outcome_levels, "Manual correction (SMS)")),
+  Identifier = dplyr::coalesce(virus_gene_annot$symbol_for_cleanup, virus_gene_annot$Human_Uniprot_ID)) %>%
+  dplyr::group_by(Outcome, .drop = FALSE) %>%
+  dplyr::summarise(Symbols = dplyr::n_distinct(Identifier), Records = dplyr::n(), .groups = "drop")
+save_table(virus_symbol_resolution, "Supp_virus_symbol_resolution")
+
+virus_flow <- tibble::tibble(
+  Measure = c("Virus-host interaction records", "Viral entities in the records",
+              "Records resolved through the HGNC reference", "Records removed (no single HGNC gene)",
+              "Removed records without any symbol",
+              "Records of accessions mapped to several genes without HGNC evidence",
+              "Records whose HGNChelper symbol conflicts with the HGNC accession link",
+              "Viral entities with at least one host gene",
+              "Unique human host genes", "Unique virus-gene pairs",
+              "Virus-gene pairs removed / added by the SMS correction"),
+  Value = c(format(nrow(virus_gene_annot)), format(dplyr::n_distinct(virus_gene_annot$Pathogen)),
+            format(sum(virus_outcome == outcome_levels[3])), format(sum(virus_outcome == outcome_levels[4])),
+            format(sum(no_symbol & virus_outcome == outcome_levels[4])),
+            format(sum(needs_hgnc_virus & virus_gene_annot$Symbol_issue %in% "Unresolved multi-gene mapping")),
+            format(sum(needs_hgnc_virus & virus_gene_annot$Symbol_issue %in% "Conflicts with the HGNC accession link")),
+            format(dplyr::n_distinct(virus_gene_pairs$virus)),
+            format(dplyr::n_distinct(virus_gene_pairs$gene)), format(nrow(virus_gene_pairs)),
+            sprintf("%d / %d", nrow(pairs_removed), nrow(pairs_added))))
+save_table(virus_flow, "Supp_virus_host_data_flow")
+knitr::kable(virus_flow, caption = "Virus-host data after annotation")
+knitr::kable(virus_symbol_resolution, caption = "Gene-symbol resolution (virus data)")
+```
+
+## Virus–virus network and topology (Table 4, Figure 6)
+
+Viruses are linked when they share at least one human host gene; the edge weight is the
+cosine similarity of their host-gene sets. As in the disease–disease network, every entity
+is a node: viral entities that share no host gene with any other virus are kept as
+isolated nodes (degree 0), and they count in all network-level statistics.
+
+```{r virus-network}
+build_vv_edges <- function(pairs) {
+  sizes <- pairs %>% dplyr::count(virus, name = "n_genes")
+  pairs %>%
+    dplyr::inner_join(pairs, by = "gene", relationship = "many-to-many") %>%
+    dplyr::filter(virus.x != virus.y) %>%
+    dplyr::transmute(from = pmin(virus.x, virus.y), to = pmax(virus.x, virus.y), gene) %>%
+    dplyr::distinct(from, to, gene) %>%
+    dplyr::group_by(from, to) %>%
+    dplyr::summarise(shared_genes = dplyr::n(), shared_gene_list = paste(sort_c(gene), collapse = "; "),
+                     .groups = "drop") %>%
+    dplyr::left_join(sizes, by = c("from" = "virus")) %>%
+    dplyr::left_join(sizes, by = c("to" = "virus"), suffix = c("_from", "_to")) %>%
+    dplyr::mutate(cosine = shared_genes / sqrt(n_genes_from * n_genes_to))
+}
+
+vv_edges <- build_vv_edges(virus_gene_pairs)
+virus_sizes <- virus_gene_pairs %>% dplyr::count(virus, name = "n_genes")
+
+connected_viruses <- unique(c(vv_edges$from, vv_edges$to))
+isolated_viruses  <- sort_c(base::setdiff(virus_sizes$virus, connected_viruses))
+# All viral entities are nodes; isolated ones are appended after the connected ones.
+vv_nodes <- tibble::tibble(name = c(connected_viruses, isolated_viruses)) %>%
+  dplyr::left_join(virus_sizes, by = c("name" = "virus")) %>%
+  dplyr::mutate(isolated = name %in% isolated_viruses)
+g_vv <- igraph::graph_from_data_frame(
+  vv_edges %>% dplyr::select(from, to, shared_genes, cosine, shared_gene_list),
+  vertices = vv_nodes, directed = FALSE)
+igraph::E(g_vv)$weight <- igraph::E(g_vv)$cosine
+
+# Host genes of the isolated viral entities (none of them is shared with another virus).
+isolated_virus_genes <- virus_gene_pairs %>%
+  dplyr::filter(virus %in% isolated_viruses) %>%
+  dplyr::group_by(Virus = virus) %>%
+  dplyr::summarise(Host_genes_n = dplyr::n(), Host_genes = paste(sort_c(gene), collapse = "; "),
+                   .groups = "drop")
+save_table(isolated_virus_genes, "Supp_isolated_viral_entities")
+
+
+virus_metrics <- compute_centrality(g_vv) %>%
+  dplyr::rename(Virus = ID) %>%
+  dplyr::left_join(virus_sizes, by = c("Virus" = "virus")) %>%
+  dplyr::relocate(n_genes, .after = Virus) %>%
+  dplyr::arrange(dplyr::desc(Strength))
+table4 <- virus_metrics %>%
+  dplyr::slice_head(n = 14) %>%
+  dplyr::select(Virus, Degree, Strength, Clustering, Eigenvector, Betweenness_unweighted, Betweenness_weighted)
+save_table(virus_metrics, "Table_4_full_virus_centrality")
+save_table(table4, "Table_4_virus_topology_top14")
+save_table(vv_edges, "Supp_virus_virus_edges")
+export_cytoscape(g_vv, "Figure_6_virus_network")
+# Three decimals for display; a positive value below 0.0005 is shown as "<0.001", not as
+# 0.000. The CSV files keep full precision.
+fmt3 <- function(x) ifelse(x > 0 & x < 5e-4, "<0.001", formatC(x, format = "f", digits = 3))
+knitr::kable(table4 %>% dplyr::mutate(dplyr::across(-c(Virus, Degree), fmt3)), align = c("l", rep("r", 6)),
+             caption = paste("Table 4. Topological metrics in the virus-virus network (top 14 by strength).",
+                             "Strength and eigenvector centrality are cosine-weighted; clustering and",
+                             "unweighted betweenness use the unweighted topology; weighted betweenness",
+                             "uses 1/cosine as edge length (see Supp_centrality_metric_definitions.csv)."))
+
+# Same statistics as for the disease-disease network (Supp_disease_network_summary.csv).
+vv_stats <- network_summary(g_vv, virus_metrics)
+save_table(tibble::enframe(vv_stats, name = "Statistic", value = "Value"), "Supp_virus_network_summary")
+knitr::kable(tibble::enframe(vv_stats, name = "Statistic", value = "Value"), digits = 4,
+             caption = "Virus-virus network (all entities; isolated nodes included)")
+knitr::kable(isolated_virus_genes, caption = "Viral entities without shared host genes (isolated nodes)")
+```
+
+Figure 6: viral entities connected by shared human host genes; edge width = cosine
+similarity. Isolated entities are drawn without links and with grey labels.
+
+```{r figure-6, fig.width=14, fig.height=11}
+ebv_strains <- c("Epstein-Barr virus (strain B95-8)", "Epstein-Barr virus (strain AG876)",
+                 "Epstein-Barr virus (strain GD1)", "Human herpesvirus 4 type 2")
+igraph::V(g_vv)$wrapped <- stringr::str_wrap(igraph::V(g_vv)$name, 22)
+igraph::V(g_vv)$is_ebv <- igraph::V(g_vv)$name %in% ebv_strains
+# Layout: Fruchterman-Reingold on the connected viruses; isolated entities are placed in a
+# row below the network (a force layout would push them to the far corners).
+set.seed(6)
+is_conn <- igraph::degree(g_vv) > 0
+xy <- matrix(NA_real_, igraph::vcount(g_vv), 2)
+xy[is_conn, ] <- igraph::layout_with_fr(igraph::induced_subgraph(g_vv, which(is_conn)))
+if (any(!is_conn)) {
+  rx <- range(xy[is_conn, 1]); ry <- range(xy[is_conn, 2])
+  xy[!is_conn, 1] <- if (sum(!is_conn) == 1) mean(rx) else
+    seq(rx[1] + 0.3 * diff(rx), rx[2] - 0.3 * diff(rx), length.out = sum(!is_conn))
+  xy[!is_conn, 2] <- ry[1] - 0.15 * diff(ry)
+}
+fig6 <- ggraph(g_vv, layout = "manual", x = xy[, 1], y = xy[, 2]) +
+  geom_edge_link(aes(edge_width = weight), colour = "grey50", alpha = 0.35) +
+  geom_node_point(fill = lilac, shape = 21, size = 4.5, colour = "grey20", stroke = 0.4) +
+  geom_node_text(aes(label = wrapped, fontface = ifelse(is_ebv, "bold", "plain"),
+                     colour = ifelse(isolated, "isolated", "connected")), repel = TRUE,
+                 size = 2.8, lineheight = 0.85, max.overlaps = Inf, seed = 42, box.padding = 0.35,
+                 show.legend = FALSE) +
+  scale_colour_manual(values = c(connected = "black", isolated = "grey45"), guide = "none") +
+  scale_edge_width(range = c(0.15, 2.6), name = "Cosine similarity") +
+  theme_void(base_size = 11) +
+  labs(title = "Virus-virus network based on shared human host genes",
+       subtitle = sprintf("%d viral entities (%d connected, %d isolated), %d edges; EBV strains in bold",
+                          igraph::vcount(g_vv), length(connected_viruses), length(isolated_viruses),
+                          igraph::ecount(g_vv)))
+save_plot(fig6, "Figure_6_virus_network", width = 14, height = 11)
+fig6
+```
+
+## EBV strains (Figure 7)
+
+First-degree neighbours of each EBV strain in the virus–virus network (other EBV strains
+included), compared with an UpSet plot.
+
+```{r figure-7, fig.width=11, fig.height=6.5}
+ebv_neighbors <- lapply(setNames(ebv_strains, ebv_strains), function(s) {
+  if (s %in% igraph::V(g_vv)$name) igraph::as_ids(igraph::neighbors(g_vv, s)) else character()
+})
+ebv_sets <- ebv_neighbors[lengths(ebv_neighbors) > 0]
+# Largest set at the bottom (UpSetR draws the first set of `sets` at the bottom);
+# ties are broken alphabetically.
+ebv_set_order <- names(ebv_sets)[order(-lengths(ebv_sets), names(ebv_sets), method = "radix")]
+fig7 <- UpSetR::upset(
+  UpSetR::fromList(ebv_sets), sets = ebv_set_order, keep.order = TRUE,
+  nintersects = NA, order.by = "freq",
+  sets.bar.color = c("#66C2A5", "#FC8D62", "#8DA0CB", "#E78AC3")[seq_along(ebv_set_order)],
+  main.bar.color = "darkorange", mainbar.y.label = "Intersection size (shared virus connections)",
+  sets.x.label = "Connected viruses per EBV strain", text.scale = c(1.4, 1.2, 1.2, 1.1, 1.2, 1.3))
+save_upset(fig7, "Figure_7_EBV_strain_neighbour_upset", width = 11, height = 6.5)
+fig7
+
+# Exclusive intersections (the bars of the UpSet plot).
+short <- c("Epstein-Barr virus (strain B95-8)" = "B95-8", "Epstein-Barr virus (strain AG876)" = "AG876",
+           "Epstein-Barr virus (strain GD1)" = "GD1", "Human herpesvirus 4 type 2" = "HHV-4 type 2")
+ebv_elements <- unique(unlist(ebv_sets))
+ebv_patterns <- vapply(ebv_elements, function(v) {
+  paste(sort_c(short[names(ebv_sets)[vapply(ebv_sets, function(s) v %in% s, logical(1))]]), collapse = " + ")
+}, character(1))
+ebv_intersections <- as.data.frame(table(Pattern = ebv_patterns), stringsAsFactors = FALSE) %>%
+  dplyr::arrange(dplyr::desc(Freq), Pattern)
+save_table(ebv_intersections, "Supp_EBV_strain_neighbour_intersections")
+save_table(tibble::tibble(Strain = rep(names(ebv_sets), lengths(ebv_sets)), Neighbour = unlist(ebv_sets)),
+           "Supp_EBV_strain_neighbours")
+knitr::kable(tibble::tibble(EBV_strain = names(ebv_neighbors), Connected_viruses = lengths(ebv_neighbors)))
+knitr::kable(ebv_intersections, caption = "UpSet intersections (exclusive)")
+```
+
+# Integrated virus–disease networks (Figures 8–9, Table 5)
+
+Diseases and viruses are linked through shared HGNC symbols; the edge weight is the number
+of shared genes.
+
+## Virus–disease edges
+
+```{r virus-disease}
+# Disease names identify one DOID each (made unique in the disease-network chunk).
+stopifnot(dplyr::n_distinct(filtered_joined$disease_name) == dplyr::n_distinct(filtered_joined$disease_identifier))
+disease_gene_pairs <- filtered_joined %>%
+  dplyr::filter(!is.na(gene_name), gene_name != "") %>%
+  dplyr::distinct(disease = disease_name, DOID = disease_identifier, gene = gene_name)
+# Viruses and diseases share one set of node names in Figures 8-9 and Table 5.
+name_clash <- base::intersect(unique(virus_gene_pairs$virus), unique(disease_gene_pairs$disease))
+if (length(name_clash)) {
+  stop("Name(s) used for both a viral entity and a disease: ", paste(name_clash, collapse = ", "), call. = FALSE)
+}
+
+virus_disease_edges <- virus_gene_pairs %>%
+  dplyr::inner_join(disease_gene_pairs, by = "gene", relationship = "many-to-many") %>%
+  dplyr::group_by(virus, disease, DOID) %>%
+  dplyr::summarise(shared_genes = paste(sort_c(unique(gene)), collapse = "; "),
+                   shared_gene_count = dplyr::n_distinct(gene), .groups = "drop")
+save_table(virus_disease_edges, "Supp_virus_disease_edges")
+save_table(disease_gene_pairs, "Supp_disease_gene_pairs")
+```
+
+## MS-centred integrated network (Figure 8)
+
+Nodes are the MS subtypes, every disease sharing at least one MS-subtype gene (the
+first-degree neighbours), and every virus sharing a gene with any of these diseases. The
+network has three edge types: disease–disease, virus–disease and virus–virus (all shared
+genes of these viruses). Unlike Figures 2–6, the edge weight here is the number of shared
+genes, not cosine similarity; the cosine similarity of every edge is added to the exported
+edge table (`cytoscape/Figure_8_integrated_MS_network_edges.csv`) for comparison. Edge
+widths use one log scale for all three edge types, so equal widths mean equal numbers of
+shared genes.
+
+```{r figure-8, fig.width=15, fig.height=10}
+ms_genes <- unique(disease_gene_pairs$gene[disease_gene_pairs$disease %in% ms_labels])
+disease_set <- unique(c(disease_gene_pairs$disease[disease_gene_pairs$gene %in% ms_genes], ms_labels))
+
+vd_edges_zoom <- virus_disease_edges %>%
+  dplyr::filter(disease %in% disease_set) %>%
+  dplyr::transmute(from = virus, to = disease, weight = shared_gene_count, edge_type = "Virus-Disease")
+dd_pairs_zoom <- disease_gene_pairs %>% dplyr::filter(disease %in% disease_set)
+dd_edges_zoom <- dd_pairs_zoom %>%
+  dplyr::inner_join(dd_pairs_zoom, by = "gene", relationship = "many-to-many") %>%
+  dplyr::filter(disease.x != disease.y) %>%
+  dplyr::transmute(from = pmin(disease.x, disease.y), to = pmax(disease.x, disease.y), gene) %>%
+  dplyr::distinct(from, to, gene) %>%
+  dplyr::count(from, to, name = "weight") %>%
+  dplyr::mutate(edge_type = "Disease-Disease")
+virus_set <- unique(vd_edges_zoom$from)
+vv_pairs_zoom <- virus_gene_pairs %>% dplyr::filter(virus %in% virus_set)
+vv_edges_zoom <- vv_pairs_zoom %>%
+  dplyr::inner_join(vv_pairs_zoom, by = "gene", relationship = "many-to-many") %>%
+  dplyr::filter(virus.x != virus.y) %>%
+  dplyr::transmute(from = pmin(virus.x, virus.y), to = pmax(virus.x, virus.y), gene) %>%
+  dplyr::distinct(from, to, gene) %>%
+  dplyr::count(from, to, name = "weight") %>%
+  dplyr::mutate(edge_type = "Virus-Virus")
+
+# Edge weight = number of shared genes. The cosine similarity of each edge (shared genes /
+# sqrt of the product of the two gene-set sizes, as in Figures 2-6) is exported with it.
+gene_set_size <- c(with(dplyr::count(disease_gene_pairs, disease), stats::setNames(n, disease)),
+                   with(dplyr::count(virus_gene_pairs, virus), stats::setNames(n, virus)))
+int_edges <- dplyr::bind_rows(dd_edges_zoom, vd_edges_zoom, vv_edges_zoom) %>%
+  dplyr::mutate(cosine = weight / sqrt(unname(gene_set_size[from]) * unname(gene_set_size[to])))
+# Legend values of the common width scale (at most five, within the observed range).
+width_breaks <- c(1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000)
+width_breaks <- width_breaks[width_breaks >= min(int_edges$weight) & width_breaks <= max(int_edges$weight)]
+if (length(width_breaks) > 5) width_breaks <- width_breaks[unique(round(seq(1, length(width_breaks), length.out = 5)))]
+if (!length(width_breaks)) width_breaks <- sort(unique(range(int_edges$weight)))
+int_nodes <- tibble::tibble(name = unique(c(int_edges$from, int_edges$to))) %>%
+  dplyr::mutate(type = dplyr::case_when(name %in% ms_labels ~ "MS subtype",
+                                        name %in% virus_set ~ "Virus",
+                                        TRUE ~ "Disease"),
+                wrapped = stringr::str_wrap(name, 22))
+g_int <- igraph::graph_from_data_frame(int_edges, vertices = int_nodes, directed = FALSE)
+export_cytoscape(g_int, "Figure_8_integrated_MS_network")
+
+set.seed(8)
+fig8 <- ggraph(g_int, layout = "fr", weights = igraph::E(g_int)$weight) +
+  geom_edge_link(aes(edge_width = log1p(weight), edge_colour = edge_type), alpha = 0.45) +
+  scale_edge_width(range = c(0.3, 2.8), breaks = log1p(width_breaks), labels = width_breaks,
+                   name = "Shared genes") +
+  geom_node_point(aes(fill = type, size = type), shape = 21, colour = "grey15", stroke = 0.4) +
+  geom_node_text(aes(label = wrapped, fontface = ifelse(type == "MS subtype", "bold", "plain")),
+                 repel = TRUE, size = 3, lineheight = 0.85, max.overlaps = Inf, seed = 42, box.padding = 0.4) +
+  scale_edge_colour_manual(values = c(`Virus-Virus` = "#8E63B8", `Virus-Disease` = "#F0A23B",
+                                      `Disease-Disease` = "#3B7DBF"), name = "Edge type") +
+  scale_fill_manual(values = c(Virus = lilac, `MS subtype` = "#E4572E", Disease = "#2B6CB0"),
+                    name = "Node type") +
+  scale_size_manual(values = c(Virus = 4.5, `MS subtype` = 6.5, Disease = 4.5), guide = "none") +
+  guides(fill = guide_legend(override.aes = list(size = 5)),
+         edge_colour = guide_legend(override.aes = list(edge_width = 1.5))) +
+  theme_void(base_size = 11) +
+  labs(title = "Integrated virus-disease network centred on multiple sclerosis",
+       subtitle = paste("Edges = shared human genes; width = number of shared genes on one log scale",
+                        "for all edge types (not cosine similarity)"))
+save_plot(fig8, "Figure_8_integrated_MS_network", width = 15, height = 10)
+fig8
+knitr::kable(dplyr::count(int_nodes, type, name = "Nodes"), caption = "Nodes in the integrated network")
+```
+
+## MS subtypes and viruses (Figure 9, Table 5)
+
+```{r figure-9-table-5, fig.width=10, fig.height=7.5}
+ms_virus_edges <- disease_gene_pairs %>%
+  dplyr::filter(disease %in% ms_labels) %>%
+  dplyr::inner_join(virus_gene_pairs, by = "gene", relationship = "many-to-many") %>%
+  dplyr::distinct(disease, virus, gene) %>%
+  dplyr::group_by(disease, virus) %>%
+  dplyr::summarise(weight = dplyr::n(), genes = paste(sort_c(gene), collapse = "; "), .groups = "drop") %>%
+  dplyr::arrange(dplyr::desc(weight))
+table5 <- ms_virus_edges %>%
+  dplyr::transmute(MS_subtype = names(ms_labels)[match(disease, ms_labels)], Virus = virus,
+                   Shared_genes_n = weight, Gene_symbols = genes)
+save_table(table5, "Table_5_MS_subtype_virus_shared_genes")
+knitr::kable(table5, caption = "Table 5. Shared genes between MS subtypes and viruses")
+
+# Interaction records behind Table 5: records of exactly the virus-gene pairs in the table.
+t5_genes <- strsplit(table5$Gene_symbols, "; ", fixed = TRUE)
+table5_pairs <- tibble::tibble(Pathogen = rep(table5$Virus, lengths(t5_genes)),
+                               HGNC_symbol_final = as.character(unlist(t5_genes)),
+                               MS_subtype = rep(table5$MS_subtype, lengths(t5_genes))) %>%
+  dplyr::group_by(Pathogen, HGNC_symbol_final) %>%
+  dplyr::summarise(MS_subtypes = paste(sort_c(unique(MS_subtype)), collapse = "; "), .groups = "drop")
+table5_evidence <- virus_gene_annot %>%
+  dplyr::inner_join(table5_pairs, by = c("Pathogen", "HGNC_symbol_final")) %>%
+  dplyr::select(HGNC_symbol_final, MS_subtypes, dplyr::all_of(names(virus_gene_df))) %>%
+  dplyr::arrange(HGNC_symbol_final, Pathogen)
+save_table(table5_evidence, "Supp_Table_5_interaction_records")
+
+msv_nodes <- tibble::tibble(name = unique(c(ms_virus_edges$disease, ms_virus_edges$virus))) %>%
+  dplyr::mutate(kind = ifelse(name %in% ms_labels, "MS subtype", "Virus"),
+                wrapped = stringr::str_wrap(name, 24))
+g_msv <- igraph::graph_from_data_frame(ms_virus_edges %>% dplyr::select(from = disease, to = virus, weight, genes),
+                                       vertices = msv_nodes, directed = FALSE)
+export_cytoscape(g_msv, "Figure_9_MS_virus_network")
+set.seed(9)
+fig9 <- ggraph(g_msv, layout = "fr") +
+  geom_edge_link(aes(edge_width = weight), colour = "grey40", alpha = 0.7) +
+  geom_node_point(aes(fill = kind), shape = 21, size = 8, colour = "grey15", stroke = 0.5) +
+  geom_node_text(aes(label = wrapped), repel = TRUE, size = 3.8, lineheight = 0.9, seed = 42,
+                 box.padding = 1, point.padding = 0.6) +
+  scale_edge_width(range = c(0.6, 2.2), breaks = sort(unique(ms_virus_edges$weight)), name = "Shared genes") +
+  scale_fill_manual(values = c(`MS subtype` = "#2B6CB0", Virus = "#E4572E"), name = NULL) +
+  guides(fill = guide_legend(override.aes = list(size = 5))) +
+  theme_void(base_size = 12) +
+  labs(title = "Viruses connected to MS subtypes via shared genes")
+save_plot(fig9, "Figure_9_MS_virus_network", width = 10, height = 7.5)
+fig9
+```
+
+## Final dataset size
+
+```{r dataset-size}
+dataset_size <- c(Diseases = dplyr::n_distinct(filtered_joined$disease_name),
+                  Viral_entities = dplyr::n_distinct(virus_gene_pairs$virus),
+                  Unique_human_genes = length(base::union(unique(filtered_joined$gene_name),
+                                                          unique(virus_gene_pairs$gene))))
+save_table(tibble::enframe(dataset_size, name = "Measure", value = "Value"), "Supp_dataset_size")
+knitr::kable(tibble::enframe(dataset_size, name = "Measure", value = "Value"))
+```
+
+# Gene-symbol audit
+
+This section documents the records that needed the HGNC reference in either data set
+(renamed, replaced or removed) and the UniProt accessions that BioMart maps to several
+genes, and it compares the main analysis with alternative annotation rules.
+
+Columns of `symbol_audit/virus_symbols.csv` and `symbol_audit/disease_symbols.csv`:
+
+- `Issue`: why the record needed the HGNC reference: no symbol, a symbol HGNChelper cannot
+  resolve to one gene, an unresolved multi-gene mapping, or a symbol that conflicts with the
+  genes HGNC links to the accession.
+- `HGNC_status`, `HGNC_genes_for_UniProt`: what the HGNC reference says about the symbol
+  and about the record's UniProt accession. `Final_gene` and `Outcome`: the gene used, or
+  the removal.
+- `Viral_entities_already_with_gene`: viral entities that already held the final gene
+  through another record, so the rename added no new gene to them.
+- `Diseases_without_gene` (disease symbols): diseases of these records whose gene set does
+  not contain the gene, that is, associations actually lost. A removed symbol with a
+  numeric suffix (for example ATXN7-2) is checked without the suffix.
+
+```{r symbol-audit}
+collapse_u <- function(x) paste(sort_c(unique(stats::na.omit(x))), collapse = "; ")
+pct <- function(k, n) sprintf("%s of %s (%.1f%%)", format(k, big.mark = ","), format(n, big.mark = ","),
+                              100 * k / max(n, 1))
+
+# ---- Virus records that needed the HGNC reference ---------------------------------------
+virus_issue_ids <- dplyr::bind_cols(
+  virus_symbol_issues,
+  hgnc_identity(virus_symbol_issues$symbol_for_cleanup, virus_symbol_issues$Human_Uniprot_ID) %>%
+    dplyr::select(HGNC_status, HGNC_genes_for_UniProt)) %>%
+  dplyr::mutate(Current_HGNC_name = hgnc_index$approved$name[match(HGNC_symbol_final, hgnc_index$approved$symbol)],
+                Identifier = dplyr::case_when(
+                  Issue == "Unresolved multi-gene mapping" ~ paste0(Human_Uniprot_ID, " (", Tied_genes, ")"),
+                  !is.na(symbol_for_cleanup) & symbol_for_cleanup != "" ~ symbol_for_cleanup,
+                  TRUE ~ paste0("(no symbol) ", Human_Uniprot_ID)))
+# Genes each viral entity holds through records resolved by HGNChelper alone.
+normal_genes <- split(virus_gene_annot$HGNC_symbol_final[!needs_hgnc_virus],
+                      virus_gene_annot$Pathogen[!needs_hgnc_virus])
+virus_issue_ids$Gene_already_in_virus <- vapply(seq_len(nrow(virus_issue_ids)), function(i) {
+  x <- virus_issue_ids$HGNC_symbol_final[i]
+  !is.na(x) && x %in% normal_genes[[virus_issue_ids$Pathogen[i]]]
+}, logical(1))
+
+symbol_audit_virus <- virus_issue_ids %>%
+  dplyr::group_by(Identifier) %>%
+  dplyr::summarise(Issue = collapse_u(Issue), Symbol_source = collapse_u(Symbol_source), Records = dplyr::n(),
+                   Viral_entities_n = dplyr::n_distinct(Pathogen), Viral_entities = collapse_u(Pathogen),
+                   Human_UniProt = collapse_u(Human_Uniprot_ID), UniProt_entry = collapse_u(`Human Protein`),
+                   HGNC_status = collapse_u(HGNC_status), HGNC_genes_for_UniProt = collapse_u(HGNC_genes_for_UniProt),
+                   Final_gene = collapse_u(HGNC_symbol_final), Final_gene_name = collapse_u(Current_HGNC_name),
+                   Outcome = collapse_u(Outcome),
+                   Viral_entities_already_with_gene = dplyr::n_distinct(Pathogen[Gene_already_in_virus]),
+                   .groups = "drop") %>%
+  dplyr::arrange(Outcome, dplyr::desc(Viral_entities_n), Identifier)
+
+symbol_audit_viruses <- virus_issue_ids %>%
+  dplyr::group_by(Virus = Pathogen) %>%
+  dplyr::summarise(Records = dplyr::n(),
+                   Resolved = sum(Outcome == outcome_levels[3]), Removed = sum(Outcome == outcome_levels[4]),
+                   Removed_identifiers = collapse_u(Identifier[Outcome == outcome_levels[4]]), .groups = "drop") %>%
+  dplyr::left_join(dplyr::count(virus_gene_pairs, Virus = virus, name = "Host_genes_n"), by = "Virus") %>%
+  dplyr::mutate(Host_genes_n = dplyr::coalesce(Host_genes_n, 0L)) %>%
+  dplyr::arrange(dplyr::desc(Removed), Virus)
+
+# ---- Disease records that needed the HGNC reference -------------------------------------
+symbol_audit_disease <- disease_symbol_issues %>%
+  dplyr::mutate(Issue = dplyr::case_when(is.na(gene_name) | gene_name == "" ~ "No symbol",
+                                         is.na(HGNC_suggested) ~ "Not resolved by HGNChelper",
+                                         TRUE ~ "Several HGNChelper suggestions")) %>%
+  dplyr::group_by(Original_symbol = gene_name, Issue, Final_gene = Symbol_used, Outcome) %>%
+  dplyr::summarise(Records = dplyr::n(), Diseases_n = dplyr::n_distinct(disease_identifier),
+                   Diseases = collapse_u(disease_name), DOIDs = collapse_u(disease_identifier), .groups = "drop")
+disease_symbol_ids <- hgnc_identity(symbol_audit_disease$Original_symbol)
+# A removed symbol with a numeric suffix that is not in HGNC (for example ATXN7-2, a second
+# entry of a gene in DISEASES) is checked without the suffix, to see whether the gene was lost.
+gene_checked <- symbol_audit_disease$Final_gene
+suffixed <- which(is.na(gene_checked) & disease_symbol_ids$HGNC_status == "Not in HGNC" &
+                    grepl("-[0-9]+$", symbol_audit_disease$Original_symbol))
+if (length(suffixed)) {
+  base_symbol <- sub("-[0-9]+$", "", symbol_audit_disease$Original_symbol[suffixed])
+  base_ids <- hgnc_identity(base_symbol)
+  ok <- !is.na(base_ids$Current_HGNC_gene)
+  disease_symbol_ids$HGNC_status[suffixed[ok]] <- paste0("Not in HGNC; ", base_symbol[ok], " (suffix removed): ",
+                                                         base_ids$HGNC_status[ok])
+  gene_checked[suffixed[ok]] <- base_ids$Current_HGNC_gene[ok]
+}
+all_disease_genes <- unique(unlist(disease2genes, use.names = FALSE))
+gene_now <- stats::setNames(to_current(all_disease_genes), all_disease_genes)
+disease_sets_current <- lapply(disease2genes, function(g) unname(gene_now[g]))
+symbol_audit_disease <- symbol_audit_disease %>%
+  dplyr::mutate(HGNC_status = disease_symbol_ids$HGNC_status, Gene_checked = gene_checked,
+                Diseases_without_gene = vapply(seq_along(Original_symbol), function(k) {
+                  x <- gene_checked[k]
+                  if (is.na(x)) return(NA_integer_)
+                  ids <- strsplit(DOIDs[k], "; ", fixed = TRUE)[[1]]
+                  sum(!vapply(ids, function(d) x %in% disease_sets_current[[d]], logical(1)))
+                }, integer(1))) %>%
+  dplyr::arrange(Outcome, Original_symbol)
+
+# ---- Summary ----------------------------------------------------------------------------
+removed_d <- symbol_audit_disease$Outcome == outcome_levels[4]
+resolution_rows <- function(tab, label) {
+  lapply(seq_len(nrow(tab)), function(i) {
+    c(paste0(label, ": ", tab$Outcome[i]),
+      sprintf("%s records (%s symbols)", format(tab$Records[i], big.mark = ","), format(tab$Symbols[i], big.mark = ",")))
+  })
+}
+lost_viruses <- base::setdiff(unique(virus_gene_annot$Pathogen), unique(virus_gene_pairs$virus))
+lost_diseases <- base::setdiff(unique(disease_symbol_issues$disease_identifier), names(disease2genes))
+# Virus records per reason for needing the HGNC reference.
+issue_counts <- virus_issue_ids %>%
+  dplyr::group_by(Issue) %>%
+  dplyr::summarise(Records = dplyr::n(), Resolved = sum(Outcome == outcome_levels[3]),
+                   Removed = sum(Outcome == outcome_levels[4]), .groups = "drop")
+issue_rows <- lapply(seq_len(nrow(issue_counts)), function(i) {
+  c(paste0("Virus data, reason: ", issue_counts$Issue[i]),
+    sprintf("%s records (%s resolved, %s removed)", format(issue_counts$Records[i], big.mark = ","),
+            format(issue_counts$Resolved[i], big.mark = ","), format(issue_counts$Removed[i], big.mark = ",")))
+})
+summary_rows <- c(
+  list(c("Disease records after confidence filtering", format(n_records_conf, big.mark = ","))),
+  resolution_rows(disease_symbol_resolution, "Disease data"),
+  list(c("Diseases with a removed record",
+         format(dplyr::n_distinct(disease_symbol_issues$disease_identifier[disease_symbol_issues$Outcome == outcome_levels[4]]))),
+       c("Diseases left without genes", if (length(lost_diseases)) paste(length(lost_diseases), "-", collapse_u(lost_diseases)) else "0"),
+       c("Disease-gene associations lost by the removal (gene not otherwise in the disease)",
+         format(sum(symbol_audit_disease$Diseases_without_gene[removed_d], na.rm = TRUE))),
+       c("Virus-host records", format(nrow(virus_gene_annot), big.mark = ","))),
+  resolution_rows(virus_symbol_resolution, "Virus data"),
+  issue_rows,
+  list(c("Resolved virus records whose gene the viral entity already had", format(sum(virus_issue_ids$Gene_already_in_virus))),
+       c("Viral entities with a removed record",
+         format(dplyr::n_distinct(virus_issue_ids$Pathogen[virus_issue_ids$Outcome == outcome_levels[4]]))),
+       c("Viral entities left without host genes", if (length(lost_viruses)) paste(length(lost_viruses), "-", collapse_u(lost_viruses)) else "0"),
+       c("HGNChelper version (package date)", sprintf("%s (%s)", utils::packageVersion("HGNChelper"),
+                                                      utils::packageDescription("HGNChelper")$Date)),
+       c("Virus annotation", sprintf("%s (Ensembl release: %s)", annotation_source, ensembl_release)),
+       c("HGNC reference", hgnc_source)))
+symbol_audit_summary <- tibble::tibble(Measure = vapply(summary_rows, `[`, "", 1),
+                                       Value = vapply(summary_rows, `[`, "", 2))
+
+save_table(symbol_audit_summary, "summary", dir = out$sym)
+save_table(virus_issue_ids, "virus_records", dir = out$sym)
+save_table(symbol_audit_virus, "virus_symbols", dir = out$sym)
+save_table(symbol_audit_viruses, "viral_entities", dir = out$sym)
+save_table(symbol_audit_disease, "disease_symbols", dir = out$sym)
+knitr::kable(symbol_audit_summary, caption = "Gene-symbol audit")
+knitr::kable(symbol_audit_virus %>%
+               dplyr::select(Identifier, Symbol_source, Records, Viral_entities_n, HGNC_status, Final_gene, Outcome),
+             caption = "Virus identifiers that needed the HGNC reference (full table: symbol_audit/virus_symbols.csv)")
+knitr::kable(symbol_audit_viruses %>% dplyr::select(-Removed_identifiers),
+             caption = "Viral entities with records that needed the HGNC reference")
+knitr::kable(symbol_audit_disease %>%
+               dplyr::select(Original_symbol, Records, Diseases_n, HGNC_status, Final_gene, Outcome,
+                             Diseases_without_gene),
+             caption = "Disease symbols that needed the HGNC reference")
+```
+
+## UniProt accessions mapped to several HGNC genes
+
+Ensembl BioMart can map one UniProt accession to several genes, for example when
+identical proteins are encoded by more than one gene (histone clusters, *HBA1*/*HBA2*) or
+when a readthrough locus contains the gene. The table lists every accession of the virus
+data that maps to two or more HGNC symbols, the criterion that decided between them, the
+gene selected (empty for an unresolved tie) and the gene used in the network, and the genes
+that the completeness-first order and the earlier alphabetical rule would have taken. For
+genes still tied after all criteria it gives the evidence: the genes HGNC links to the
+accession (`HGNC_genes_for_UniProt`) and the tied genes other than the selected one that
+belong to a disease gene set (`Other_tied_genes_in_disease_sets`); only such a gene could
+change a virus–disease overlap. It flags accessions in EBV or human CMV records (pathogen
+names with *Epstein-Barr* or *human herpesvirus 4*, and *human cytomegalovirus* or *human
+herpesvirus 5*) and candidate genes that are in the MS subtype gene sets or in Table 5.
+
+```{r multi-gene-mapping}
+# All BioMart rows of the accessions in the virus data, before one row is selected.
+mapping_raw <- if (exists("uniprot_mapping")) uniprot_mapping else {
+  f <- file.path(out$arch, "uniprot_to_hgnc_biomart.csv")
+  if (file.exists(f)) readr::read_csv(f, col_types = readr::cols(.default = readr::col_character())) else NULL
+}
+if (is.null(mapping_raw)) {
+  message("No UniProt-to-HGNC mapping table is available (annotation_cache is an .rds file); ",
+          "this check is skipped.")
+  mapping_raw <- tibble::tibble(uniprot_id = character(), hgnc_symbol = character(),
+                                ensembl_gene_id = character(), source = character())
+}
+
+# Rank the rows as annotate_virus_records() does; k1-k5 mark the rows still tied with the
+# selected row after each of the first five criteria, k6 after all of them.
+mapping_ranked <- rank_mapping(mapping_raw) %>%
+  dplyr::filter(uniprot_id %in% virus_gene_annot$Human_Uniprot_ID) %>%
+  dplyr::group_by(uniprot_id) %>%
+  dplyr::mutate(k1 = hgnc_valid == hgnc_valid[1],
+                k2 = k1 & hgnc_linked == hgnc_linked[1],
+                k3 = k2 & source_rank == source_rank[1],
+                k4 = k3 & ensembl_consistent == ensembl_consistent[1],
+                k5 = k4 & not_readthrough == not_readthrough[1],
+                k6 = rank_key == rank_key[1]) %>%
+  dplyr::ungroup()
+main_choice <- select_mapping(rank_mapping(mapping_raw))
+first_symbol <- function(rule) {
+  s <- select_mapping(rank_mapping(mapping_raw, rule = rule), classify_ties = FALSE)
+  stats::setNames(s$hgnc_symbol, s$uniprot_id)
+}
+completeness_choice <- first_symbol("completeness")
+previous_choice     <- first_symbol("alphabetical")
+differs <- function(a, b) dplyr::coalesce(a != b, is.na(a) != is.na(b))
+
+basis_levels <- c("Only candidate with a valid HGNC symbol", "Gene HGNC links to the accession",
+                  "Reviewed (Swiss-Prot) cross-reference", "Ensembl gene ID matches HGNC",
+                  "Not a readthrough locus", "Symbol and Ensembl gene ID present",
+                  "Tie, identical protein: HGNC links the accession to every tied gene (first alphabetically)",
+                  "Tie, unresolved: no HGNC evidence (kept only through a single HGNC accession link)",
+                  "Selected row without a symbol (UniProt entry name used)")
+multi_gene <- mapping_ranked %>%
+  dplyr::group_by(Human_UniProt = uniprot_id) %>%
+  dplyr::summarise(Candidates_n = dplyr::n_distinct(hgnc_symbol, na.rm = TRUE),
+                   Candidate_symbols = collapse_u(hgnc_symbol),
+                   n1 = dplyr::n_distinct(hgnc_symbol[k1], na.rm = TRUE),
+                   n2 = dplyr::n_distinct(hgnc_symbol[k2], na.rm = TRUE),
+                   n3 = dplyr::n_distinct(hgnc_symbol[k3], na.rm = TRUE),
+                   n4 = dplyr::n_distinct(hgnc_symbol[k4], na.rm = TRUE),
+                   n5 = dplyr::n_distinct(hgnc_symbol[k5], na.rm = TRUE),
+                   n6 = dplyr::n_distinct(hgnc_symbol[k6], na.rm = TRUE), .groups = "drop") %>%
+  dplyr::filter(Candidates_n >= 2) %>%
+  dplyr::left_join(dplyr::select(main_choice, Human_UniProt = uniprot_id, Top_symbol = hgnc_symbol,
+                                 Mapping_tie, Tied_genes), by = "Human_UniProt") %>%
+  dplyr::mutate(Selection_basis = dplyr::case_when(
+                  is.na(Top_symbol) ~ basis_levels[9],
+                  n1 == 1 ~ basis_levels[1], n2 == 1 ~ basis_levels[2], n3 == 1 ~ basis_levels[3],
+                  n4 == 1 ~ basis_levels[4], n5 == 1 ~ basis_levels[5], n6 == 1 ~ basis_levels[6],
+                  Mapping_tie %in% "Identical protein" ~ basis_levels[7], TRUE ~ basis_levels[8]),
+                Selected_symbol = dplyr::if_else(Mapping_tie %in% "Unresolved", NA_character_, Top_symbol),
+                Completeness_first_symbol = unname(completeness_choice[Human_UniProt]),
+                Previous_rule_symbol = unname(previous_choice[Human_UniProt]),
+                Changed_from_completeness_first = differs(Selected_symbol, Completeness_first_symbol),
+                Changed_from_previous_rule = differs(Selected_symbol, Previous_rule_symbol)) %>%
+  dplyr::select(-c(n1, n2, n3, n4, n5, n6, Top_symbol))
+
+# Records, viral entities, EBV and human CMV.
+is_ebv <- function(v) grepl("Epstein.Barr|^Human (gamma)?herpesvirus 4", v, ignore.case = TRUE)
+is_cmv <- function(v) grepl("^Human cytomegalovirus|^Human (beta)?herpesvirus 5", v, ignore.case = TRUE)
+multi_rows <- virus_gene_annot$Human_Uniprot_ID %in% multi_gene$Human_UniProt
+multi_records <- virus_gene_annot[multi_rows, ] %>%
+  dplyr::group_by(Human_UniProt = Human_Uniprot_ID) %>%
+  dplyr::summarise(Symbol_in_network = collapse_u(HGNC_symbol_final), Records = dplyr::n(),
+                   Viral_entities_n = dplyr::n_distinct(Pathogen), Viral_entities = collapse_u(Pathogen),
+                   EBV = any(is_ebv(Pathogen)), Human_CMV = any(is_cmv(Pathogen)), .groups = "drop")
+
+# Candidate genes in the MS subtype gene sets and in Table 5, and tied genes other than the
+# selected one that belong to any disease gene set (current HGNC symbols). Only such a gene
+# could change a virus-disease overlap if another tied gene had been kept.
+ms_current <- unique(to_current(ms_genes))
+disease_current <- unique(to_current(unique(disease_gene_pairs$gene)))
+table5_genes <- unique(unlist(strsplit(table5$Gene_symbols, "; ", fixed = TRUE)))
+cand <- strsplit(multi_gene$Candidate_symbols, "; ", fixed = TRUE)
+all_cand <- unique(as.character(unlist(cand)))
+cand_current <- stats::setNames(to_current(all_cand), all_cand)
+pick <- function(z, set) paste(z[unname(cand_current[z]) %in% set], collapse = "; ")
+tied <- strsplit(dplyr::coalesce(multi_gene$Tied_genes, ""), "; ", fixed = TRUE)
+multi_gene <- multi_gene %>%
+  dplyr::left_join(multi_records, by = "Human_UniProt") %>%
+  dplyr::mutate(Candidates_in_MS_subtype_genes = vapply(cand, pick, "", set = ms_current),
+                Symbol_in_Table5 = Symbol_in_network %in% table5_genes,
+                HGNC_genes_for_UniProt = hgnc_identity(rep(NA_character_, dplyr::n()), Human_UniProt)$HGNC_genes_for_UniProt,
+                Other_tied_genes_in_disease_sets = vapply(seq_along(tied), function(i) {
+                  pick(base::setdiff(tied[[i]], Selected_symbol[i]), disease_current)
+                }, ""),
+                Readthrough_candidates = vapply(cand, pick, "", set = hgnc_index$readthrough)) %>%
+  dplyr::arrange(match(Selection_basis, basis_levels), dplyr::desc(EBV), dplyr::desc(Human_CMV), Human_UniProt)
+
+# Virus-gene pairs under alternative annotation rules, for the sensitivity analysis below.
+# Every scenario applies the SMS correction, as the main analysis does.
+scenario_pairs_from <- function(rule, hgnc_rules = TRUE, check_accession = TRUE) {
+  a <- annotate_virus_records(virus_gene_df, mapping_raw, rule = rule, hgnc_rules = hgnc_rules,
+                              check_accession = check_accession)
+  a$HGNC_symbol_final[a$Human_Uniprot_ID %in% correction_uniprot] <- "SMS"
+  make_virus_gene_pairs(a)
+}
+mapping_scenarios <- list()
+if (nrow(mapping_raw)) {
+  # With no rule changed, the scenario code reproduces the virus-gene pairs of the main analysis.
+  if (exists("uniprot_mapping")) {
+    pair_ids <- function(p) sort_c(paste(p$virus, p$gene, sep = " | "))
+    stopifnot(identical(pair_ids(scenario_pairs_from("evidence")), pair_ids(virus_gene_pairs)))
+  }
+  mapping_scenarios <- list(completeness_first = scenario_pairs_from("completeness"),
+                            no_accession_check = scenario_pairs_from("evidence", check_accession = FALSE),
+                            alphabetical_ties  = scenario_pairs_from("alphabetical"),
+                            previous_rules     = scenario_pairs_from("alphabetical", hgnc_rules = FALSE))
+}
+
+n_basis <- function(b) format(sum(multi_gene$Selection_basis == b))
+multi_summary <- tibble::tibble(
+  Measure = c("UniProt accessions in the virus data", "Accessions with an HGNC symbol in BioMart",
+              "Accessions mapped to two or more HGNC genes", paste("Decided by:", basis_levels),
+              "Identical-protein ties with another tied gene in a disease gene set",
+              "Accessions whose gene differs from the completeness-first order",
+              "Accessions whose gene differs from the earlier alphabetical rule",
+              "Virus-host records with these accessions", "Accessions in EBV records", "Accessions in human CMV records",
+              "Accessions with a candidate gene in an MS subtype gene set", "Accessions whose gene is in Table 5"),
+  Value = unname(c(format(dplyr::n_distinct(stats::na.omit(dplyr::na_if(virus_gene_annot$Human_Uniprot_ID, "")))),
+            format(dplyr::n_distinct(mapping_ranked$uniprot_id[!is.na(mapping_ranked$hgnc_symbol)])),
+            format(nrow(multi_gene)), vapply(basis_levels, n_basis, ""),
+            format(sum(multi_gene$Mapping_tie %in% "Identical protein" & multi_gene$Other_tied_genes_in_disease_sets != "")),
+            format(sum(multi_gene$Changed_from_completeness_first)),
+            format(sum(multi_gene$Changed_from_previous_rule)),
+            pct(sum(multi_rows), nrow(virus_gene_annot)),
+            format(sum(multi_gene$EBV, na.rm = TRUE)), format(sum(multi_gene$Human_CMV, na.rm = TRUE)),
+            format(sum(multi_gene$Candidates_in_MS_subtype_genes != "")),
+            format(sum(multi_gene$Symbol_in_Table5, na.rm = TRUE)))))
+
+save_table(multi_gene, "multi_gene_accessions", dir = out$sym)
+save_table(multi_summary, "multi_gene_summary", dir = out$sym)
+knitr::kable(multi_summary, caption = "UniProt accessions mapped to several HGNC genes")
+knitr::kable(multi_gene %>%
+               dplyr::select(Human_UniProt, Candidate_symbols, Selection_basis, Selected_symbol, Symbol_in_network,
+                             Completeness_first_symbol, Previous_rule_symbol, Records, EBV, Human_CMV),
+             caption = "Accessions mapped to several HGNC genes (full table: symbol_audit/multi_gene_accessions.csv)")
+ties <- dplyr::filter(multi_gene, !is.na(Mapping_tie))
+if (nrow(ties)) {
+  knitr::kable(ties %>% dplyr::select(Human_UniProt, Mapping_tie, Tied_genes, HGNC_genes_for_UniProt,
+                                      Symbol_in_network, Other_tied_genes_in_disease_sets, Records),
+               caption = "Genes still tied after all criteria, with the genes HGNC links to the accession")
+}
+```
+
+## Effect of the annotation rules on the virus network and Table 5
+
+The virus–virus network, its centralities and the MS subtype–virus links of the main
+analysis (`main`) are compared with alternative annotation rules:
+
+- `unresolved_kept`: the HGNC reference is not used after the BioMart step; symbols that
+  HGNChelper cannot resolve are kept unchanged, unresolved ties take the first gene
+  alphabetically, and the accession check is not applied;
+- `ambiguous_excluded`: records of accessions that are still mapped to several genes after
+  all criteria (identical-protein and unresolved ties) are excluded;
+- `completeness_first`: the BioMart completeness and source criteria are applied first and
+  the HGNC criteria only to the remaining ties;
+- `no_accession_check`: HGNChelper suggestions are accepted without the accession check;
+- `alphabetical_ties`: BioMart rows are ranked without the HGNC criteria and ties are broken
+  alphabetically; the other rules are those of `main`;
+- `previous_rules`: the earlier annotation rules, that is alphabetical ties and unresolved
+  symbols kept, without the HGNC reference.
+
+Only the virus annotation changes between scenarios. The disease gene sets and every other
+step, including the isolated nodes of the virus–virus network, are those of the main
+analysis. `previous_rules` therefore shows the effect of the earlier annotation rules
+within the current workflow; it does not reproduce the earlier results.
+
+```{r symbol-sensitivity}
+# eigen_centrality() draws random numbers; the state is restored at the end of this chunk so
+# that the audit does not change any later result.
+rng_before_audit <- get(".Random.seed", envir = globalenv())
+
+# Virus-virus network and centralities for a set of virus-gene pairs, built as for Table 4.
+virus_network_metrics <- function(pairs) {
+  edges <- build_vv_edges(pairs)
+  sizes <- dplyr::count(pairs, virus, name = "n_genes")
+  conn  <- unique(c(edges$from, edges$to))
+  nodes <- tibble::tibble(name = c(conn, sort_c(base::setdiff(sizes$virus, conn))))
+  g <- igraph::graph_from_data_frame(dplyr::select(edges, from, to, cosine), vertices = nodes,
+                                     directed = FALSE)
+  igraph::E(g)$weight <- igraph::E(g)$cosine
+  list(edges = edges,
+       metrics = compute_centrality(g) %>%
+         dplyr::rename(Virus = ID) %>%
+         dplyr::left_join(sizes, by = c("Virus" = "virus")) %>%
+         dplyr::relocate(n_genes, .after = Virus))
+}
+# MS subtype-virus links (Table 5) for a set of virus-gene pairs.
+ms_virus_links <- function(pairs) {
+  disease_gene_pairs %>%
+    dplyr::filter(disease %in% ms_labels) %>%
+    dplyr::inner_join(pairs, by = "gene", relationship = "many-to-many") %>%
+    dplyr::distinct(disease, virus, gene) %>%
+    dplyr::group_by(disease, virus) %>%
+    dplyr::summarise(Shared_genes_n = dplyr::n(), Gene_symbols = paste(sort_c(gene), collapse = "; "),
+                     .groups = "drop")
+}
+
+# unresolved_kept: no HGNC reference after the BioMart step (HGNChelper's suggestion, or the
+# symbol itself, for every record that needed the reference).
+kept_annot <- virus_gene_annot
+kept_annot$HGNC_symbol_final[needs_hgnc_virus] <- dplyr::coalesce(kept_annot$HGNC_suggested[needs_hgnc_virus],
+                                                                 kept_annot$symbol_for_cleanup[needs_hgnc_virus])
+# ambiguous_excluded: records of accessions still mapped to several genes after all criteria.
+excluded_annot <- virus_gene_annot[is.na(virus_gene_annot$Mapping_tie), ]
+scenario_pairs <- c(list(main = virus_gene_pairs, unresolved_kept = make_virus_gene_pairs(kept_annot),
+                         ambiguous_excluded = make_virus_gene_pairs(excluded_annot)),
+                    mapping_scenarios)
+nets  <- lapply(scenario_pairs, virus_network_metrics)
+links <- lapply(scenario_pairs, ms_virus_links)
+
+# The main scenario reproduces Table 4 and Table 5.
+same_metrics <- function(a, b) isTRUE(all.equal(
+  as.data.frame(dplyr::arrange(a, Virus)[, c("Virus", centrality_metrics)]),
+  as.data.frame(dplyr::arrange(b, Virus)[, c("Virus", centrality_metrics)])))
+stopifnot(same_metrics(nets$main$metrics, virus_metrics),
+          identical(sort_c(paste(links$main$disease, links$main$virus, links$main$Gene_symbols)),
+                    sort_c(paste(ms_virus_edges$disease, ms_virus_edges$virus, ms_virus_edges$genes))))
+
+safe_max <- function(x) if (all(is.na(x))) NA_real_ else max(x, na.rm = TRUE)
+compare_to_main <- function(s) {
+  e <- dplyr::full_join(dplyr::select(nets$main$edges, from, to, cosine),
+                        dplyr::select(nets[[s]]$edges, from, to, cosine),
+                        by = c("from", "to"), suffix = c("_main", "_alt"))
+  m <- dplyr::inner_join(nets$main$metrics, nets[[s]]$metrics, by = "Virus", suffix = c("_main", "_alt"))
+  rho <- function(v) suppressWarnings(stats::cor(m[[paste0(v, "_main")]], m[[paste0(v, "_alt")]],
+                                                 method = "spearman"))
+  top_alt <- utils::head(dplyr::arrange(nets[[s]]$metrics, dplyr::desc(Strength))$Virus, nrow(table4))
+  l <- dplyr::full_join(links$main, links[[s]], by = c("disease", "virus"), suffix = c("_main", "_alt"))
+  tibble::tibble(
+    Scenario = s, Viral_entities = nrow(nets[[s]]$metrics),
+    Viral_entities_not_in_main = length(base::setdiff(nets[[s]]$metrics$Virus, nets$main$metrics$Virus)),
+    Virus_gene_pairs = nrow(scenario_pairs[[s]]), VV_edges = nrow(nets[[s]]$edges),
+    VV_edges_not_in_main = sum(is.na(e$cosine_main)), VV_edges_only_in_main = sum(is.na(e$cosine_alt)),
+    VV_edges_cosine_changed = sum(abs(e$cosine_main - e$cosine_alt) > 1e-12, na.rm = TRUE),
+    Max_abs_cosine_change = safe_max(abs(e$cosine_main - e$cosine_alt)),
+    Spearman_degree = rho("Degree"), Spearman_strength = rho("Strength"),
+    Spearman_betweenness_weighted = rho("Betweenness_weighted"), Spearman_eigenvector = rho("Eigenvector"),
+    Table4_viruses_replaced = length(base::setdiff(table4$Virus, top_alt)),
+    Table4_max_strength_rank_shift = safe_max(abs(m$Strength_rank_main - m$Strength_rank_alt)[
+      match(table4$Virus, m$Virus)]),
+    MS_virus_links = nrow(links[[s]]),
+    MS_virus_links_not_in_main = sum(is.na(l$Shared_genes_n_main)),
+    MS_virus_links_only_in_main = sum(is.na(l$Shared_genes_n_alt)),
+    MS_virus_links_count_changed = sum(l$Shared_genes_n_main != l$Shared_genes_n_alt, na.rm = TRUE))
+}
+symbol_sensitivity <- dplyr::bind_rows(lapply(names(nets), compare_to_main))
+
+# Table 4 viruses in each scenario.
+table4_compare <- dplyr::select(table4, Virus)
+for (s in names(nets)) {
+  i <- match(table4_compare$Virus, nets[[s]]$metrics$Virus)
+  table4_compare[[paste0("Strength_", s)]] <- nets[[s]]$metrics$Strength[i]
+  table4_compare[[paste0("Strength_rank_", s)]] <- nets[[s]]$metrics$Strength_rank[i]
+  table4_compare[[paste0("Betweenness_weighted_", s)]] <- nets[[s]]$metrics$Betweenness_weighted[i]
+}
+# MS subtype-virus links that differ from Table 5.
+ms_link_changes <- dplyr::bind_rows(lapply(base::setdiff(names(links), "main"), function(s) {
+  dplyr::full_join(links$main, links[[s]], by = c("disease", "virus"), suffix = c("_main", "_alt")) %>%
+    dplyr::filter(is.na(Gene_symbols_main) | is.na(Gene_symbols_alt) | Gene_symbols_main != Gene_symbols_alt) %>%
+    dplyr::mutate(Scenario = s, .before = 1)
+}))
+symbol_sensitivity_centrality <- dplyr::bind_rows(lapply(names(nets), function(s)
+  dplyr::mutate(nets[[s]]$metrics, Scenario = s, .before = 1)))
+
+save_table(symbol_sensitivity, "sensitivity_summary", dir = out$sym)
+save_table(table4_compare, "sensitivity_table4", dir = out$sym)
+save_table(ms_link_changes, "sensitivity_MS_virus_links_changed", dir = out$sym)
+save_table(symbol_sensitivity_centrality, "sensitivity_virus_centrality", dir = out$sym)
+sens_view <- as.data.frame(t(as.data.frame(symbol_sensitivity[, -1])))
+names(sens_view) <- symbol_sensitivity$Scenario
+knitr::kable(sens_view, digits = 4, caption = "Virus network and Table 5 in each scenario")
+knitr::kable(table4_compare, digits = 3, caption = "Table 4 viruses in each scenario")
+assign(".Random.seed", rng_before_audit, envir = globalenv())
+if (nrow(ms_link_changes)) knitr::kable(ms_link_changes, caption = "MS subtype-virus links that differ from Table 5")
+```
+
+
+
+
+
+# Functional enrichment of shared genes (Figures S1–S3)
+
+Over-representation analysis is run on the genes that three diseases (neuromyelitis
+optica, Sjögren's syndrome, autoimmune thyroiditis) share with each MS subtype, for pairs
+with at least three shared genes. Symbols are converted to unique Entrez IDs with
+org.Hs.eg.db. Settings: GO biological process (enrichGO), KEGG (enrichKEGG, queried
+online), Reactome (ReactomePA); database-specific annotated backgrounds; BH adjustment;
+gene-set size 10–500; p < 0.05, adjusted p < 0.05, q < 0.20. These are annotation
+enrichments, not evidence of pathway activation.
+
+```{r enrichment, eval=isTRUE(cfg$run_enrichment), fig.width=16, fig.height=20}
+check_packages(c("clusterProfiler", "ReactomePA", "org.Hs.eg.db", "patchwork"), "functional enrichment")
+orgdb <- org.Hs.eg.db::org.Hs.eg.db
+enr_errors <- new.env()
+enr_errors$rows <- list()
+write_enr <- function(x, name) readr::write_csv(x, file.path(out$enr, name), na = "")
+
+# 1. Local identifier mapping
+symbols <- sort_c(unique(as.character(filtered_joined$gene_name)))
+symbols <- symbols[!is.na(symbols) & nzchar(symbols)]
+gene_mapping_local <- suppressMessages(suppressWarnings(clusterProfiler::bitr(
+  symbols, fromType = "SYMBOL", toType = c("ENSEMBL", "ENTREZID"), OrgDb = orgdb, drop = FALSE)))
+mapping_qc <- gene_mapping_local %>%
+  dplyr::group_by(SYMBOL) %>%
+  dplyr::summarise(n_ensembl = dplyr::n_distinct(ENSEMBL, na.rm = TRUE),
+                   n_entrez = dplyr::n_distinct(ENTREZID, na.rm = TRUE), .groups = "drop")
+mapping_summary <- tibble::tibble(Total_genes = length(symbols),
+                                  Ensembl_mapped = sum(mapping_qc$n_ensembl > 0),
+                                  Entrez_mapped = sum(mapping_qc$n_entrez > 0),
+                                  Multiple_Ensembl = sum(mapping_qc$n_ensembl > 1),
+                                  Multiple_Entrez = sum(mapping_qc$n_entrez > 1))
+ambiguous_mapping <- dplyr::filter(mapping_qc, n_ensembl > 1 | n_entrez > 1)
+write_enr(gene_mapping_local, "gene_mapping.csv")
+write_enr(mapping_summary, "mapping_summary.csv")
+write_enr(mapping_qc, "mapping_per_symbol.csv")
+write_enr(ambiguous_mapping, "ambiguous_mapping.csv")
+knitr::kable(mapping_summary, caption = "Symbol to Entrez/Ensembl mapping")
+
+# 2. Shared genes of each selected disease with each MS subtype
+selected_diseases <- c("Autoimmune thyroiditis", "Sjogren's syndrome", "Neuromyelitis optica")
+get_genes <- function(nm) unique(disease_gene_pairs$gene[tolower(disease_gene_pairs$disease) == tolower(nm)])
+missing_dis <- selected_diseases[lengths(lapply(selected_diseases, get_genes)) == 0]
+if (length(missing_dis)) stop("Diseases selected for enrichment not found: ", paste(missing_dis, collapse = ", "),
+                              call. = FALSE)
+pairwise_overlaps <- dplyr::bind_rows(lapply(selected_diseases, function(dis) {
+  dplyr::bind_rows(lapply(names(ms_labels), function(ms) {
+    g <- sort_c(base::intersect(get_genes(dis), get_genes(ms_labels[[ms]])))
+    tibble::tibble(Disease = dis, MS_subtype = unname(ms_labels[[ms]]), Subtype = ms,
+                   Shared_genes = length(g), Genes = paste(g, collapse = "; "), Eligible = length(g) >= 3)
+  }))
+}))
+write_enr(pairwise_overlaps, "pairwise_overlaps_selected_diseases.csv")
+knitr::kable(pairwise_overlaps, caption = "Shared genes of the selected diseases with each MS subtype")
+
+pairwise_input <- dplyr::filter(pairwise_overlaps, Eligible)
+symbol_entrez_map <- gene_mapping_local %>% dplyr::select(SYMBOL, ENTREZID) %>%
+  dplyr::filter(!is.na(ENTREZID)) %>% dplyr::distinct()
+pairwise_input$Symbols <- strsplit(pairwise_input$Genes, "; ", fixed = TRUE)
+pairwise_input$Entrez  <- lapply(pairwise_input$Symbols, function(g) {
+  unique(symbol_entrez_map$ENTREZID[symbol_entrez_map$SYMBOL %in% g])
+})
+pairwise_input$n_entrez <- lengths(pairwise_input$Entrez)
+eligible_genes <- unique(unlist(pairwise_input$Symbols))
+if (!all(pairwise_input$Shared_genes == pairwise_input$n_entrez) ||
+    !all(mapping_qc$n_entrez[match(eligible_genes, mapping_qc$SYMBOL)] == 1)) {
+  warning("Some shared genes do not map to exactly one Entrez ID; all mapped IDs are used.")
+}
+write_enr(pairwise_input %>% dplyr::mutate(Entrez_IDs = vapply(Entrez, paste, character(1), collapse = "; ")) %>%
+            dplyr::select(-Symbols, -Entrez), "enrichment_inputs.csv")
+
+# 3. Over-representation analysis. Each database call is wrapped so that one failing
+#    service (typically KEGG) is reported instead of stopping the run.
+run_db <- function(db, label, f) {
+  tryCatch(f(), error = function(e) {
+    enr_errors$rows[[length(enr_errors$rows) + 1L]] <- tibble::tibble(Comparison = label, Database = db,
+                                                                      Error = conditionMessage(e))
+    NULL
+  })
+}
+run_pairwise_enrichment <- function(entrez_ids, label) {
+  ids <- unique(stats::na.omit(as.character(entrez_ids)))
+  list(
+    GO = run_db("GO", label, function() clusterProfiler::enrichGO(
+      gene = ids, OrgDb = orgdb, keyType = "ENTREZID", ont = "BP", pAdjustMethod = "BH",
+      pvalueCutoff = 0.05, qvalueCutoff = 0.20, minGSSize = 10, maxGSSize = 500, readable = TRUE)),
+    KEGG = run_db("KEGG", label, function() clusterProfiler::enrichKEGG(
+      gene = ids, organism = "hsa", keyType = "ncbi-geneid", pAdjustMethod = "BH",
+      pvalueCutoff = 0.05, qvalueCutoff = 0.20, minGSSize = 10, maxGSSize = 500)),
+    Reactome = run_db("Reactome", label, function() ReactomePA::enrichPathway(
+      gene = ids, organism = "human", pAdjustMethod = "BH", pvalueCutoff = 0.05,
+      qvalueCutoff = 0.20, minGSSize = 10, maxGSSize = 500, readable = TRUE)))
+}
+comparison_labels <- paste(pairwise_input$Disease, pairwise_input$MS_subtype, sep = " | ")
+pairwise_results <- lapply(seq_len(nrow(pairwise_input)), function(i) {
+  message("Running: ", comparison_labels[i])
+  run_pairwise_enrichment(pairwise_input$Entrez[[i]], comparison_labels[i])
+})
+names(pairwise_results) <- comparison_labels
+saveRDS(list(input = pairwise_input, results = pairwise_results), file.path(out$enr, "enrichment_objects.rds"))
+enrichment_errors <- dplyr::bind_rows(enr_errors$rows)
+if (nrow(enrichment_errors)) {
+  warning(nrow(enrichment_errors), " enrichment run(s) failed; see enrichment/enrichment_errors.csv")
+  write_enr(enrichment_errors, "enrichment_errors.csv")
+}
+
+# 4. Significant terms and background sizes
+get_sig <- function(obj) {
+  if (is.null(obj)) return(tibble::tibble())
+  df <- as.data.frame(obj)
+  if (!nrow(df)) return(tibble::tibble())
+  dplyr::filter(df, !is.na(p.adjust), p.adjust < 0.05)
+}
+# Status of each run: "failed" (error, see enrichment_errors.csv), "no annotated genes" (no
+# result object) or "ok". Runs that did not complete are reported as NA, not as zero terms.
+run_status <- function(label, db, obj) {
+  if (nrow(enrichment_errors) && any(enrichment_errors$Comparison == label & enrichment_errors$Database == db)) {
+    "failed"
+  } else if (is.null(obj)) "no annotated genes" else "ok"
+}
+enrichment_summary <- dplyr::bind_rows(lapply(seq_along(pairwise_results), function(i) {
+  r  <- pairwise_results[[i]]
+  st <- vapply(c("GO", "KEGG", "Reactome"), function(db) run_status(comparison_labels[i], db, r[[db]]),
+               character(1))
+  n  <- vapply(c("GO", "KEGG", "Reactome"), function(db) {
+    if (st[[db]] == "ok") nrow(get_sig(r[[db]])) else NA_integer_
+  }, integer(1))
+  tibble::tibble(Disease = pairwise_input$Disease[i], MS_subtype = pairwise_input$MS_subtype[i],
+                 Subtype = pairwise_input$Subtype[i], Shared_genes = pairwise_input$n_entrez[i],
+                 GO = n[["GO"]], KEGG = n[["KEGG"]], Reactome = n[["Reactome"]],
+                 Status = if (all(st == "ok")) "ok" else paste(paste0(names(st), ": ", st)[st != "ok"], collapse = "; "))
+}))
+enrichment_full <- dplyr::bind_rows(lapply(seq_along(pairwise_results), function(i) {
+  r <- pairwise_results[[i]]
+  dplyr::bind_rows(lapply(names(r), function(db) {
+    df <- get_sig(r[[db]])
+    if (!nrow(df)) return(NULL)
+    dplyr::mutate(df, Disease = pairwise_input$Disease[i], MS_subtype = pairwise_input$MS_subtype[i],
+                  Subtype = pairwise_input$Subtype[i], Database = db)
+  }))
+}))
+if (!nrow(enrichment_full)) {
+  stop(if (nrow(enrichment_errors)) "No significant enrichment terms, and some runs failed: see enrichment/enrichment_errors.csv."
+       else "No significant enrichment terms: check the enrichment inputs.", call. = FALSE)
+}
+TOP_N <- cfg$enrichment_top_n
+enrichment_top <- enrichment_full %>%
+  dplyr::group_by(Disease, MS_subtype, Database) %>%
+  dplyr::arrange(p.adjust, pvalue, ID, .by_group = TRUE) %>%   # deterministic tie-breaking
+  dplyr::slice_head(n = if (is.finite(TOP_N)) as.integer(TOP_N) else .Machine$integer.max) %>%
+  dplyr::ungroup()
+background_sizes <- dplyr::bind_rows(lapply(seq_along(pairwise_results), function(i) {
+  r <- pairwise_results[[i]]
+  dplyr::bind_rows(lapply(names(r), function(db) tibble::tibble(
+    Disease = pairwise_input$Disease[i], MS_subtype = pairwise_input$MS_subtype[i], Database = db,
+    Background_genes = if (is.null(r[[db]])) NA_integer_ else length(unique(r[[db]]@universe)))))
+}))
+write_enr(enrichment_summary, "Pairwise_enrichment_summary.csv")
+write_enr(enrichment_full, "Pairwise_enrichment_full.csv")
+write_enr(enrichment_top, "Pairwise_enrichment_top_terms.csv")
+write_enr(background_sizes, "background_sizes.csv")
+knitr::kable(enrichment_summary, caption = "Significant terms per comparison (BH-adjusted p < 0.05)")
+knitr::kable(dplyr::distinct(background_sizes, Database, Background_genes), caption = "Background genes")
+
+# 5. Figures S1-S3: bubble plots per subtype, common colour and size scales within a figure.
+make_panel <- function(dis, ms, colour_max, count_max) {
+  d <- dplyr::filter(enrichment_top, Disease == dis, Subtype == ms)
+    st <- enrichment_summary$Status[enrichment_summary$Disease == dis & enrichment_summary$Subtype == ms]
+  note <- if (length(st) && st[1] != "ok") paste("Not completed:", st[1]) else NULL
+  if (!nrow(d)) {
+    return(ggplot() + theme_void() + labs(title = ms, subtitle = if (is.null(note)) "No significant terms" else note))
+  }
+  d$Database <- factor(d$Database, levels = c("GO", "KEGG", "Reactome"))
+  d$label <- as.character(d$Description)
+  dup <- duplicated(d$label) | duplicated(d$label, fromLast = TRUE)
+  d$label[dup] <- paste0(d$label[dup], " (", d$ID[dup], ")")
+  d$label <- stringr::str_wrap(d$label, 48)
+  d <- dplyr::arrange(d, Database, p.adjust, pvalue, ID)
+  d$label <- factor(d$label, levels = rev(unique(d$label)))
+  ggplot(d, aes(Database, label)) +
+    geom_point(aes(size = Count, colour = -log10(pmax(p.adjust, .Machine$double.xmin)))) +
+    scale_x_discrete(drop = FALSE) +
+    scale_colour_gradientn(colours = c("blue", "magenta", "red"), limits = c(0, colour_max),
+                           name = expression(-log[10](FDR))) +
+    scale_size_area(max_size = 5, limits = c(0, count_max),
+                    breaks = if (count_max <= 6) seq_len(count_max) else unique(pmax(1, pretty(c(1, count_max), n = 4))),
+                    name = "Gene count") +
+    labs(title = ms, x = "Database", y = "Pathway / GO term", caption = note) +
+    theme_bw(base_size = 10) +
+    theme(axis.text.y = element_text(size = 7), panel.grid.minor = element_blank(),
+          plot.title = element_text(face = "bold", size = 12), legend.position = "right")
+}
+make_figure <- function(dis, subtypes, number) {
+  subtypes <- subtypes[subtypes %in% pairwise_input$Subtype[pairwise_input$Disease == dis]]
+  d <- dplyr::filter(enrichment_top, Disease == dis)
+  cm <- max(1, -log10(pmax(d$p.adjust, .Machine$double.xmin)))
+  nm <- max(1, d$Count)
+  panels <- lapply(subtypes, function(ms) make_panel(dis, ms, cm, nm))
+  stem <- paste0("Figure_", number)
+  for (i in seq_along(panels)) {
+    ggsave(file.path(out$fig, paste0(stem, "_", subtypes[i], ".png")), panels[[i]], width = 8, height = 10,
+           dpi = 300, bg = "white")
+  }
+  if (length(panels) == 3) {
+    fig <- patchwork::wrap_plots(panels, design = "AABB\n#CC#", guides = "collect"); h <- 20
+  } else {
+    fig <- patchwork::wrap_plots(panels, ncol = 2, guides = "collect"); h <- 10
+  }
+  fig <- fig + patchwork::plot_annotation(
+    title = sprintf("Figure %s. GO / KEGG / Reactome enrichment: MS subtypes and %s", number, dis))
+  save_plot(fig, stem, width = 16, height = h)
+  fig
+}
+fig_S1 <- make_figure("Neuromyelitis optica", c("SPMS", "RRMS", "PPMS"), "S1")
+fig_S2 <- make_figure("Sjogren's syndrome", c("SPMS", "RRMS"), "S2")
+fig_S3 <- make_figure("Autoimmune thyroiditis", c("RRMS", "SPMS"), "S3")
+fig_S1
+fig_S2
+fig_S3
+
+# 6. Package versions and annotation metadata
+enr_pkgs <- c("clusterProfiler", "ReactomePA", "org.Hs.eg.db", "GO.db", "DOSE", "reactome.db", "KEGGREST",
+              "enrichplot", "ggplot2", "patchwork")
+write_enr(tibble::tibble(Package = enr_pkgs, Version = vapply(enr_pkgs, function(p) {
+  if (requireNamespace(p, quietly = TRUE)) as.character(utils::packageVersion(p)) else NA_character_
+}, character(1))), "package_versions.csv")
+write_enr(AnnotationDbi::metadata(orgdb), "org.Hs.eg.db_metadata.csv")
+if (requireNamespace("GO.db", quietly = TRUE)) write_enr(AnnotationDbi::metadata(GO.db::GO.db), "GO_metadata.csv")
+if (requireNamespace("reactome.db", quietly = TRUE)) {
+  write_enr(AnnotationDbi::metadata(reactome.db::reactome.db), "Reactome_metadata.csv")
+}
+kegg_info <- if (requireNamespace("KEGGREST", quietly = TRUE)) {
+  tryCatch(KEGGREST::keggInfo("pathway"), error = function(e) conditionMessage(e))
+} else "KEGGREST not installed"
+writeLines(c(paste("Run date:", Sys.time()), "KEGG online metadata queried after enrichment:", kegg_info),
+           file.path(out$enr, "KEGG_metadata.txt"))
+```
+
+
+# Reproducibility record
+
+## Session information and package versions
+
+```{r session}
+writeLines(capture.output(utils::sessionInfo()), file.path(out$arch, "sessionInfo.txt"))
+pkg_versions <- tibble::tibble(Package = sort(loadedNamespaces())) %>%
+  dplyr::mutate(Version = vapply(Package, function(p) as.character(utils::packageVersion(p)), character(1)))
+readr::write_csv(pkg_versions, file.path(out$arch, "loaded_package_versions.csv"))
+writeLines(c(paste("Run:", format(Sys.time())), paste("R:", R.version.string),
+             paste("igraph:", utils::packageVersion("igraph")), paste("HGNChelper:", utils::packageVersion("HGNChelper")),
+             paste("Virus annotation source:", annotation_source), paste("Ensembl release:", ensembl_release),
+             paste("Ensembl BioMart host (params$ensembl_host):", cfg$ensembl_host),
+             paste("HGNC reference:", hgnc_source)),
+           file.path(out$arch, "run_summary.txt"))
+utils::sessionInfo()
+```
+
+## Data sources
+
+```{r data-sources}
+data_sources <- tibble::tibble(
+  Resource = c("MONDO", "Disease Ontology", "DISEASES", "PHISTO", "VirHostNet", "UniProt", "HGNChelper",
+               "Ensembl BioMart", "Gene Ontology", "KEGG", "Reactome"),
+  URL = c("https://mondo.monarchinitiative.org/", "https://disease-ontology.org/", "https://diseases.jensenlab.org/",
+          "https://phisto.org/", "https://virhostnet.prabi.fr/", "https://www.uniprot.org/",
+          "https://cran.r-project.org/package=HGNChelper",
+          if (nzchar(cfg$ensembl_host)) cfg$ensembl_host else "https://www.ensembl.org/", "https://geneontology.org/",
+          "https://www.kegg.jp/", "https://reactome.org/"),
+  Used_for = c("Disease selection (bottom-level autoimmune and neurodegenerative diseases)",
+               "Diseases not covered by MONDO", "Gene-disease associations", "Virus-host protein interactions",
+               "Virus-host protein interactions", "Human protein accessions", "HGNC symbol standardisation",
+               "UniProt to HGNC mapping", "Enrichment (biological process)", "Enrichment (pathways, queried online)",
+               "Enrichment (pathways)"),
+  Version_recorded_in = c(rep("archive/input_manifest.csv", 5), "archive/uniprot_to_hgnc_biomart.csv",
+                          "archive/run_summary.txt", "archive/run_summary.txt", "enrichment/GO_metadata.csv",
+                          "enrichment/KEGG_metadata.txt", "enrichment/Reactome_metadata.csv"))
+data_sources <- tibble::add_row(data_sources, .after = 7,
+  Resource = "HGNC complete set", URL = "https://www.genenames.org/",
+  Used_for = "Symbols HGNChelper cannot resolve to one gene; ties between genes of one UniProt accession",
+  Version_recorded_in = "archive/hgnc_complete_set.tsv.gz; archive/run_summary.txt")
+save_table(data_sources, "Supp_data_sources")
+knitr::kable(data_sources)
+```
+
+## Output files
+
+```{r outputs}
+output_index <- tibble::tibble(File = list.files(results_dir, recursive = TRUE)) %>%
+  dplyr::mutate(Folder = dirname(File), Bytes = file.size(file.path(results_dir, File)))
+save_table(output_index, "output_index", dir = out$arch)
+knitr::kable(output_index %>% dplyr::filter(Folder %in% c("figures", "tables")) %>% dplyr::select(File),
+             caption = paste("Figures and tables written to", results_dir))
+```
