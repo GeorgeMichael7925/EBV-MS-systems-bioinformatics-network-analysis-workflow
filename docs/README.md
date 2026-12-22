@@ -13,7 +13,7 @@ progressive [PPMS] MS). Using gene–disease associations (DISEASES confidence s
 and virus–host protein–protein interaction datasets, we constructed disease–disease,
 virus–virus and integrated virus–disease networks.
 
-![Workflow](docs/figure1_workflow.png)
+![Workflow](docs/figure1.png)
 
 ## Contents
 
