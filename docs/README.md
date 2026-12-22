@@ -164,7 +164,7 @@ If you use this code or data, please cite the article and this repository:
 
 > Michael G., Afxenti S., Torres Cleuren Y. N., Torkildsen Ø., Spyrou G. M. Systems
 > Bioinformatics Investigation of the EBV–MS Axis: Integrative Network Analysis of
-> Epstein–Barr Virus and Multiple Sclerosis Subtypes. [journal], [year]. doi:[DOI]
+> Epstein–Barr Virus and Multiple Sclerosis Subtypes.
 
 See `CITATION.cff` for machine-readable metadata.
 
