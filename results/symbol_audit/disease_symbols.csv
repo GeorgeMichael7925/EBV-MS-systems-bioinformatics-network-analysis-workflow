@@ -1,0 +1,10 @@
+Original_symbol,Issue,Final_gene,Outcome,Records,Diseases_n,Diseases,DOIDs,HGNC_status,Gene_checked,Diseases_without_gene
+AC011899.9,Not resolved by HGNChelper,,Removed (no single HGNC gene),1,1,Alzheimer's disease 5,DOID:0110037,Not in HGNC,,
+AC133785.1,Not resolved by HGNChelper,,Removed (no single HGNC gene),1,1,Common variable immunodeficiency 1,DOID:0081144,Not in HGNC,,
+ATXN7-2,Not resolved by HGNChelper,,Removed (no single HGNC gene),6,6,Huntington's disease-like 2; Kennedy's disease; Olivopontocerebellar atrophy; Spinocerebellar ataxia type 1; Spinocerebellar ataxia type 7; dentatorubral-pallidoluysian atrophy,DOID:0050954; DOID:0050958; DOID:0060161; DOID:0060162; DOID:0090104; DOID:14784,Not in HGNC; ATXN7 (suffix removed): Approved symbol,ATXN7,0
+ENSP00000478249,Not resolved by HGNChelper,,Removed (no single HGNC gene),1,1,Frontotemporal dementia and/or amyotrophic lateral sclerosis 1,DOID:0060213,Not in HGNC,,
+MATR3-2,Not resolved by HGNChelper,,Removed (no single HGNC gene),2,2,Frontotemporal dementia and/or amyotrophic lateral sclerosis 1; Multisystem proteinopathy,DOID:0060213; DOID:070355,Not in HGNC; MATR3 (suffix removed): Approved symbol,MATR3,0
+NBPF19-2,Not resolved by HGNChelper,,Removed (no single HGNC gene),1,1,Neuronal intranuclear inclusion disease,DOID:0081294,Not in HGNC; NBPF19 (suffix removed): Approved symbol,NBPF19,0
+PARL-2,Not resolved by HGNChelper,,Removed (no single HGNC gene),1,1,Parkinson's disease 6,DOID:0060369,Not in HGNC; PARL (suffix removed): Approved symbol,PARL,0
+SOD2-2,Not resolved by HGNChelper,,Removed (no single HGNC gene),1,1,Ulcerative colitis,DOID:8577,Not in HGNC; SOD2 (suffix removed): Approved symbol,SOD2,1
+TRU-TCA1,Not resolved by HGNChelper,,Removed (no single HGNC gene),1,1,Pontocerebellar hypoplasia type 2D,DOID:0060270,Not in HGNC,,

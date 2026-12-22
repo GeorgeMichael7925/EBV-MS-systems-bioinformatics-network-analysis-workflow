@@ -1,0 +1,51 @@
+name,n_genes,isolated
+Ateline herpesvirus 3,1,FALSE
+Bovine herpesvirus 1.1 (strain Cooper),1,FALSE
+Bovine herpesvirus 1.1 (strain Jura),3,FALSE
+Bovine herpesvirus 1.1 (strain P8-2),1,FALSE
+Bovine herpesvirus 4,1,FALSE
+Bovine herpesvirus type 1.1,1,FALSE
+Cercopithecine herpesvirus 12,4,FALSE
+Elephantid herpesvirus 1 (isolate Asian elephant/Berlin/Kiba/1998),1,FALSE
+Epstein-Barr virus (strain AG876),978,FALSE
+Epstein-Barr virus (strain B95-8),1029,FALSE
+Epstein-Barr virus (strain GD1),583,FALSE
+Equid alphaherpesvirus 1,1,FALSE
+Equid gammaherpesvirus 2,1,FALSE
+Equine herpesvirus 1 (strain Ab4p),1,FALSE
+Equine herpesvirus 1 (strain Kentucky A),3,FALSE
+Equine herpesvirus 2 (strain 86/87),3,FALSE
+Gallid alphaherpesvirus 2,14,FALSE
+Human alphaherpesvirus 1 strain RH2,1,FALSE
+Human cytomegalovirus,4,FALSE
+Human cytomegalovirus (strain AD169),32,FALSE
+Human cytomegalovirus (strain Merlin),1995,FALSE
+Human cytomegalovirus (strain Towne),22,FALSE
+Human herpesvirus 1,34,FALSE
+Human herpesvirus 1 (strain 17),567,FALSE
+Human herpesvirus 1 (strain KOS),1,FALSE
+Human herpesvirus 2,6,FALSE
+Human herpesvirus 2 (strain 333),7,FALSE
+Human herpesvirus 2 (strain HG52),14,FALSE
+Human herpesvirus 3,2,FALSE
+Human herpesvirus 4 type 2,1,FALSE
+Human herpesvirus 6A (strain Uganda-1102),2,FALSE
+Human herpesvirus 6B (strain Z29),4,FALSE
+Human herpesvirus 8,588,FALSE
+Human herpesvirus 8 type M,159,FALSE
+Human herpesvirus 8 type P (isolate GK18),347,FALSE
+Murid herpesvirus 1,13,FALSE
+Murid herpesvirus 1 (strain K181),34,FALSE
+Murid herpesvirus 4,208,FALSE
+Saimiriine herpesvirus 2 (strain 11),5,FALSE
+bovine alphaherpesvirus 1,2,FALSE
+Saimiriine herpesvirus 2 (strain 488),4,FALSE
+Human herpesvirus 6A (strain GS),1,FALSE
+Macacine gammaherpesvirus 4,1,FALSE
+Varicella-zoster virus (strain Oka vaccine),3,FALSE
+Murid herpesvirus 1 (strain Smith),1,FALSE
+Gallid herpesvirus 2 (strain Chicken/Md5/ATCC VR-987),1,FALSE
+Murine herpesvirus 72,2,FALSE
+Human herpesvirus 1 (strain Patton),1,FALSE
+Suid herpesvirus 1,4,FALSE
+Human herpesvirus 1 (strain F),2,TRUE

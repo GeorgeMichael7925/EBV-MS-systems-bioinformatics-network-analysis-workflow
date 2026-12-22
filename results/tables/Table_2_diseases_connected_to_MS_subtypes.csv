@@ -1,0 +1,22 @@
+DOID,Disease,Category,MS_subtypes,N_subtypes
+DOID:0080767,Autoimmune myocarditis,Autoimmune,PPMS;SPMS;RRMS,3
+DOID:0040089,Autoimmune optic neuritis,Autoimmune,PPMS;SPMS;RRMS,3
+DOID:8924,Autoimmune thrombocytopenic purpura,Autoimmune,PPMS;SPMS;RRMS,3
+DOID:7188,Autoimmune thyroiditis,Autoimmune,PPMS;SPMS;RRMS,3
+DOID:0040088,Autoimmune uveitis,Autoimmune,PPMS;SPMS;RRMS,3
+DOID:13241,Behcet's disease,Autoimmune,PPMS;SPMS;RRMS,3
+DOID:0081291,Chronic traumatic encephalopathy,Neurodegenerative,PPMS;SPMS;RRMS,3
+DOID:0090110,Immune dysregulation-polyendocrinopathy-enteropathy-X-linked syndrome,Autoimmune,PPMS;SPMS;RRMS,3
+DOID:676,Juvenile rheumatoid arthritis,Autoimmune,PPMS;SPMS;RRMS,3
+DOID:12217,Lewy body dementia,Neurodegenerative,PPMS;SPMS;RRMS,3
+DOID:0080741,Limbic encephalitis,Autoimmune,PPMS;SPMS;RRMS,3
+DOID:8869,Neuromyelitis optica,Autoimmune,PPMS;SPMS;RRMS,3
+DOID:0080745,Polymyositis,Autoimmune,PPMS;SPMS;RRMS,3
+DOID:0111457,STING-associated vasculopathy with onset in infancy,Autoimmune,PPMS;SPMS;RRMS,3
+DOID:12894,Sjogren's syndrome,Autoimmune,PPMS;SPMS;RRMS,3
+DOID:8577,Ulcerative colitis,Autoimmune,PPMS;SPMS;RRMS,3
+DOID:0090029,CINCA Syndrome,Autoimmune,RRMS,1
+DOID:0040100,Hirata disease,Autoimmune,RRMS,1
+DOID:6196,Reactive arthritis,Autoimmune,RRMS,1
+DOID:13375,Temporal arteritis,Autoimmune,RRMS,1
+DOID:14256,adult-onset Still's disease,Autoimmune,RRMS,1

@@ -1,0 +1,66 @@
+name,type,wrapped
+Autoimmune myocarditis,Disease,Autoimmune myocarditis
+Autoimmune optic neuritis,Disease,"Autoimmune optic
+neuritis"
+Autoimmune thrombocytopenic purpura,Disease,"Autoimmune
+thrombocytopenic
+purpura"
+Autoimmune thyroiditis,Disease,Autoimmune thyroiditis
+Autoimmune uveitis,Disease,Autoimmune uveitis
+Behcet's disease,Disease,Behcet's disease
+CINCA Syndrome,Disease,CINCA Syndrome
+Chronic traumatic encephalopathy,Disease,"Chronic traumatic
+encephalopathy"
+Hirata disease,Disease,Hirata disease
+Immune dysregulation-polyendocrinopathy-enteropathy-X-linked syndrome,Disease,"Immune
+dysregulation-polyendocrinopathy-enteropathy-X-linked
+syndrome"
+Juvenile rheumatoid arthritis,Disease,"Juvenile rheumatoid
+arthritis"
+Lewy body dementia,Disease,Lewy body dementia
+Limbic encephalitis,Disease,Limbic encephalitis
+Neuromyelitis optica,Disease,Neuromyelitis optica
+Polymyositis,Disease,Polymyositis
+Primary progressive multiple sclerosis,MS subtype,"Primary progressive
+multiple sclerosis"
+Reactive arthritis,Disease,Reactive arthritis
+Secondary progressive multiple sclerosis,MS subtype,"Secondary progressive
+multiple sclerosis"
+Sjogren's syndrome,Disease,Sjogren's syndrome
+Temporal arteritis,Disease,Temporal arteritis
+adult-onset Still's disease,Disease,"adult-onset Still's
+disease"
+relapsing-remitting multiple sclerosis,MS subtype,"relapsing-remitting
+multiple sclerosis"
+Epstein-Barr virus (strain AG876),Virus,"Epstein-Barr virus
+(strain AG876)"
+Epstein-Barr virus (strain B95-8),Virus,"Epstein-Barr virus
+(strain B95-8)"
+Epstein-Barr virus (strain GD1),Virus,"Epstein-Barr virus
+(strain GD1)"
+Human cytomegalovirus,Virus,Human cytomegalovirus
+Human cytomegalovirus (strain AD169),Virus,"Human cytomegalovirus
+(strain AD169)"
+Human cytomegalovirus (strain Merlin),Virus,"Human cytomegalovirus
+(strain Merlin)"
+Human cytomegalovirus (strain Towne),Virus,"Human cytomegalovirus
+(strain Towne)"
+Human herpesvirus 1,Virus,Human herpesvirus 1
+Human herpesvirus 1 (strain 17),Virus,"Human herpesvirus 1
+(strain 17)"
+Human herpesvirus 8,Virus,Human herpesvirus 8
+Human herpesvirus 8 type M,Virus,"Human herpesvirus 8
+type M"
+Human herpesvirus 8 type P (isolate GK18),Virus,"Human herpesvirus 8
+type P (isolate GK18)"
+Murid herpesvirus 1 (strain K181),Virus,"Murid herpesvirus 1
+(strain K181)"
+Murid herpesvirus 4,Virus,Murid herpesvirus 4
+Saimiriine herpesvirus 2 (strain 488),Virus,"Saimiriine herpesvirus
+2 (strain 488)"
+bovine alphaherpesvirus 1,Virus,"bovine
+alphaherpesvirus 1"
+Ulcerative colitis,Disease,Ulcerative colitis
+STING-associated vasculopathy with onset in infancy,Disease,"STING-associated
+vasculopathy with
+onset in infancy"

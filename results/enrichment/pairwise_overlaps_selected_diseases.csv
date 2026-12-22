@@ -1,0 +1,10 @@
+Disease,MS_subtype,Subtype,Shared_genes,Genes,Eligible
+Autoimmune thyroiditis,relapsing-remitting multiple sclerosis,RRMS,10,CD4; CD8A; FOXP3; HLA-DRB1; IFNG; IL10; IL17A; IL2; IL6; TNF,TRUE
+Autoimmune thyroiditis,Secondary progressive multiple sclerosis,SPMS,3,CD4; CD8A; IFNG,TRUE
+Autoimmune thyroiditis,Primary progressive multiple sclerosis,PPMS,1,CD4,FALSE
+Sjogren's syndrome,relapsing-remitting multiple sclerosis,RRMS,6,CD4; CD8A; IFNG; IL17A; IL6; TNF,TRUE
+Sjogren's syndrome,Secondary progressive multiple sclerosis,SPMS,3,CD4; CD8A; IFNG,TRUE
+Sjogren's syndrome,Primary progressive multiple sclerosis,PPMS,1,CD4,FALSE
+Neuromyelitis optica,relapsing-remitting multiple sclerosis,RRMS,6,CD19; IFNB1; IL6; MBP; MOG; NEFL,TRUE
+Neuromyelitis optica,Secondary progressive multiple sclerosis,SPMS,4,IFNB1; MBP; MOG; NEFL,TRUE
+Neuromyelitis optica,Primary progressive multiple sclerosis,PPMS,4,IFNB1; MBP; MOG; NEFL,TRUE

@@ -1,0 +1,339 @@
+disease_identifier,disease_name,size,category
+DOID:0040088,Autoimmune uveitis,7,Autoimmune
+DOID:0040089,Autoimmune optic neuritis,1,Autoimmune
+DOID:0040090,Autoimmune gastritis,4,Autoimmune
+DOID:0040100,Hirata disease,3,Autoimmune
+DOID:0050167,Autoimmune polyendocrine syndrome type 1,4,Autoimmune
+DOID:0050168,Autoimmune polyendocrine syndrome type 2,2,Autoimmune
+DOID:0050214,Lambert-Eaton myasthenic syndrome,10,Autoimmune
+DOID:0050429,Hailey-Hailey disease,4,Autoimmune
+DOID:0050433,Fatal familial insomnia,2,Neurodegenerative
+DOID:0050530,Intermediate spinal muscular atrophy,2,Neurodegenerative
+DOID:0050554,X-linked sideroblastic anemia with ataxia,2,Neurodegenerative
+DOID:0050678,Blau syndrome,6,Autoimmune
+DOID:0050711,Aceruloplasminemia,14,Neurodegenerative
+DOID:0050719,Cerebral folate receptor alpha deficiency,1,Neurodegenerative
+DOID:0050752,Amyotrophic lateral sclerosis type 8,6,Neurodegenerative
+DOID:0050754,Ataxia with oculomotor apraxia type 1,3,Neurodegenerative
+DOID:0050755,Spinocerebellar ataxia with axonal neuropathy 2,7,Neurodegenerative
+DOID:0050757,deafness-dystonia-optic neuronopathy syndrome,4,Neurodegenerative
+DOID:0050766,Choreaacanthocytosis,5,Neurodegenerative
+DOID:0050772,Spastic ataxia 1,1,Neurodegenerative
+DOID:0050783,Secondary progressive multiple sclerosis,12,MS
+DOID:0050784,Primary progressive multiple sclerosis,5,MS
+DOID:0050831,Familial encephalopathy with neuroserpin inclusion bodies,1,Neurodegenerative
+DOID:0050879,Fragile X-associated tremor/ataxia syndrome,9,Neurodegenerative
+DOID:0050882,Spinocerebellar ataxia type 5,6,Neurodegenerative
+DOID:0050883,Infantile cerebellar-retinal degeneration,1,Neurodegenerative
+DOID:0050886,Troyer syndrome,2,Neurodegenerative
+DOID:0050941,Spastic ataxia 2,2,Neurodegenerative
+DOID:0050943,Spastic ataxia 4,1,Neurodegenerative
+DOID:0050944,Spastic ataxia 5,2,Neurodegenerative
+DOID:0050946,Charlevoix-Saguenay spastic ataxia,2,Neurodegenerative
+DOID:0050954,Spinocerebellar ataxia type 1,5,Neurodegenerative
+DOID:0050956,Spinocerebellar ataxia type 6,2,Neurodegenerative
+DOID:0050957,Spinocerebellar ataxia type 4,3,Neurodegenerative
+DOID:0050958,Spinocerebellar ataxia type 7,6,Neurodegenerative
+DOID:0050959,Spinocerebellar ataxia type 8,5,Neurodegenerative
+DOID:0050960,Spinocerebellar ataxia type 10,2,Neurodegenerative
+DOID:0050961,Spinocerebellar ataxia type 11,4,Neurodegenerative
+DOID:0050962,Spinocerebellar ataxia type 12,2,Neurodegenerative
+DOID:0050963,Spinocerebellar ataxia type 13,2,Neurodegenerative
+DOID:0050964,Spinocerebellar ataxia type 14,1,Neurodegenerative
+DOID:0050965,Spinocerebellar ataxia type 15,1,Neurodegenerative
+DOID:0050967,Spinocerebellar ataxia type 17,1,Neurodegenerative
+DOID:0050968,"Autosomal dominant cerebellar ataxia, deafness and narcolepsy",1,Neurodegenerative
+DOID:0050969,Spinocerebellar ataxia type 18,1,Neurodegenerative
+DOID:0050970,Spinocerebellar ataxia type 19/22,1,Neurodegenerative
+DOID:0050972,Spinocerebellar ataxia type 21,1,Neurodegenerative
+DOID:0050973,Spinocerebellar ataxia type 23,1,Neurodegenerative
+DOID:0050974,Spinocerebellar ataxia type 25,2,Neurodegenerative
+DOID:0050976,Spinocerebellar ataxia type 27,1,Neurodegenerative
+DOID:0050977,Spinocerebellar ataxia type 28,3,Neurodegenerative
+DOID:0050978,Spinocerebellar ataxia type 29,1,Neurodegenerative
+DOID:0050980,Spinocerebellar ataxia type 31,1,Neurodegenerative
+DOID:0050981,Spinocerebellar ataxia type 34,1,Neurodegenerative
+DOID:0050982,Spinocerebellar ataxia type 35,1,Neurodegenerative
+DOID:0050983,Spinocerebellar ataxia type 36,1,Neurodegenerative
+DOID:0050984,Spinocerebellar ataxia type 37,2,Neurodegenerative
+DOID:0050985,Spinocerebellar ataxia type 38,1,Neurodegenerative
+DOID:0050986,Spinocerebellar ataxia type 40,1,Neurodegenerative
+DOID:0050989,Episodic ataxia type 1,6,Neurodegenerative
+DOID:0050990,Episodic ataxia type 2,3,Neurodegenerative
+DOID:0050993,Episodic ataxia type 5,1,Neurodegenerative
+DOID:0050994,Episodic ataxia type 6,2,Neurodegenerative
+DOID:0050996,Episodic ataxia type 8,1,Neurodegenerative
+DOID:0050998,Nonprogressive cerebellar ataxia with mental retardation,1,Neurodegenerative
+DOID:0050999,Autosomal recessive spinocerebellar ataxia 10,1,Neurodegenerative
+DOID:0060161,Kennedy's disease,13,Neurodegenerative
+DOID:0060162,dentatorubral-pallidoluysian atrophy,21,Neurodegenerative
+DOID:0060194,Amyotrophic lateral sclerosis type 2,2,Neurodegenerative
+DOID:0060196,Amyotrophic lateral sclerosis type 4,3,Neurodegenerative
+DOID:0060198,Amyotrophic lateral sclerosis type 6,1,Neurodegenerative
+DOID:0060202,Amyotrophic lateral sclerosis type 11,2,Neurodegenerative
+DOID:0060205,Frontotemporal dementia and/or amyotrophic lateral sclerosis 6,1,Neurodegenerative
+DOID:0060207,Amyotrophic lateral sclerosis type 16,1,Neurodegenerative
+DOID:0060213,Frontotemporal dementia and/or amyotrophic lateral sclerosis 1,18,Neurodegenerative
+DOID:0060218,CREST syndrome,1,Autoimmune
+DOID:0060245,Mast syndrome,2,Neurodegenerative
+DOID:0060246,MASA syndrome,2,Neurodegenerative
+DOID:0060265,Pontocerebellar hypoplasia type 1A,1,Neurodegenerative
+DOID:0060266,Pontocerebellar hypoplasia type 1B,9,Neurodegenerative
+DOID:0060267,Pontocerebellar hypoplasia type 2A,1,Neurodegenerative
+DOID:0060270,Pontocerebellar hypoplasia type 2D,2,Neurodegenerative
+DOID:0060271,Pontocerebellar hypoplasia type 2E,2,Neurodegenerative
+DOID:0060272,Pontocerebellar hypoplasia type 3,1,Neurodegenerative
+DOID:0060273,Pontocerebellar hypoplasia type 4,1,Neurodegenerative
+DOID:0060274,Pontocerebellar hypoplasia type 5,1,Neurodegenerative
+DOID:0060275,Pontocerebellar hypoplasia type 6,1,Neurodegenerative
+DOID:0060276,Pontocerebellar hypoplasia type 7,2,Neurodegenerative
+DOID:0060277,Pontocerebellar hypoplasia type 8,1,Neurodegenerative
+DOID:0060278,Pontocerebellar hypoplasia type 9,1,Neurodegenerative
+DOID:0060279,Pontocerebellar hypoplasia type 10,1,Neurodegenerative
+DOID:0060369,Parkinson's disease 6,13,Neurodegenerative
+DOID:0060370,Parkinson's disease 7,1,Neurodegenerative
+DOID:0060372,Parkinson's disease 15,3,Neurodegenerative
+DOID:0060486,Perry syndrome,2,Neurodegenerative
+DOID:0060491,SPOAN syndrome,2,Neurodegenerative
+DOID:0060694,Cayman type cerebellar ataxia,1,Neurodegenerative
+DOID:0060787,Hypomyelinating leukodystrophy 2,2,Neurodegenerative
+DOID:0060788,Hypomyelinating leukodystrophy 10,1,Neurodegenerative
+DOID:0060789,Hypomyelinating leukodystrophy 4,1,Neurodegenerative
+DOID:0060790,Hypomyelinating leukodystrophy 3,1,Neurodegenerative
+DOID:0060792,Hypomyelinating leukodystrophy 11,1,Neurodegenerative
+DOID:0060793,Hypomyelinating leukodystrophy 5,2,Neurodegenerative
+DOID:0060795,Hypomyelinating leukodystrophy 13,1,Neurodegenerative
+DOID:0060797,Hypomyelinating leukodystrophy 8,1,Neurodegenerative
+DOID:0060798,Hypomyelinating leukodystrophy 6,1,Neurodegenerative
+DOID:0060935,Infantile hypotonia with psychomotor retardation and characteristic facies-3,1,Neurodegenerative
+DOID:0070029,ITM2B-related cerebral amyloid angiopathy 1,12,Neurodegenerative
+DOID:0070030,ITM2B-related cerebral amyloid angiopathy 2,13,Neurodegenerative
+DOID:0070158,Hereditary sensory neuropathy type 1E,1,Neurodegenerative
+DOID:0070241,Primary coenzyme Q10 deficiency 4,9,Neurodegenerative
+DOID:0070351,Spinal muscular atrophy with lower extremity predominant 1,1,Neurodegenerative
+DOID:0070352,stress-induced childhood-onset neurodegeneration with variable ataxia and seizures,2,Neurodegenerative
+DOID:0070358,Primary biliary cholangitis 1,1,Autoimmune
+DOID:0070367,Leukoencephalopathy with vanishing white matter 5,4,Neurodegenerative
+DOID:0070396,Progressive leukoencephalopathy with ovarian failure,5,Neurodegenerative
+DOID:0070399,Hypomyelinating leukodystrophy 18,2,Neurodegenerative
+DOID:0070400,Hypomyelinating leukodystrophy 19,1,Neurodegenerative
+DOID:0070404,Hypomyelinating leukodystrophy 17,2,Neurodegenerative
+DOID:0070405,Hypomyelinating leukodystrophy 16,3,Neurodegenerative
+DOID:0070456,Hereditary spastic paraplegia 87,3,Neurodegenerative
+DOID:0070465,Spinocerebellar ataxia with axonal neuropathy type 3,1,Neurodegenerative
+DOID:0070474,childhood-onset neurodegeneration with brain atrophy,1,Neurodegenerative
+DOID:0070486,Parkinson's disease 25,2,Neurodegenerative
+DOID:0080029,Autosomal recessive spinocerebellar ataxia 16,2,Neurodegenerative
+DOID:0080042,Autosomal recessive spinocerebellar ataxia 18,1,Neurodegenerative
+DOID:0080058,Autosomal recessive spinocerebellar ataxia 14,1,Neurodegenerative
+DOID:0080059,Autosomal recessive spinocerebellar ataxia 7,1,Neurodegenerative
+DOID:0080060,Autosomal recessive spinocerebellar ataxia 12,1,Neurodegenerative
+DOID:0080061,Autosomal recessive spinocerebellar ataxia 2,2,Neurodegenerative
+DOID:0080062,Autosomal recessive spinocerebellar ataxia 13,1,Neurodegenerative
+DOID:0080064,Autosomal recessive spinocerebellar ataxia 17,1,Neurodegenerative
+DOID:0080065,Autosomal recessive spinocerebellar ataxia 19,1,Neurodegenerative
+DOID:0080066,Autosomal recessive spinocerebellar ataxia 20,5,Neurodegenerative
+DOID:0080067,Charcot-Marie-Tooth disease type 5,1,Neurodegenerative
+DOID:0080122,Alpers-Huttenlocher syndrome,7,Neurodegenerative
+DOID:0080136,Multiple mitochondrial dysfunctions syndrome 4,1,Neurodegenerative
+DOID:0080195,Marinesco-Sjogren syndrome,1,Neurodegenerative
+DOID:0080287,Spinocerebellar ataxia 45,1,Neurodegenerative
+DOID:0080296,Hypomyelinating leukodystrophy 14,3,Neurodegenerative
+DOID:0080317,Megalencephalic leukoencephalopathy with subcortical cysts 2B,1,Neurodegenerative
+DOID:0080318,Megalencephalic leukoencephalopathy with subcortical cysts 2A,1,Neurodegenerative
+DOID:0080451,Developmental and epileptic encephalopathy 29,1,Neurodegenerative
+DOID:0080458,Developmental and epileptic encephalopathy 35,1,Neurodegenerative
+DOID:0080474,Pustular psoriasis 14,4,Autoimmune
+DOID:0080476,Peroxisome biogenesis disorder 1A,1,Neurodegenerative
+DOID:0080477,Peroxisome biogenesis disorder 2A,1,Neurodegenerative
+DOID:0080478,Peroxisome biogenesis disorder 3A,3,Neurodegenerative
+DOID:0080479,Peroxisome biogenesis disorder 4A,1,Neurodegenerative
+DOID:0080483,Peroxisome biogenesis disorder 8A,1,Neurodegenerative
+DOID:0080485,Peroxisome biogenesis disorder 11A,2,Neurodegenerative
+DOID:0080504,Parkinson's disease 22,1,Neurodegenerative
+DOID:0080523,adult-onset leukoencephalopathy with axonal spheroids and pigmented glia,4,Neurodegenerative
+DOID:0080539,PEHO syndrome,2,Neurodegenerative
+DOID:0080632,Fazio-Londe disease,3,Neurodegenerative
+DOID:0080741,Limbic encephalitis,24,Autoimmune
+DOID:0080742,Autoimmune cholangitis,1,Autoimmune
+DOID:0080744,Antisynthetase syndrome,21,Autoimmune
+DOID:0080745,Polymyositis,22,Autoimmune
+DOID:0080767,Autoimmune myocarditis,3,Autoimmune
+DOID:0080786,Brown-Vialetto-Van Laere syndrome 2,1,Neurodegenerative
+DOID:0080841,Pemphigoid,9,Autoimmune
+DOID:0080846,Latent autoimmune diabetes in adults,5,Autoimmune
+DOID:0080851,IgA pemphigus,6,Autoimmune
+DOID:0080852,Paraneoplastic pemphigus,12,Autoimmune
+DOID:0080994,Autoimmune epilepsy,5,Autoimmune
+DOID:0081007,RNASET2-deficient cystic leukoencephalopathy,1,Neurodegenerative
+DOID:0081120,Graves ophthalmopathy,3,Autoimmune
+DOID:0081152,Common variable immunodeficiency 10,1,Autoimmune
+DOID:0081240,Peroxisome biogenesis disorder 1B,1,Neurodegenerative
+DOID:0081242,"Autoimmune interstitial lung, joint, and kidney disease",3,Autoimmune
+DOID:0081274,Peroxisome biogenesis disorder 14B,1,Neurodegenerative
+DOID:0081291,Chronic traumatic encephalopathy,7,Neurodegenerative
+DOID:0081294,Neuronal intranuclear inclusion disease,5,Neurodegenerative
+DOID:0081327,"Neurodevelopmental disorder with regression, abnormal movements, loss of speech, and seizures",1,Neurodegenerative
+DOID:0081356,"Spinal muscular atrophy, Jokela type",2,Neurodegenerative
+DOID:0081383,ataxia-oculomotor apraxia type 4,1,Neurodegenerative
+DOID:0081386,TANGO2-related metabolic encephalopathy and arrythmias,1,Neurodegenerative
+DOID:0081389,Logopenic progressive aphasia,4,Neurodegenerative
+DOID:0081419,childhood-onset dystonia with optic atrophy and basal ganglia abnormalities,2,Neurodegenerative
+DOID:0081427,Autosomal recessive distal hereditary motor neuronopathy 8,1,Neurodegenerative
+DOID:0081435,Peroxisome biogenesis disorder 6B,1,Neurodegenerative
+DOID:0081438,Peroxisome biogenesis disorder 9B,1,Neurodegenerative
+DOID:0081451,PFAPA syndrome,2,Autoimmune
+DOID:0090028,Familial isolated deficiency of vitamin E,1,Neurodegenerative
+DOID:0090029,CINCA Syndrome,19,Autoimmune
+DOID:0090104,Huntington's disease-like 2,7,Neurodegenerative
+DOID:0090110,Immune dysregulation-polyendocrinopathy-enteropathy-X-linked syndrome,11,Autoimmune
+DOID:0090113,RIDDLE syndrome,5,Neurodegenerative
+DOID:0090115,Spinocerebellar ataxia with axonal neuropathy 1,7,Neurodegenerative
+DOID:0110096,short-rib thoracic dysplasia 14 with polydactyly,1,Neurodegenerative
+DOID:0110116,Autoimmune lymphoproliferative syndrome type 2B,7,Autoimmune
+DOID:0110720,Neuronal ceroid lipofuscinosis 4,2,Neurodegenerative
+DOID:0110721,Neuronal ceroid lipofuscinosis 1,2,Neurodegenerative
+DOID:0110722,Neuronal ceroid lipofuscinosis 7,1,Neurodegenerative
+DOID:0110724,Neuronal ceroid lipofuscinosis 8 northern epilepsy variant,4,Neurodegenerative
+DOID:0110725,Neuronal ceroid lipofuscinosis 10,1,Neurodegenerative
+DOID:0110726,Neuronal ceroid lipofuscinosis 2,1,Neurodegenerative
+DOID:0110728,Neuronal ceroid lipofuscinosis 5,1,Neurodegenerative
+DOID:0110729,Neuronal ceroid lipofuscinosis 6A,1,Neurodegenerative
+DOID:0110731,Neuronal ceroid lipofuscinosis 3,11,Neurodegenerative
+DOID:0110732,Neuronal ceroid lipofuscinosis 11,1,Neurodegenerative
+DOID:0110735,Neurodegeneration with brain iron accumulation 2a,7,Neurodegenerative
+DOID:0110736,Neurodegeneration with brain iron accumulation 2b,1,Neurodegenerative
+DOID:0110737,Neurodegeneration with brain iron accumulation 3,11,Neurodegenerative
+DOID:0110738,Neurodegeneration with brain iron accumulation 4,1,Neurodegenerative
+DOID:0110739,Neurodegeneration with brain iron accumulation 5,11,Neurodegenerative
+DOID:0110740,Neurodegeneration with brain iron accumulation 6,1,Neurodegenerative
+DOID:0110744,Type 1 diabetes mellitus 5,1,Autoimmune
+DOID:0110750,Type 1 diabetes mellitus 11,1,Autoimmune
+DOID:0110754,Type 1 diabetes mellitus 17,1,Autoimmune
+DOID:0110763,Hereditary spastic paraplegia 10,16,Neurodegenerative
+DOID:0110764,Hereditary spastic paraplegia 11,2,Neurodegenerative
+DOID:0110766,Hereditary spastic paraplegia 13,5,Neurodegenerative
+DOID:0110768,Hereditary spastic paraplegia 15,2,Neurodegenerative
+DOID:0110770,Hereditary spastic paraplegia 17,5,Neurodegenerative
+DOID:0110771,Hereditary spastic paraplegia 18,8,Neurodegenerative
+DOID:0110773,Hereditary spastic paraplegia 2,7,Neurodegenerative
+DOID:0110774,Hereditary spastic paraplegia 23,2,Neurodegenerative
+DOID:0110777,Hereditary spastic paraplegia 26,4,Neurodegenerative
+DOID:0110778,Hereditary spastic paraplegia 27,1,Neurodegenerative
+DOID:0110779,Hereditary spastic paraplegia 28,7,Neurodegenerative
+DOID:0110781,Hereditary spastic paraplegia 30,10,Neurodegenerative
+DOID:0110782,Hereditary spastic paraplegia 31,2,Neurodegenerative
+DOID:0110786,Hereditary spastic paraplegia 35,14,Neurodegenerative
+DOID:0110787,Hereditary spastic paraplegia 36,1,Neurodegenerative
+DOID:0110791,Hereditary spastic paraplegia 3A,1,Neurodegenerative
+DOID:0110792,Hereditary spastic paraplegia 4,1,Neurodegenerative
+DOID:0110794,Hereditary spastic paraplegia 42,4,Neurodegenerative
+DOID:0110795,Hereditary spastic paraplegia 43,3,Neurodegenerative
+DOID:0110796,Hereditary spastic paraplegia 44,3,Neurodegenerative
+DOID:0110797,Hereditary spastic paraplegia 45,1,Neurodegenerative
+DOID:0110798,Hereditary spastic paraplegia 46,1,Neurodegenerative
+DOID:0110799,Hereditary spastic paraplegia 47,1,Neurodegenerative
+DOID:0110800,Hereditary spastic paraplegia 48,1,Neurodegenerative
+DOID:0110801,Hereditary spastic paraplegia 49,5,Neurodegenerative
+DOID:0110802,Hereditary spastic paraplegia 50,8,Neurodegenerative
+DOID:0110803,Hereditary spastic paraplegia 51,1,Neurodegenerative
+DOID:0110804,Hereditary spastic paraplegia 52,1,Neurodegenerative
+DOID:0110806,Hereditary spastic paraplegia 54,1,Neurodegenerative
+DOID:0110807,Hereditary spastic paraplegia 55,1,Neurodegenerative
+DOID:0110808,Hereditary spastic paraplegia 56,1,Neurodegenerative
+DOID:0110810,Hereditary spastic paraplegia 5A,6,Neurodegenerative
+DOID:0110811,Hereditary spastic paraplegia 6,1,Neurodegenerative
+DOID:0110812,Hereditary spastic paraplegia 61,5,Neurodegenerative
+DOID:0110816,Hereditary spastic paraplegia 7,1,Neurodegenerative
+DOID:0110818,Hereditary spastic paraplegia 73,2,Neurodegenerative
+DOID:0110821,Hereditary spastic paraplegia 76,5,Neurodegenerative
+DOID:0110822,Hereditary spastic paraplegia 77,1,Neurodegenerative
+DOID:0110823,Hereditary spastic paraplegia 8,1,Neurodegenerative
+DOID:0110851,Rhizomelic chondrodysplasia punctata type 1,6,Neurodegenerative
+DOID:0110983,Joubert syndrome 14,2,Neurodegenerative
+DOID:0110988,Joubert syndrome 2,1,Neurodegenerative
+DOID:0110989,Joubert syndrome 20,1,Neurodegenerative
+DOID:0110997,Joubert syndrome 28,1,Neurodegenerative
+DOID:0110998,Joubert syndrome 3,4,Neurodegenerative
+DOID:0111004,Joubert syndrome 9,1,Neurodegenerative
+DOID:0111064,Autosomal recessive distal hereditary motor neuronopathy 1,3,Neurodegenerative
+DOID:0111155,Autosomal recessive spinocerebellar ataxia 21,1,Neurodegenerative
+DOID:0111194,Autosomal dominant adult-onset proximal spinal muscular atrophy,1,Neurodegenerative
+DOID:0111196,X-linked distal spinal muscular atrophy 3,1,Neurodegenerative
+DOID:0111202,Autosomal dominant distal hereditary motor neuronopathy 14,1,Neurodegenerative
+DOID:0111209,Autosomal dominant distal hereditary motor neuronopathy 4,1,Neurodegenerative
+DOID:0111210,Autosomal dominant distal hereditary motor neuronopathy 6,1,Neurodegenerative
+DOID:0111213,Autosomal recessive distal hereditary motor neuronopathy 4,1,Neurodegenerative
+DOID:0111219,Friedreich ataxia 2,1,Neurodegenerative
+DOID:0111251,Parkinson's disease 21,3,Neurodegenerative
+DOID:0111280,Psoriasis 4,5,Autoimmune
+DOID:0111281,Psoriasis 15,1,Autoimmune
+DOID:0111385,Inclusion body myopathy with early-onset Paget disease of bone with or without frontotemporal dementia 1,2,Neurodegenerative
+DOID:0111433,Optic atrophy 3,1,Neurodegenerative
+DOID:0111434,Optic atrophy 10,1,Neurodegenerative
+DOID:0111439,Optic atrophy 8,1,Neurodegenerative
+DOID:0111440,Optic atrophy 4,1,Neurodegenerative
+DOID:0111442,Optic atrophy 9,1,Neurodegenerative
+DOID:0111446,Progressive myoclonus epilepsy 3,1,Neurodegenerative
+DOID:0111457,STING-associated vasculopathy with onset in infancy,11,Autoimmune
+DOID:0111493,Combined oxidative phosphorylation deficiency 12,3,Neurodegenerative
+DOID:0111527,Spinal muscular atrophy with progressive myoclonic epilepsy,1,Neurodegenerative
+DOID:0111552,Scapuloperoneal spinal muscular atrophy,1,Neurodegenerative
+DOID:0111611,Autosomal recessive spinocerebellar ataxia 4,1,Neurodegenerative
+DOID:0111616,Autosomal recessive spinocerebellar ataxia 27,1,Neurodegenerative
+DOID:0111617,Autosomal recessive spinocerebellar ataxia 6,2,Neurodegenerative
+DOID:0111618,Autosomal recessive spinocerebellar ataxia 8,1,Neurodegenerative
+DOID:0111743,Cerebellar ataxia type 47,1,Neurodegenerative
+DOID:0111744,Cerebellar ataxia type 41,2,Neurodegenerative
+DOID:0111746,Cerebellar ataxia type 48,1,Neurodegenerative
+DOID:0111755,Leber hereditary optic neuropathy and dystonia,2,Neurodegenerative
+DOID:0111827,X-linked spinal muscular atrophy 2,1,Neurodegenerative
+DOID:0111829,X-linked spinocerebellar ataxia 1,1,Neurodegenerative
+DOID:0112107,McLeod syndrome,4,Neurodegenerative
+DOID:0112264,Woodhouse-Sakati syndrome,6,Neurodegenerative
+DOID:0112323,Pontocerebellar hypoplasia type 1D,4,Neurodegenerative
+DOID:0112324,Pontocerebellar hypoplasia type 11,2,Neurodegenerative
+DOID:0112327,Pontocerebellar hypoplasia type 12,1,Neurodegenerative
+DOID:0112330,Pontocerebellar hypoplasia type 1E,1,Neurodegenerative
+DOID:0112331,Pontocerebellar hypoplasia type 1F,1,Neurodegenerative
+DOID:0112334,Pontocerebellar hypoplasia type 1C,6,Neurodegenerative
+DOID:0112345,Hereditary spastic paraplegia 85,1,Neurodegenerative
+DOID:0112348,Hereditary spastic paraplegia 78,3,Neurodegenerative
+DOID:070355,Multisystem proteinopathy,10,Neurodegenerative
+DOID:11042,Felty's syndrome,1,Autoimmune
+DOID:11870,Pick's disease,14,Neurodegenerative
+DOID:12132,Granulomatosis with polyangiitis,6,Autoimmune
+DOID:12217,Lewy body dementia,31,Neurodegenerative
+DOID:12297,Vogt-Koyanagi-Harada disease,2,Autoimmune
+DOID:12376,Juvenile spinal muscular atrophy,2,Neurodegenerative
+DOID:12889,Miller Fisher syndrome,1,Autoimmune
+DOID:12894,Sjogren's syndrome,12,Autoimmune
+DOID:13137,Werdnig-Hoffmann disease,2,Neurodegenerative
+DOID:13241,Behcet's disease,20,Autoimmune
+DOID:13375,Temporal arteritis,3,Autoimmune
+DOID:1386,Abetalipoproteinemia,6,Neurodegenerative
+DOID:14043,Neonatal myasthenia gravis,1,Autoimmune
+DOID:14256,adult-onset Still's disease,7,Autoimmune
+DOID:14501,Sjogren-Larsson syndrome,1,Neurodegenerative
+DOID:14784,Olivopontocerebellar atrophy,3,Neurodegenerative
+DOID:2378,relapsing-remitting multiple sclerosis,21,MS
+DOID:2556,Relapsing polychondritis,1,Autoimmune
+DOID:2935,Chediak-Higashi syndrome,16,Neurodegenerative
+DOID:3492,Mixed connective tissue disease,7,Autoimmune
+DOID:4313,Epidermolysis bullosa acquisita,7,Autoimmune
+DOID:4795,"GM2 gangliosidosis, AB variant",1,Neurodegenerative
+DOID:4810,Cerebrotendinous xanthomatosis,3,Neurodegenerative
+DOID:4873,Anterior horn cell disease,1,Neurodegenerative
+DOID:6196,Reactive arthritis,6,Autoimmune
+DOID:636,Central pontine myelinolysis,1,Neurodegenerative
+DOID:648,Kuru,1,Neurodegenerative
+DOID:676,Juvenile rheumatoid arthritis,44,Autoimmune
+DOID:7188,Autoimmune thyroiditis,27,Autoimmune
+DOID:8506,Bullous pemphigoid,7,Autoimmune
+DOID:8508,Subcorneal pustular dermatosis,4,Autoimmune
+DOID:853,Polymyalgia rheumatica,1,Autoimmune
+DOID:8577,Ulcerative colitis,76,Autoimmune
+DOID:8869,Neuromyelitis optica,10,Autoimmune
+DOID:8924,Autoimmune thrombocytopenic purpura,5,Autoimmune
+DOID:8931,Evans' syndrome,2,Autoimmune
+DOID:9808,Goodpasture syndrome,5,Autoimmune

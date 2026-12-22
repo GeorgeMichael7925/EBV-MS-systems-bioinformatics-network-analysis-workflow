@@ -1,0 +1,339 @@
+DOID,Disease,Category,Genes,Degree,Strength,Betweenness_weighted,Betweenness_unweighted,Eigenvector,Clustering,Degree_rank,Strength_rank,Betweenness_weighted_rank,Betweenness_unweighted_rank,Eigenvector_rank,Clustering_rank
+DOID:0040088,Autoimmune uveitis,Autoimmune,7,14,3.5892182411857276,0.005934718100890208,0.001091086420304954,2.0285103507611695e-5,0.8021978021978022,35,43,33,70,92,86
+DOID:0040089,Autoimmune optic neuritis,Autoimmune,1,5,1.4744585315795329,0,0,2.7248148449458557e-5,1,89,109,96,96,87,1
+DOID:0040090,Autoimmune gastritis,Autoimmune,4,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0040100,Hirata disease,Autoimmune,3,6,1.6790466572704634,7.9482831708351e-4,0.003127286711208293,2.8125839305620846e-6,0.33333333333333337,79,99,76,43,126,154
+DOID:0050167,Autoimmune polyendocrine syndrome type 1,Autoimmune,4,4,1.1076664766729452,0,4.3715557439593045e-5,9.263987396868092e-7,0.8333333333333334,101,136,96,87,141,81
+DOID:0050168,Autoimmune polyendocrine syndrome type 2,Autoimmune,2,3,1.1924730245180666,0.0028967076444821253,0,1.1158081307063675e-6,1,116,128,50,96,137,1
+DOID:0050214,Lambert-Eaton myasthenic syndrome,Autoimmune,10,6,1.6713327866345291,0.0030380104564080826,0.003188517100194531,1.1408531499920166e-5,0.26666666666666666,79,100,46,42,104,162
+DOID:0050429,Hailey-Hailey disease,Autoimmune,4,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0050433,Fatal familial insomnia,Neurodegenerative,2,3,1.0230891446913515,0,0,2.784628365804542e-4,1,116,140,96,96,68,1
+DOID:0050530,Intermediate spinal muscular atrophy,Neurodegenerative,2,2,2,0,0,0,1,137,82,96,96,167,1
+DOID:0050554,X-linked sideroblastic anemia with ataxia,Neurodegenerative,2,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0050678,Blau syndrome,Autoimmune,6,6,1.1256499742446122,0,2.6494277236117e-5,9.641700630158736e-7,0.8666666666666666,79,134,96,88,140,77
+DOID:0050711,Aceruloplasminemia,Neurodegenerative,14,12,3.717419065961395,0,1.572486329003921e-4,0.11079883574677961,0.7424242424242423,44,40,96,81,38,93
+DOID:0050719,Cerebral folate receptor alpha deficiency,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0050752,Amyotrophic lateral sclerosis type 8,Neurodegenerative,6,8,2.2921636994770416,0,0.009811714003108662,1.6149788047303042e-5,0.42857142857142855,69,74,96,18,95,143
+DOID:0050754,Ataxia with oculomotor apraxia type 1,Neurodegenerative,3,5,2.237475314098437,0.008584145824501907,0.0028613819415006358,1.5724389995343991e-6,0.6,89,77,30,55,133,116
+DOID:0050755,Spinocerebellar ataxia with axonal neuropathy 2,Neurodegenerative,7,5,1.8337108124867172,0,0.0028613819415006358,1.1060213150016799e-6,0.6,89,94,96,55,138,116
+DOID:0050757,deafness-dystonia-optic neuronopathy syndrome,Neurodegenerative,4,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0050766,Choreaacanthocytosis,Neurodegenerative,5,5,1.364670992183358,0.005016249823371485,0.0018631766751833572,4.889123705419422e-6,0.4,89,113,37,63,116,146
+DOID:0050772,Spastic ataxia 1,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0050783,Secondary progressive multiple sclerosis,MS,12,18,3.6099728852633617,0,0.016627846693648644,1.4270264357272254e-4,0.5882352941176471,26,41,96,11,77,120
+DOID:0050784,Primary progressive multiple sclerosis,MS,5,18,3.9131267479541165,0.09394870707927087,0.016627846693648644,1.9981270652368011e-4,0.5882352941176471,26,38,3,11,71,120
+DOID:0050831,Familial encephalopathy with neuroserpin inclusion bodies,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0050879,Fragile X-associated tremor/ataxia syndrome,Neurodegenerative,9,10,1.6433423006293852,0.005016249823371485,0.005819597412246222,1.5757925346990354e-4,0.5333333333333333,56,103,37,30,74,128
+DOID:0050882,Spinocerebellar ataxia type 5,Neurodegenerative,6,3,0.7860105056961508,0.0028967076444821253,0.0028967076444821253,2.1150218651694685e-6,0.3333333333333333,116,167,50,46,131,155
+DOID:0050883,Infantile cerebellar-retinal degeneration,Neurodegenerative,1,1,1,0,0,0,0,170,141,96,96,167,166
+DOID:0050886,Troyer syndrome,Neurodegenerative,2,14,5.1594517182594135,3.532570298148933e-5,0,0.5202093808238538,1,35,24,88,96,19,1
+DOID:0050941,Spastic ataxia 2,Neurodegenerative,2,3,0.7166112590634537,0,0,0.0835169067484091,1,116,170,96,96,40,1
+DOID:0050943,Spastic ataxia 4,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0050944,Spastic ataxia 5,Neurodegenerative,2,1,0.4082482904638631,0,0,0.012812969105263755,0,170,198,96,96,54,166
+DOID:0050946,Charlevoix-Saguenay spastic ataxia,Neurodegenerative,2,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0050954,Spinocerebellar ataxia type 1,Neurodegenerative,5,6,1.3550000850703547,0,5.809413677530378e-4,1.9933660890358594e-4,0.8666666666666666,79,115,96,75,72,77
+DOID:0050956,Spinocerebellar ataxia type 6,Neurodegenerative,2,5,1.863839491086678,0,0,8.132349550738707e-5,1,89,92,96,96,80,1
+DOID:0050957,Spinocerebellar ataxia type 4,Neurodegenerative,3,3,0.9615373166065293,0,0.0013438980203291724,2.8356294439949645e-6,0.6666666666666666,116,159,96,67,125,105
+DOID:0050958,Spinocerebellar ataxia type 7,Neurodegenerative,6,6,1.1356429273546025,2.11954217888936e-4,1.9429136639819136e-5,5.614968307767954e-5,0.8666666666666666,79,132,80,89,83,77
+DOID:0050959,Spinocerebellar ataxia type 8,Neurodegenerative,5,10,1.5692638735231097,0.005793415288964251,0.006591207911239889,2.060806636540906e-4,0.5555555555555556,56,104,35,26,70,126
+DOID:0050960,Spinocerebellar ataxia type 10,Neurodegenerative,2,4,1.3643736334565797,0.0028967076444821253,0.0028967076444821258,1.0345393955849642e-5,0.5,101,114,50,45,105,131
+DOID:0050961,Spinocerebellar ataxia type 11,Neurodegenerative,4,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0050962,Spinocerebellar ataxia type 12,Neurodegenerative,2,3,1.1286713730610638,0.0028967076444821253,0.0028967076444821253,5.384040594436297e-6,0.3333333333333333,116,133,50,46,113,155
+DOID:0050963,Spinocerebellar ataxia type 13,Neurodegenerative,2,2,0.4429784845569048,0,0,5.1751401483713005e-6,1,137,196,96,96,114,1
+DOID:0050964,Spinocerebellar ataxia type 14,Neurodegenerative,1,2,0.9253246714225398,0.0028967076444821253,0,4.899412365451425e-6,1,137,160,50,96,115,1
+DOID:0050965,Spinocerebellar ataxia type 15,Neurodegenerative,1,1,1,0,0,0,0,170,141,96,96,167,166
+DOID:0050967,Spinocerebellar ataxia type 17,Neurodegenerative,1,2,0.49556798834860694,0,0,2.0589085529091238e-5,1,137,193,96,96,91,1
+DOID:0050968,"Autosomal dominant cerebellar ataxia, deafness and narcolepsy",Neurodegenerative,1,1,1,0,0,0,0,170,141,96,96,167,166
+DOID:0050969,Spinocerebellar ataxia type 18,Neurodegenerative,1,1,1,0,0,0,0,170,141,96,96,167,166
+DOID:0050970,Spinocerebellar ataxia type 19/22,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0050972,Spinocerebellar ataxia type 21,Neurodegenerative,1,1,1,0,0,0,0,170,141,96,96,167,166
+DOID:0050973,Spinocerebellar ataxia type 23,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0050974,Spinocerebellar ataxia type 25,Neurodegenerative,2,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0050976,Spinocerebellar ataxia type 27,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0050977,Spinocerebellar ataxia type 28,Neurodegenerative,3,11,2.8594736283417967,0.0028967076444821253,0.0028967076444821253,0.23703463160238405,0.8181818181818181,50,63,50,46,29,84
+DOID:0050978,Spinocerebellar ataxia type 29,Neurodegenerative,1,1,1,0,0,0,0,170,141,96,96,167,166
+DOID:0050980,Spinocerebellar ataxia type 31,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0050981,Spinocerebellar ataxia type 34,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0050982,Spinocerebellar ataxia type 35,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0050983,Spinocerebellar ataxia type 36,Neurodegenerative,1,1,0.2182178902359924,0,0,4.554911603382118e-6,0,170,222,96,96,120,166
+DOID:0050984,Spinocerebellar ataxia type 37,Neurodegenerative,2,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0050985,Spinocerebellar ataxia type 38,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0050986,Spinocerebellar ataxia type 40,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0050989,Episodic ataxia type 1,Neurodegenerative,6,7,1.6591922483989159,0.0019782393669634025,0.0020489992463826193,5.112993039585613e-5,0.5714285714285714,74,101,72,60,84,124
+DOID:0050990,Episodic ataxia type 2,Neurodegenerative,3,6,2.0252018767246787,0.0037268616645471245,0.001406678578338787,7.074196472269296e-5,0.7333333333333333,79,81,41,65,81,95
+DOID:0050993,Episodic ataxia type 5,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0050994,Episodic ataxia type 6,Neurodegenerative,2,1,0.2886751345948129,0,0,8.084214719470351e-8,0,170,216,96,96,158,166
+DOID:0050996,Episodic ataxia type 8,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0050998,Nonprogressive cerebellar ataxia with mental retardation,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0050999,Autosomal recessive spinocerebellar ataxia 10,Neurodegenerative,1,1,0.7071067811865475,0,0,9.686026147882161e-7,0,170,174,96,96,139,166
+DOID:0060161,Kennedy's disease,Neurodegenerative,13,20,3.9169633996358533,0.019517450897272855,0.017364231042172308,4.3662104502518046e-4,0.3368421052631579,21,37,17,9,63,153
+DOID:0060162,dentatorubral-pallidoluysian atrophy,Neurodegenerative,21,23,4.208799517487542,0.02324431256181998,0.03741696165435541,1.5764347473680844e-4,0.1699604743083004,9,31,12,3,73,164
+DOID:0060194,Amyotrophic lateral sclerosis type 2,Neurodegenerative,2,4,1.9040302062452235,0,0,2.1995189850244954e-6,1,101,89,96,96,129,1
+DOID:0060196,Amyotrophic lateral sclerosis type 4,Neurodegenerative,3,8,2.948715772166267,0.022396495690264237,0.009811714003108662,2.1503999322269524e-5,0.42857142857142855,69,59,13,18,90,143
+DOID:0060198,Amyotrophic lateral sclerosis type 6,Neurodegenerative,1,4,2.399812122026584,0,0,2.9287353261299535e-6,1,101,72,96,96,124,1
+DOID:0060202,Amyotrophic lateral sclerosis type 11,Neurodegenerative,2,4,1.9040302062452235,0,0,2.199518985048879e-6,1,101,89,96,96,128,1
+DOID:0060205,Frontotemporal dementia and/or amyotrophic lateral sclerosis 6,Neurodegenerative,1,3,1.2590368075989014,0.0028437190900098912,0,3.2660693690007884e-5,1,116,124,63,96,86,1
+DOID:0060207,Amyotrophic lateral sclerosis type 16,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0060213,Frontotemporal dementia and/or amyotrophic lateral sclerosis 1,Neurodegenerative,18,17,3.3835665698970123,0.03373604634732231,0.0233026735837414,5.645100032502433e-4,0.3161764705882353,28,45,9,6,62,159
+DOID:0060218,CREST syndrome,Autoimmune,1,1,0.3779644730092272,0,0,7.141563340275958e-8,0,170,204,96,96,160,166
+DOID:0060245,Mast syndrome,Neurodegenerative,2,10,3.9780553484050256,0,0,0.32011437591752123,1,56,35,96,96,25,1
+DOID:0060246,MASA syndrome,Neurodegenerative,2,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0060265,Pontocerebellar hypoplasia type 1A,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0060266,Pontocerebellar hypoplasia type 1B,Neurodegenerative,9,3,1.816496580927726,0,8.831425745372332e-6,0,0.6666666666666666,116,95,96,93,167,105
+DOID:0060267,Pontocerebellar hypoplasia type 2A,Neurodegenerative,1,2,2,0,0,0,1,137,82,96,96,167,1
+DOID:0060270,Pontocerebellar hypoplasia type 2D,Neurodegenerative,2,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0060271,Pontocerebellar hypoplasia type 2E,Neurodegenerative,2,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0060272,Pontocerebellar hypoplasia type 3,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0060273,Pontocerebellar hypoplasia type 4,Neurodegenerative,1,2,2,0,0,0,1,137,82,96,96,167,1
+DOID:0060274,Pontocerebellar hypoplasia type 5,Neurodegenerative,1,2,2,0,0,0,1,137,82,96,96,167,1
+DOID:0060275,Pontocerebellar hypoplasia type 6,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0060276,Pontocerebellar hypoplasia type 7,Neurodegenerative,2,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0060277,Pontocerebellar hypoplasia type 8,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0060278,Pontocerebellar hypoplasia type 9,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0060279,Pontocerebellar hypoplasia type 10,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0060369,Parkinson's disease 6,Neurodegenerative,13,14,2.4229281488993055,0.10555320050869012,0.018913799444611565,0.03654326925953079,0.3736263736263736,35,71,1,8,48,151
+DOID:0060370,Parkinson's disease 7,Neurodegenerative,1,2,0.4569554001393895,0,0,0.0016390853469342576,1,137,194,96,96,56,1
+DOID:0060372,Parkinson's disease 15,Neurodegenerative,3,11,2.9527282313622947,0.07984492016391126,0.007854743329821013,0.11317277286134522,0.7272727272727273,50,58,5,21,37,97
+DOID:0060486,Perry syndrome,Neurodegenerative,2,8,2.2302933767518796,0.0028967076444821253,0.0028967076444821253,3.701987747572855e-4,0.75,69,78,50,46,66,92
+DOID:0060491,SPOAN syndrome,Neurodegenerative,2,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0060694,Cayman type cerebellar ataxia,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0060787,Hypomyelinating leukodystrophy 2,Neurodegenerative,2,3,1.442770774288712,0,0,0.1069309305571212,1,116,111,96,96,39,1
+DOID:0060788,Hypomyelinating leukodystrophy 10,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0060789,Hypomyelinating leukodystrophy 4,Neurodegenerative,1,1,0.44721359549995793,0,0,0.04354157426114028,0,170,195,96,96,47,166
+DOID:0060790,Hypomyelinating leukodystrophy 3,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0060792,Hypomyelinating leukodystrophy 11,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0060793,Hypomyelinating leukodystrophy 5,Neurodegenerative,2,3,1.1755095323762874,0,0,0.07661919702715089,1,116,130,96,96,41,1
+DOID:0060795,Hypomyelinating leukodystrophy 13,Neurodegenerative,1,2,1.2844570503761732,0,0,0,1,137,120,96,96,167,1
+DOID:0060797,Hypomyelinating leukodystrophy 8,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0060798,Hypomyelinating leukodystrophy 6,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0060935,Infantile hypotonia with psychomotor retardation and characteristic facies-3,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0070029,ITM2B-related cerebral amyloid angiopathy 1,Neurodegenerative,12,4,1.2130125456025678,0,0.001099781247308203,1.3595267460529293e-4,0.6666666666666666,101,127,96,68,78,105
+DOID:0070030,ITM2B-related cerebral amyloid angiopathy 2,Neurodegenerative,13,5,1.431883720049063,0.002790730535537657,0.001369956629069489,2.343269615607333e-4,0.6,89,112,65,66,69,116
+DOID:0070158,Hereditary sensory neuropathy type 1E,Neurodegenerative,1,1,1,0,0,0,0,170,141,96,96,167,166
+DOID:0070241,Primary coenzyme Q10 deficiency 4,Neurodegenerative,9,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0070351,Spinal muscular atrophy with lower extremity predominant 1,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0070352,stress-induced childhood-onset neurodegeneration with variable ataxia and seizures,Neurodegenerative,2,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0070358,Primary biliary cholangitis 1,Autoimmune,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0070367,Leukoencephalopathy with vanishing white matter 5,Neurodegenerative,4,1,0.6708203932499369,0,0,4.169390725537619e-7,0,170,182,96,96,149,166
+DOID:0070396,Progressive leukoencephalopathy with ovarian failure,Neurodegenerative,5,4,1.2502160880419302,0.0028967076444821253,0.0028967076444821253,4.694104326576049e-6,0.5,101,125,50,46,117,131
+DOID:0070399,Hypomyelinating leukodystrophy 18,Neurodegenerative,2,3,1.5236033621142737,0,0,0,1,116,106,96,96,167,1
+DOID:0070400,Hypomyelinating leukodystrophy 19,Neurodegenerative,1,3,1.861807319565799,0,0,0,1,116,93,96,96,167,1
+DOID:0070404,Hypomyelinating leukodystrophy 17,Neurodegenerative,2,2,1.1153550716504106,0,0,0,1,137,135,96,96,167,1
+DOID:0070405,Hypomyelinating leukodystrophy 16,Neurodegenerative,3,5,2.304530452640311,1.05977108944468e-4,1.05977108944468e-4,0,0.4,89,73,85,85,167,146
+DOID:0070456,Hereditary spastic paraplegia 87,Neurodegenerative,3,3,1.3189318929868221,0,0,0,1,116,117,96,96,167,1
+DOID:0070465,Spinocerebellar ataxia with axonal neuropathy type 3,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0070474,childhood-onset neurodegeneration with brain atrophy,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0070486,Parkinson's disease 25,Neurodegenerative,2,2,0.3231162621383745,0,0,0.0011590083637607201,1,137,210,96,96,59,1
+DOID:0080029,Autosomal recessive spinocerebellar ataxia 16,Neurodegenerative,2,1,0.7071067811865475,0,0,0,0,170,174,96,96,167,166
+DOID:0080042,Autosomal recessive spinocerebellar ataxia 18,Neurodegenerative,1,1,1,0,0,0,0,170,141,96,96,167,166
+DOID:0080058,Autosomal recessive spinocerebellar ataxia 14,Neurodegenerative,1,2,0.6264661806998555,0.005758089585982761,0,4.669239664364373e-6,1,137,186,36,96,118,1
+DOID:0080059,Autosomal recessive spinocerebellar ataxia 7,Neurodegenerative,1,2,1.3015113445777637,0,0,0,1,137,118,96,96,167,1
+DOID:0080060,Autosomal recessive spinocerebellar ataxia 12,Neurodegenerative,1,1,0.7071067811865475,0,0,5.040886620862416e-7,0,170,174,96,96,146,166
+DOID:0080061,Autosomal recessive spinocerebellar ataxia 2,Neurodegenerative,2,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0080062,Autosomal recessive spinocerebellar ataxia 13,Neurodegenerative,1,1,0.20412414523193154,0,0,3.438188830882415e-7,0,170,225,96,96,151,166
+DOID:0080064,Autosomal recessive spinocerebellar ataxia 17,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0080065,Autosomal recessive spinocerebellar ataxia 19,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0080066,Autosomal recessive spinocerebellar ataxia 20,Neurodegenerative,5,2,0.3348399724926484,0,0,0.019508212827116678,1,137,209,96,96,53,1
+DOID:0080067,Charcot-Marie-Tooth disease type 5,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0080122,Alpers-Huttenlocher syndrome,Neurodegenerative,7,2,0.5469953239549306,0.0028967076444821253,0.0028967076444821253,4.623873018522703e-6,0,137,189,50,46,119,166
+DOID:0080136,Multiple mitochondrial dysfunctions syndrome 4,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0080195,Marinesco-Sjogren syndrome,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0080287,Spinocerebellar ataxia 45,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0080296,Hypomyelinating leukodystrophy 14,Neurodegenerative,3,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0080317,Megalencephalic leukoencephalopathy with subcortical cysts 2B,Neurodegenerative,1,1,1,0,0,0,0,170,141,96,96,167,166
+DOID:0080318,Megalencephalic leukoencephalopathy with subcortical cysts 2A,Neurodegenerative,1,1,1,0,0,0,0,170,141,96,96,167,166
+DOID:0080451,Developmental and epileptic encephalopathy 29,Neurodegenerative,1,1,0.2182178902359924,0,0,9.970230165604512e-8,0,170,222,96,96,157,166
+DOID:0080458,Developmental and epileptic encephalopathy 35,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0080474,Pustular psoriasis 14,Autoimmune,4,2,0.7236067977499789,1.7662851490744665e-5,1.7662851490744665e-5,0,0,137,169,90,90,167,166
+DOID:0080476,Peroxisome biogenesis disorder 1A,Neurodegenerative,1,1,1,0,0,0,0,170,141,96,96,167,166
+DOID:0080477,Peroxisome biogenesis disorder 2A,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0080478,Peroxisome biogenesis disorder 3A,Neurodegenerative,3,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0080479,Peroxisome biogenesis disorder 4A,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0080483,Peroxisome biogenesis disorder 8A,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0080485,Peroxisome biogenesis disorder 11A,Neurodegenerative,2,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0080504,Parkinson's disease 22,Neurodegenerative,1,1,0.7071067811865475,0,0,1.1766745739118315e-6,0,170,174,96,96,136,166
+DOID:0080523,adult-onset leukoencephalopathy with axonal spheroids and pigmented glia,Neurodegenerative,4,4,0.7111935284761756,0.005934718100890208,0.010519635537576977,1.4896240301246228e-4,0.5,101,173,33,17,75,131
+DOID:0080539,PEHO syndrome,Neurodegenerative,2,2,0.4003834930466158,0,0,0.04923007065681124,1,137,203,96,96,46,1
+DOID:0080632,Fazio-Londe disease,Neurodegenerative,3,1,0.5773502691896258,0,0,0,0,170,187,96,96,167,166
+DOID:0080741,Limbic encephalitis,Autoimmune,24,11,1.9706713637224298,0.006093683764306909,0.007358802723010488,1.2721014406792354e-5,0.2727272727272727,50,88,32,22,100,161
+DOID:0080742,Autoimmune cholangitis,Autoimmune,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0080744,Antisynthetase syndrome,Autoimmune,21,7,1.6522464876448526,0.006287975130705101,0.005817979934648402,3.4506525352396474e-6,0.2857142857142857,74,102,31,31,123,160
+DOID:0080745,Polymyositis,Autoimmune,22,14,2.2771405552172856,0.0087254486364278655,0.0034274617680748122,8.678103253356385e-6,0.7582417582417583,35,76,29,41,108,90
+DOID:0080767,Autoimmune myocarditis,Autoimmune,3,12,1.8845823094842138,0,0,1.4728080867011211e-5,1,44,91,96,96,97,1
+DOID:0080786,Brown-Vialetto-Van Laere syndrome 2,Neurodegenerative,1,1,0.5773502691896258,0,0,0,0,170,187,96,96,167,166
+DOID:0080841,Pemphigoid,Autoimmune,9,5,3.063097593376623,0,0,1.3300554412382284e-9,1,89,55,96,96,162,1
+DOID:0080846,Latent autoimmune diabetes in adults,Autoimmune,5,4,0.6355522792470758,3.17931326833404e-4,2.6112505958408253e-4,6.392988841256759e-7,0.3333333333333333,101,184,79,78,143,155
+DOID:0080851,IgA pemphigus,Autoimmune,6,5,3.1480578658007343,0,0,1.1079108991521333e-9,1,89,49,96,96,164,1
+DOID:0080852,Paraneoplastic pemphigus,Autoimmune,12,5,3.0491218156106985,0,0,1.0710899516210075e-9,1,89,56,96,96,165,1
+DOID:0080994,Autoimmune epilepsy,Autoimmune,5,4,1.2722551528566584,0.0026141020206302107,1.8740936078024493e-4,6.816597662682059e-6,0.6666666666666666,101,123,68,80,110,105
+DOID:0081007,RNASET2-deficient cystic leukoencephalopathy,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0081120,Graves ophthalmopathy,Autoimmune,3,1,0.2222222222222222,0,0,5.392971801238192e-7,0,170,221,96,96,144,166
+DOID:0081152,Common variable immunodeficiency 10,Autoimmune,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0081240,Peroxisome biogenesis disorder 1B,Neurodegenerative,1,1,1,0,0,0,0,170,141,96,96,167,166
+DOID:0081242,"Autoimmune interstitial lung, joint, and kidney disease",Autoimmune,3,1,0.17407765595569785,0,0,3.095750443757675e-7,0,170,226,96,96,153,166
+DOID:0081274,Peroxisome biogenesis disorder 14B,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0081291,Chronic traumatic encephalopathy,Neurodegenerative,7,15,3.0820875863115518,0.0967217747633178,0.012925566587153943,0.0014010827828865409,0.3904761904761905,31,52,2,15,57,149
+DOID:0081294,Neuronal intranuclear inclusion disease,Neurodegenerative,5,1,0.29814239699997197,0,0,6.220658769173256e-6,0,170,215,96,96,111,166
+DOID:0081327,"Neurodevelopmental disorder with regression, abnormal movements, loss of speech, and seizures",Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0081356,"Spinal muscular atrophy, Jokela type",Neurodegenerative,2,2,0.8737734478532141,0.0028967076444821253,0.0028967076444821253,1.2567756724181526e-5,0,137,162,50,46,101,166
+DOID:0081383,ataxia-oculomotor apraxia type 4,Neurodegenerative,1,3,1.3332792152080803,0,0,1.837060826583002e-7,1,116,116,96,96,155,1
+DOID:0081386,TANGO2-related metabolic encephalopathy and arrythmias,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0081389,Logopenic progressive aphasia,Neurodegenerative,4,10,3.4223929178096104,0.03039776741557157,1.5387339846348032e-4,8.719016058481408e-4,0.7333333333333333,56,44,11,83,61,95
+DOID:0081419,childhood-onset dystonia with optic atrophy and basal ganglia abnormalities,Neurodegenerative,2,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0081427,Autosomal recessive distal hereditary motor neuronopathy 8,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0081435,Peroxisome biogenesis disorder 6B,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0081438,Peroxisome biogenesis disorder 9B,Neurodegenerative,1,1,0.4082482904638631,0,0,0,0,170,198,96,96,167,166
+DOID:0081451,PFAPA syndrome,Autoimmune,2,4,0.8778322180425622,0,0,7.486737745865131e-7,1,101,161,96,96,142,1
+DOID:0090028,Familial isolated deficiency of vitamin E,Neurodegenerative,1,1,0.4082482904638631,0,0,0,0,170,198,96,96,167,166
+DOID:0090029,CINCA Syndrome,Autoimmune,19,7,1.7178874361592427,0.003126324713861806,4.047937413271672e-4,2.5721251819255886e-6,0.8095238095238094,74,98,44,76,127,85
+DOID:0090104,Huntington's disease-like 2,Neurodegenerative,7,11,2.4588686028589652,0.01851066836230041,0.00370051211042638,5.979617464210152e-5,0.38181818181818183,50,70,18,38,82,150
+DOID:0090110,Immune dysregulation-polyendocrinopathy-enteropathy-X-linked syndrome,Autoimmune,11,15,2.7129481083629257,0.002967359050445104,0.004703430000084545,1.3056271823021711e-5,0.6666666666666667,31,64,49,35,99,102
+DOID:0090113,RIDDLE syndrome,Neurodegenerative,5,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0090115,Spinocerebellar ataxia with axonal neuropathy 1,Neurodegenerative,7,3,1.2429716820526404,0,0,1.6282349234292114e-7,1,116,126,96,96,156,1
+DOID:0110096,short-rib thoracic dysplasia 14 with polydactyly,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0110116,Autoimmune lymphoproliferative syndrome type 2B,Autoimmune,7,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0110720,Neuronal ceroid lipofuscinosis 4,Neurodegenerative,2,2,0.7132007163556104,0,0,0,1,137,171,96,96,167,1
+DOID:0110721,Neuronal ceroid lipofuscinosis 1,Neurodegenerative,2,2,0.7132007163556104,0,0,0,1,137,171,96,96,167,1
+DOID:0110722,Neuronal ceroid lipofuscinosis 7,Neurodegenerative,1,1,0.30151134457776363,0,0,0,0,170,212,96,96,167,166
+DOID:0110724,Neuronal ceroid lipofuscinosis 8 northern epilepsy variant,Neurodegenerative,4,3,1.4522670168666454,1.7662851490744665e-5,8.831425745372332e-6,0,0.6666666666666666,116,110,90,93,167,105
+DOID:0110725,Neuronal ceroid lipofuscinosis 10,Neurodegenerative,1,1,0.30151134457776363,0,0,0,0,170,212,96,96,167,166
+DOID:0110726,Neuronal ceroid lipofuscinosis 2,Neurodegenerative,1,2,1.3015113445777637,0,0,0,1,137,118,96,96,167,1
+DOID:0110728,Neuronal ceroid lipofuscinosis 5,Neurodegenerative,1,2,0.8015113445777636,0,0,0,1,137,165,96,96,167,1
+DOID:0110729,Neuronal ceroid lipofuscinosis 6A,Neurodegenerative,1,2,0.8015113445777636,0,0,0,1,137,165,96,96,167,1
+DOID:0110731,Neuronal ceroid lipofuscinosis 3,Neurodegenerative,11,10,2.989247861622212,7.065140596297867e-4,7.153454853751589e-4,0,0.08888888888888889,56,57,77,73,167,165
+DOID:0110732,Neuronal ceroid lipofuscinosis 11,Neurodegenerative,1,4,1.1825688043347153,0,0,4.2005235540236045e-4,1,101,129,96,96,64,1
+DOID:0110735,Neurodegeneration with brain iron accumulation 2a,Neurodegenerative,7,12,5.41729419897427,0.004062455842871273,1.572486329003921e-4,0.16512055920682886,0.7424242424242423,44,19,39,81,31,93
+DOID:0110736,Neurodegeneration with brain iron accumulation 2b,Neurodegenerative,1,6,1.7928597441022176,0.019959022184541472,0,0.05615475269740749,1,79,96,16,96,44,1
+DOID:0110737,Neurodegeneration with brain iron accumulation 3,Neurodegenerative,11,14,5.129963329044322,1.58965663416702e-4,0.012237799666225544,0.1546886774480078,0.6153846153846154,35,25,83,16,32,115
+DOID:0110738,Neurodegeneration with brain iron accumulation 4,Neurodegenerative,1,8,3.078458474832718,0.0021018793273986152,0,0.13430485683556553,1,69,54,71,96,35,1
+DOID:0110739,Neurodegeneration with brain iron accumulation 5,Neurodegenerative,11,14,4.515494064766078,1.2363996043521266e-4,0.002130101898674391,0.1439047739754234,0.5714285714285714,35,29,84,59,33,124
+DOID:0110740,Neurodegeneration with brain iron accumulation 6,Neurodegenerative,1,7,2.9237579364534665,0,0,0.07188842440571587,1,74,60,96,96,42,1
+DOID:0110744,Type 1 diabetes mellitus 5,Autoimmune,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0110750,Type 1 diabetes mellitus 11,Autoimmune,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0110754,Type 1 diabetes mellitus 17,Autoimmune,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0110763,Hereditary spastic paraplegia 10,Neurodegenerative,16,33,10.537684049037916,0.0030380104564080826,0.009655711751451445,0.8842495524261837,0.44507575757575757,2,5,46,20,5,142
+DOID:0110764,Hereditary spastic paraplegia 11,Neurodegenerative,2,19,8.70492588098773,0.009855871131835524,7.463040989073701e-4,0.7711970714971109,0.7894736842105263,24,9,27,72,10,87
+DOID:0110766,Hereditary spastic paraplegia 13,Neurodegenerative,5,21,8.563441917303061,0.0038122321134190567,0.0031121368733527856,0.7353185593972051,0.6666666666666667,16,11,40,44,11,102
+DOID:0110768,Hereditary spastic paraplegia 15,Neurodegenerative,2,15,6.355780655459469,7.065140596297866e-5,0,0.6583662721587481,1,31,16,86,96,14,1
+DOID:0110770,Hereditary spastic paraplegia 17,Neurodegenerative,5,17,6.5873496146671915,2.0017898356177285e-4,1.1061052771876566e-4,0.6061711603277052,0.8308823529411765,28,15,81,84,17,83
+DOID:0110771,Hereditary spastic paraplegia 18,Neurodegenerative,8,28,11.054098003583833,9.714568319909566e-4,0.0025750222810664736,1,0.5952380952380953,4,3,74,57,1,119
+DOID:0110773,Hereditary spastic paraplegia 2,Neurodegenerative,7,27,10.635184023697356,0.01165748198389148,0.005423938291703778,0.9132747687143364,0.5783475783475783,6,4,26,32,4,123
+DOID:0110774,Hereditary spastic paraplegia 23,Neurodegenerative,2,10,3.9780553484050256,0,0,0.3201143759175211,1,56,35,96,96,26,1
+DOID:0110777,Hereditary spastic paraplegia 26,Neurodegenerative,4,22,8.860186852843507,0.0022166878620884555,0.0010987152529905722,0.8628909022507913,0.7705627705627707,13,8,70,69,7,89
+DOID:0110778,Hereditary spastic paraplegia 27,Neurodegenerative,1,10,5.332926606771763,0,0,0.4262433229847455,1,56,20,96,96,23,1
+DOID:0110779,Hereditary spastic paraplegia 28,Neurodegenerative,7,20,5.188031289876591,0.003055673307898827,0.004146531094767818,0.4444924532646743,0.7000000000000001,21,23,45,37,21,100
+DOID:0110781,Hereditary spastic paraplegia 30,Neurodegenerative,10,32,11.424104673031003,0.00370919881305638,0.006759004106969305,0.9637081045940936,0.4737903225806452,3,2,42,25,3,138
+DOID:0110782,Hereditary spastic paraplegia 31,Neurodegenerative,2,10,2.6975387947022544,0,0,0.2822375546208816,1,56,65,96,96,28,1
+DOID:0110786,Hereditary spastic paraplegia 35,Neurodegenerative,14,41,12.948459992672923,0.014995760915642222,0.025586560101396035,0.8677577129081073,0.34024390243902436,1,1,22,5,6,152
+DOID:0110787,Hereditary spastic paraplegia 36,Neurodegenerative,1,10,5.332926606771763,0,0,0.42624332298474554,1,56,20,96,96,22,1
+DOID:0110791,Hereditary spastic paraplegia 3A,Neurodegenerative,1,6,2.285833025525939,0,0,0.21224652040997818,1,79,75,96,96,30,1
+DOID:0110792,Hereditary spastic paraplegia 4,Neurodegenerative,1,14,6.306459780058221,8.831425745372332e-6,0,0.635131589063038,1,35,17,94,96,16,1
+DOID:0110794,Hereditary spastic paraplegia 42,Neurodegenerative,4,21,7.632299371010902,0.002490462060194998,0.0015962997276222856,0.7300822594559376,0.7761904761904762,16,13,69,64,12,88
+DOID:0110795,Hereditary spastic paraplegia 43,Neurodegenerative,3,27,9.840807537968832,0.05588526211671612,0.003553024229314933,0.8278224139972103,0.547008547008547,6,7,7,39,8,127
+DOID:0110796,Hereditary spastic paraplegia 44,Neurodegenerative,3,21,8.292086604480533,0.0028437190900098912,0.00346638322848205,0.6885816823473183,0.6571428571428571,16,12,63,40,13,112
+DOID:0110797,Hereditary spastic paraplegia 45,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0110798,Hereditary spastic paraplegia 46,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0110799,Hereditary spastic paraplegia 47,Neurodegenerative,1,1,0.35355339059327373,0,0,0,0,170,207,96,96,167,166
+DOID:0110800,Hereditary spastic paraplegia 48,Neurodegenerative,1,1,0.2672612419124244,0,0,0.03070775494805577,0,170,217,96,96,49,166
+DOID:0110801,Hereditary spastic paraplegia 49,Neurodegenerative,5,21,7.219215018316037,0.002755404832556168,0.0019139128372558296,0.6396509539435783,0.6571428571428571,16,14,66,62,15,112
+DOID:0110802,Hereditary spastic paraplegia 50,Neurodegenerative,8,2,0.7071067811865475,1.7662851490744665e-5,1.7662851490744665e-5,0,0,137,174,90,90,167,166
+DOID:0110803,Hereditary spastic paraplegia 51,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0110804,Hereditary spastic paraplegia 52,Neurodegenerative,1,1,0.35355339059327373,0,0,0,0,170,207,96,96,167,166
+DOID:0110806,Hereditary spastic paraplegia 54,Neurodegenerative,1,2,0.6452257149216516,0,0,0.05295257891435972,1,137,183,96,96,45,1
+DOID:0110807,Hereditary spastic paraplegia 55,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0110808,Hereditary spastic paraplegia 56,Neurodegenerative,1,1,0.3779644730092272,0,0,0.02224482396630394,0,170,204,96,96,52,166
+DOID:0110810,Hereditary spastic paraplegia 5A,Neurodegenerative,6,25,10.447160786034196,0.0034354246149498374,0.004531134460243037,0.9666020113119199,0.65,8,6,43,36,2,114
+DOID:0110811,Hereditary spastic paraplegia 6,Neurodegenerative,1,1,0.25,0,0,0.029270386620364255,0,170,218,96,96,51,166
+DOID:0110812,Hereditary spastic paraplegia 61,Neurodegenerative,5,11,3.203573700034683,5.887617163581555e-6,5.565688543998562e-5,0.2952601121888945,0.9090909090909092,50,48,95,86,27,75
+DOID:0110816,Hereditary spastic paraplegia 7,Neurodegenerative,1,10,3.8229970951943955,0.0013070510103151054,0,0.37749357003878486,1,56,39,73,96,24,1
+DOID:0110818,Hereditary spastic paraplegia 73,Neurodegenerative,2,14,4.666447256945939,0,0,0.47699222790099693,1,35,28,96,96,20,1
+DOID:0110821,Hereditary spastic paraplegia 76,Neurodegenerative,5,23,8.699673725328282,0.009299491309877067,0.002134534554891297,0.8188678299315922,0.7114624505928854,9,10,28,58,9,99
+DOID:0110822,Hereditary spastic paraplegia 77,Neurodegenerative,1,1,0.3779644730092272,0,0,2.3140379681838312e-7,0,170,204,96,96,154,166
+DOID:0110823,Hereditary spastic paraplegia 8,Neurodegenerative,1,3,1.066227766016838,0,0,0.11795613004395399,1,116,138,96,96,36,1
+DOID:0110851,Rhizomelic chondrodysplasia punctata type 1,Neurodegenerative,6,1,0.4082482904638631,0,0,0,0,170,198,96,96,167,166
+DOID:0110983,Joubert syndrome 14,Neurodegenerative,2,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0110988,Joubert syndrome 2,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0110989,Joubert syndrome 20,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0110997,Joubert syndrome 28,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0110998,Joubert syndrome 3,Neurodegenerative,4,1,0.5,0,0,0,0,170,190,96,96,167,166
+DOID:0111004,Joubert syndrome 9,Neurodegenerative,1,1,0.5,0,0,0,0,170,190,96,96,167,166
+DOID:0111064,Autosomal recessive distal hereditary motor neuronopathy 1,Neurodegenerative,3,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0111155,Autosomal recessive spinocerebellar ataxia 21,Neurodegenerative,1,1,1,0,0,0,0,170,141,96,96,167,166
+DOID:0111194,Autosomal dominant adult-onset proximal spinal muscular atrophy,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0111196,X-linked distal spinal muscular atrophy 3,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0111202,Autosomal dominant distal hereditary motor neuronopathy 14,Neurodegenerative,1,1,0.7071067811865475,0,0,3.466040082650297e-5,0,170,174,96,96,85,166
+DOID:0111209,Autosomal dominant distal hereditary motor neuronopathy 4,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0111210,Autosomal dominant distal hereditary motor neuronopathy 6,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0111213,Autosomal recessive distal hereditary motor neuronopathy 4,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0111219,Friedreich ataxia 2,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0111251,Parkinson's disease 21,Neurodegenerative,3,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0111280,Psoriasis 4,Autoimmune,5,1,0.22360679774997896,0,0,0,0,170,220,96,96,167,166
+DOID:0111281,Psoriasis 15,Autoimmune,1,1,0.5,0,0,0,0,170,190,96,96,167,166
+DOID:0111385,Inclusion body myopathy with early-onset Paget disease of bone with or without frontotemporal dementia 1,Neurodegenerative,2,3,1.0973802456031931,0,0,2.4528613150805976e-5,1,116,137,96,96,88,1
+DOID:0111433,Optic atrophy 3,Neurodegenerative,1,1,1,0,0,0,0,170,141,96,96,167,166
+DOID:0111434,Optic atrophy 10,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0111439,Optic atrophy 8,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0111440,Optic atrophy 4,Neurodegenerative,1,1,1,0,0,0,0,170,141,96,96,167,166
+DOID:0111442,Optic atrophy 9,Neurodegenerative,1,1,1,0,0,0,0,170,141,96,96,167,166
+DOID:0111446,Progressive myoclonus epilepsy 3,Neurodegenerative,1,1,0.30151134457776363,0,0,0,0,170,212,96,96,167,166
+DOID:0111457,STING-associated vasculopathy with onset in infancy,Autoimmune,11,6,0.6281647902986015,0.0028967076444821253,0.0052922089445229924,1.3431029785756966e-5,0.4,79,185,50,33,98,146
+DOID:0111493,Combined oxidative phosphorylation deficiency 12,Neurodegenerative,3,3,0.6728621820117164,0,0,5.911809512337813e-6,1,116,181,96,96,112,1
+DOID:0111527,Spinal muscular atrophy with progressive myoclonic epilepsy,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0111552,Scapuloperoneal spinal muscular atrophy,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0111611,Autosomal recessive spinocerebellar ataxia 4,Neurodegenerative,1,2,1.0245638646895838,0,0,5.062790049509621e-7,1,137,139,96,96,145,1
+DOID:0111616,Autosomal recessive spinocerebellar ataxia 27,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0111617,Autosomal recessive spinocerebellar ataxia 6,Neurodegenerative,2,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0111618,Autosomal recessive spinocerebellar ataxia 8,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0111743,Cerebellar ataxia type 47,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0111744,Cerebellar ataxia type 41,Neurodegenerative,2,2,0.8614101311486394,0,0,3.6795235189842295e-6,1,137,163,96,96,121,1
+DOID:0111746,Cerebellar ataxia type 48,Neurodegenerative,1,1,0.7071067811865475,0,0,0,0,170,174,96,96,167,166
+DOID:0111755,Leber hereditary optic neuropathy and dystonia,Neurodegenerative,2,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0111827,X-linked spinal muscular atrophy 2,Neurodegenerative,1,1,1,0,0,0,0,170,141,96,96,167,166
+DOID:0111829,X-linked spinocerebellar ataxia 1,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0112107,McLeod syndrome,Neurodegenerative,4,2,0.4125890342545926,0,0,1.641016860444409e-6,1,137,197,96,96,132,1
+DOID:0112264,Woodhouse-Sakati syndrome,Neurodegenerative,6,10,4.448361121751044,3.532570298148933e-5,1.7662851490744665e-5,0.13980272686299067,0.8666666666666667,56,30,88,90,34,76
+DOID:0112323,Pontocerebellar hypoplasia type 1D,Neurodegenerative,4,2,1.4831632475943928,0,0,0,1,137,108,96,96,167,1
+DOID:0112324,Pontocerebellar hypoplasia type 11,Neurodegenerative,2,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0112327,Pontocerebellar hypoplasia type 12,Neurodegenerative,1,7,2.9237579364534665,0,0,0.07188842440571587,1,74,60,96,96,42,1
+DOID:0112330,Pontocerebellar hypoplasia type 1E,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0112331,Pontocerebellar hypoplasia type 1F,Neurodegenerative,1,2,0.7415816237971964,0,0,0,1,137,168,96,96,167,1
+DOID:0112334,Pontocerebellar hypoplasia type 1C,Neurodegenerative,6,3,2.041241452319315,1.7662851490744665e-5,8.831425745372332e-6,0,0.6666666666666666,116,79,90,93,167,105
+DOID:0112345,Hereditary spastic paraplegia 85,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:0112348,Hereditary spastic paraplegia 78,Neurodegenerative,3,19,6.110537401137457,0.018139748480994772,0.06196678758331436,0.5680904904446175,0.6783625730994153,24,18,19,2,18,101
+DOID:070355,Multisystem proteinopathy,Neurodegenerative,10,9,1.7840851214344382,7.065140596297866e-5,0.00204184953019205,3.0442233259906406e-4,0.6666666666666666,67,97,86,61,67,105
+DOID:11042,Felty's syndrome,Autoimmune,1,2,1.2844570503761732,0,0,3.3479630857035213e-7,1,137,120,96,96,152,1
+DOID:11870,Pick's disease,Neurodegenerative,14,15,3.590507879750994,0.016797371767698178,0.002877106066349926,0.0013455653568700046,0.419047619047619,31,42,21,54,58,145
+DOID:12132,Granulomatosis with polyangiitis,Autoimmune,6,9,2.0384887853856366,3.70919881305638e-4,6.19189992335393e-4,2.164283705669867e-6,0.8333333333333334,67,80,78,74,130,81
+DOID:12217,Lewy body dementia,Neurodegenerative,31,28,4.036122039910725,0.08907376006782534,0.13248066576020653,0.012492889485493508,0.1904761904761905,4,34,4,1,55,163
+DOID:12297,Vogt-Koyanagi-Harada disease,Autoimmune,2,4,1.5407301965712539,0.0026847534265931894,2.6680463571095186e-4,1.279407598705714e-6,0.3333333333333333,101,105,67,77,135,155
+DOID:12376,Juvenile spinal muscular atrophy,Neurodegenerative,2,2,2,0,0,0,1,137,82,96,96,167,1
+DOID:12889,Miller Fisher syndrome,Autoimmune,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:12894,Sjogren's syndrome,Autoimmune,12,20,4.763678289138045,0.021230747491875087,0.006565732857251322,2.1689067668607197e-5,0.5789473684210527,21,27,15,27,89,122
+DOID:13137,Werdnig-Hoffmann disease,Neurodegenerative,2,2,2,0,0,0,1,137,82,96,96,167,1
+DOID:13241,Behcet's disease,Autoimmune,20,22,4.8136759464334915,0.012258018934576799,0.004722918097379731,1.8064436193581046e-5,0.5151515151515151,13,26,24,34,94,129
+DOID:13375,Temporal arteritis,Autoimmune,3,12,3.296828289953925,0.02211389006641232,0.006503248460910603,9.126085872864895e-6,0.7575757575757577,44,47,14,28,106,91
+DOID:1386,Abetalipoproteinemia,Neurodegenerative,6,1,0.4082482904638631,0,0,0,0,170,198,96,96,167,166
+DOID:14043,Neonatal myasthenia gravis,Autoimmune,1,1,0.31622776601683794,0,0,4.776869175790364e-7,0,170,211,96,96,148,166
+DOID:14256,adult-onset Still's disease,Autoimmune,7,13,3.1396679809879195,9.184682775187226e-4,8.581329078704577e-4,8.713569470060005e-6,0.717948717948718,43,50,75,71,107,98
+DOID:14501,Sjogren-Larsson syndrome,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:14784,Olivopontocerebellar atrophy,Neurodegenerative,3,12,2.897980110997255,0.03555532005086901,0.007202564763031352,0.0010574831996258331,0.45454545454545453,44,62,8,23,60,140
+DOID:2378,relapsing-remitting multiple sclerosis,MS,21,23,5.237351197465529,0.056450473364419954,0.031338553886603435,1.1836167786035209e-4,0.46245059288537554,9,22,6,4,79,139
+DOID:2556,Relapsing polychondritis,Autoimmune,1,1,1,0,0,0,0,170,141,96,96,167,166
+DOID:2935,Chediak-Higashi syndrome,Neurodegenerative,16,1,0.037688918072220454,0,0,7.88908049452519e-8,0,170,227,96,96,159,166
+DOID:3492,Mixed connective tissue disease,Autoimmune,7,4,1.2750563236260646,0.0028967076444821253,0.0028967076444821253,1.427015567181359e-6,0.5,101,122,50,46,134,131
+DOID:4313,Epidermolysis bullosa acquisita,Autoimmune,7,6,2.6477105140904746,0.014130281192595733,0.014130281192595733,1.1599046566686811e-8,0.6666666666666667,79,67,23,14,161,102
+DOID:4795,"GM2 gangliosidosis, AB variant",Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:4810,Cerebrotendinous xanthomatosis,Neurodegenerative,3,1,0.23570226039551587,0,0,0.030166508225886193,0,170,219,96,96,50,166
+DOID:4873,Anterior horn cell disease,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:6196,Reactive arthritis,Autoimmune,6,11,2.6511926278656883,0,2.3100486485395322e-4,7.14146734397502e-6,0.8545454545454545,50,66,96,79,109,80
+DOID:636,Central pontine myelinolysis,Neurodegenerative,1,0,0,0,0,0,0,228,228,96,96,167,166
+DOID:648,Kuru,Neurodegenerative,1,3,1.1539733251257467,0.0028967076444821253,0,3.707828630051635e-4,1,116,131,50,96,65,1
+DOID:676,Juvenile rheumatoid arthritis,Autoimmune,44,23,4.134176907755588,0.0030380104564080826,0.006387293714379603,1.5808807650784374e-5,0.4743083003952569,9,33,46,29,96,137
+DOID:7188,Autoimmune thyroiditis,Autoimmune,27,21,4.170107799822748,0.012205030380104565,0.007054856369182584,1.832850581641216e-5,0.4809523809523809,16,32,25,24,93,136
+DOID:8506,Bullous pemphigoid,Autoimmune,7,5,3.1031772186823408,0,0,1.2615426550840594e-9,1,89,51,96,96,163,1
+DOID:8508,Subcorneal pustular dermatosis,Autoimmune,4,5,2.48310912946914,0,0,9.039742456032176e-10,1,89,69,96,96,166,1
+DOID:853,Polymyalgia rheumatica,Autoimmune,1,8,2.5495567946955338,1.7662851490744667e-4,0,3.504699733389039e-6,1,69,68,82,96,122,1
+DOID:8577,Ulcerative colitis,Autoimmune,76,22,3.0786511062457187,0,0.015446376686984849,1.2412950107971337e-5,0.5151515151515151,13,53,96,13,102,129
+DOID:8869,Neuromyelitis optica,Autoimmune,10,17,3.3827076254635604,0.03181079553483114,0.02115115653205778,1.4802818173164517e-4,0.4485294117647059,28,46,10,7,76,141
+DOID:8924,Autoimmune thrombocytopenic purpura,Autoimmune,5,12,1.5179900695850557,0,0,1.1604533211963535e-5,1,44,107,96,96,103,1
+DOID:8931,Evans' syndrome,Autoimmune,2,1,0.21320071635561041,0,0,3.6857124052477357e-7,0,170,224,96,96,150,166
+DOID:9808,Goodpasture syndrome,Autoimmune,5,4,0.8436770299672329,0.01685036032217041,0.01685036032217041,5.012114136333358e-7,0.5,101,164,20,10,147,131

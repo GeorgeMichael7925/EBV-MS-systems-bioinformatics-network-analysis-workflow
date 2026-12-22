@@ -1,0 +1,25 @@
+DOID,Disease,Category,Community
+DOID:0080767,Autoimmune myocarditis,Autoimmune,1
+DOID:8924,Autoimmune thrombocytopenic purpura,Autoimmune,1
+DOID:7188,Autoimmune thyroiditis,Autoimmune,1
+DOID:0040088,Autoimmune uveitis,Autoimmune,1
+DOID:0040100,Hirata disease,Autoimmune,1
+DOID:0090110,Immune dysregulation-polyendocrinopathy-enteropathy-X-linked syndrome,Autoimmune,1
+DOID:0080745,Polymyositis,Autoimmune,1
+DOID:0040089,Autoimmune optic neuritis,Autoimmune,2
+DOID:0081291,Chronic traumatic encephalopathy,Neurodegenerative,2
+DOID:12217,Lewy body dementia,Neurodegenerative,2
+DOID:0080741,Limbic encephalitis,Autoimmune,2
+DOID:8869,Neuromyelitis optica,Autoimmune,2
+DOID:0050784,Primary progressive multiple sclerosis,MS,2
+DOID:0111457,STING-associated vasculopathy with onset in infancy,Autoimmune,2
+DOID:0050783,Secondary progressive multiple sclerosis,MS,2
+DOID:2378,relapsing-remitting multiple sclerosis,MS,2
+DOID:13241,Behcet's disease,Autoimmune,3
+DOID:0090029,CINCA Syndrome,Autoimmune,3
+DOID:676,Juvenile rheumatoid arthritis,Autoimmune,3
+DOID:6196,Reactive arthritis,Autoimmune,3
+DOID:12894,Sjogren's syndrome,Autoimmune,3
+DOID:13375,Temporal arteritis,Autoimmune,3
+DOID:8577,Ulcerative colitis,Autoimmune,3
+DOID:14256,adult-onset Still's disease,Autoimmune,3

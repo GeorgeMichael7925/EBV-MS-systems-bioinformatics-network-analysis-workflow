@@ -1,0 +1,7 @@
+Metric,Weighting,Definition
+Degree,Unweighted,Number of neighbours
+Strength,Cosine-weighted,Sum of the cosine similarities of the node's edges
+Betweenness_weighted,Weighted: edge length = 1/cosine,"Share of shortest paths through the node, normalised by (N-1)(N-2)/2; N includes isolated nodes"
+Betweenness_unweighted,Unweighted,"Share of shortest paths (counted in edges) through the node, normalised by (N-1)(N-2)/2; N includes isolated nodes"
+Eigenvector,Cosine-weighted,"Leading eigenvector of the cosine-weighted adjacency matrix, scaled to a maximum of 1; 0 outside the leading component"
+Clustering,Unweighted,Share of the node's neighbour pairs that are linked; set to 0 for nodes with fewer than two neighbours

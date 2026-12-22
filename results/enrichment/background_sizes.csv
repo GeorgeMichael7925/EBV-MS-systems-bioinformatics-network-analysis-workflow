@@ -1,0 +1,22 @@
+Disease,MS_subtype,Database,Background_genes
+Autoimmune thyroiditis,relapsing-remitting multiple sclerosis,GO,18805
+Autoimmune thyroiditis,relapsing-remitting multiple sclerosis,KEGG,9498
+Autoimmune thyroiditis,relapsing-remitting multiple sclerosis,Reactome,11214
+Autoimmune thyroiditis,Secondary progressive multiple sclerosis,GO,18805
+Autoimmune thyroiditis,Secondary progressive multiple sclerosis,KEGG,9498
+Autoimmune thyroiditis,Secondary progressive multiple sclerosis,Reactome,11214
+Sjogren's syndrome,relapsing-remitting multiple sclerosis,GO,18805
+Sjogren's syndrome,relapsing-remitting multiple sclerosis,KEGG,9498
+Sjogren's syndrome,relapsing-remitting multiple sclerosis,Reactome,11214
+Sjogren's syndrome,Secondary progressive multiple sclerosis,GO,18805
+Sjogren's syndrome,Secondary progressive multiple sclerosis,KEGG,9498
+Sjogren's syndrome,Secondary progressive multiple sclerosis,Reactome,11214
+Neuromyelitis optica,relapsing-remitting multiple sclerosis,GO,18805
+Neuromyelitis optica,relapsing-remitting multiple sclerosis,KEGG,9498
+Neuromyelitis optica,relapsing-remitting multiple sclerosis,Reactome,11214
+Neuromyelitis optica,Secondary progressive multiple sclerosis,GO,18805
+Neuromyelitis optica,Secondary progressive multiple sclerosis,KEGG,9498
+Neuromyelitis optica,Secondary progressive multiple sclerosis,Reactome,11214
+Neuromyelitis optica,Primary progressive multiple sclerosis,GO,18805
+Neuromyelitis optica,Primary progressive multiple sclerosis,KEGG,9498
+Neuromyelitis optica,Primary progressive multiple sclerosis,Reactome,11214

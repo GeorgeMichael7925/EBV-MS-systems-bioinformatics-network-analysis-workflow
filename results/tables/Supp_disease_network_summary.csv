@@ -1,0 +1,17 @@
+Statistic,Value
+Nodes,338
+Connected_nodes,227
+Isolated_nodes,111
+Edges,791
+Components,133
+Density,0.013888645023089213
+Mean_degree,4.680473372781065
+Mean_strength,1.5294342321677166
+Min_strength,0
+Max_strength,12.948459992672923
+Mean_degree_connected_nodes,6.969162995594714
+Mean_strength_connected_nodes,2.277307358910521
+Mean_clustering,0.37374818387340414
+Mean_clustering_connected_nodes,0.5565061063841876
+Mean_clustering_degree_2_or_more,0.7474963677468083
+Global_transitivity,0.5821654913862359

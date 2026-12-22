@@ -1,0 +1,26 @@
+Measure,Value
+Disease records after confidence filtering,"1,580"
+Disease data: Unchanged (HGNChelper),"1,555 records (748 symbols)"
+Disease data: Updated by HGNChelper,10 records (7 symbols)
+Disease data: Resolved through the HGNC reference,0 records (0 symbols)
+Disease data: Removed (no single HGNC gene),15 records (9 symbols)
+Diseases with a removed record,14
+Diseases left without genes,2 - DOID:0081144; DOID:0110037
+Disease-gene associations lost by the removal (gene not otherwise in the disease),1
+Virus-host records,"14,122"
+Virus data: Unchanged (HGNChelper),"13,973 records (3,674 symbols)"
+Virus data: Updated by HGNChelper,0 records (0 symbols)
+Virus data: Resolved through the HGNC reference,51 records (18 symbols)
+Virus data: Removed (no single HGNC gene),97 records (61 symbols)
+Virus data: Manual correction (SMS),1 records (1 symbols)
+"Virus data, reason: Conflicts with the HGNC accession link","1 records (1 resolved, 0 removed)"
+"Virus data, reason: No symbol","1 records (0 resolved, 1 removed)"
+"Virus data, reason: Not resolved by HGNChelper","125 records (50 resolved, 75 removed)"
+"Virus data, reason: Several HGNChelper suggestions","1 records (0 resolved, 1 removed)"
+"Virus data, reason: Unresolved multi-gene mapping","20 records (0 resolved, 20 removed)"
+Resolved virus records whose gene the viral entity already had,0
+Viral entities with a removed record,13
+Viral entities left without host genes,1 - Human cytomegalovirus (strain Toledo)
+HGNChelper version (package date),0.8.15 (2024-11-16)
+Virus annotation,archived UniProt mapping: uniprot_to_hgnc_biomart.csv (Ensembl release: not queried (archived mapping used))
+HGNC reference,"downloaded 2026-12-22; 45,633 approved genes; latest record change 2026-12-18"

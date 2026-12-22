@@ -1,0 +1,465 @@
+virus,disease,DOID,shared_genes,shared_gene_count
+Bovine herpesvirus 4,Autoimmune lymphoproliferative syndrome type 2B,DOID:0110116,CASP8,1
+Epstein-Barr virus (strain AG876),Amyotrophic lateral sclerosis type 8,DOID:0050752,RMDN3; VAPA,2
+Epstein-Barr virus (strain AG876),"Autoimmune interstitial lung, joint, and kidney disease",DOID:0081242,COPA; SURF4,2
+Epstein-Barr virus (strain AG876),Autoimmune thyroiditis,DOID:7188,ATP5PO,1
+Epstein-Barr virus (strain AG876),Autosomal dominant distal hereditary motor neuronopathy 4,DOID:0111209,HSPB8,1
+Epstein-Barr virus (strain AG876),Autosomal recessive spinocerebellar ataxia 12,DOID:0080060,WWOX,1
+Epstein-Barr virus (strain AG876),Autosomal recessive spinocerebellar ataxia 16,DOID:0080029,STUB1,1
+Epstein-Barr virus (strain AG876),Autosomal recessive spinocerebellar ataxia 7,DOID:0080059,TPP1,1
+Epstein-Barr virus (strain AG876),Behcet's disease,DOID:13241,HLA-B,1
+Epstein-Barr virus (strain AG876),Cerebellar ataxia type 48,DOID:0111746,STUB1,1
+Epstein-Barr virus (strain AG876),Chediak-Higashi syndrome,DOID:2935,AP3B1; HPS6,2
+Epstein-Barr virus (strain AG876),Chronic traumatic encephalopathy,DOID:0081291,NEFL,1
+Epstein-Barr virus (strain AG876),Common variable immunodeficiency 10,DOID:0081152,NFKB2,1
+Epstein-Barr virus (strain AG876),Epidermolysis bullosa acquisita,DOID:4313,LAMA3,1
+Epstein-Barr virus (strain AG876),Episodic ataxia type 8,DOID:0050996,UBR4,1
+Epstein-Barr virus (strain AG876),Fragile X-associated tremor/ataxia syndrome,DOID:0050879,KHDRBS1,1
+Epstein-Barr virus (strain AG876),Frontotemporal dementia and/or amyotrophic lateral sclerosis 1,DOID:0060213,ATXN2; GRN; OPTN,3
+Epstein-Barr virus (strain AG876),Hailey-Hailey disease,DOID:0050429,ATP2A2; ATP2C1,2
+Epstein-Barr virus (strain AG876),Hereditary spastic paraplegia 13,DOID:0110766,HSPD1,1
+Epstein-Barr virus (strain AG876),Hereditary spastic paraplegia 18,DOID:0110771,ERLIN1; ERLIN2,2
+Epstein-Barr virus (strain AG876),Hereditary spastic paraplegia 28,DOID:0110779,PNPLA6,1
+Epstein-Barr virus (strain AG876),Hereditary spastic paraplegia 76,DOID:0110821,CAPN1,1
+Epstein-Barr virus (strain AG876),Hypomyelinating leukodystrophy 4,DOID:0060789,HSPD1,1
+Epstein-Barr virus (strain AG876),ITM2B-related cerebral amyloid angiopathy 1,DOID:0070029,CLU,1
+Epstein-Barr virus (strain AG876),ITM2B-related cerebral amyloid angiopathy 2,DOID:0070030,CLU,1
+Epstein-Barr virus (strain AG876),Intermediate spinal muscular atrophy,DOID:0050530,SMN1,1
+Epstein-Barr virus (strain AG876),Juvenile rheumatoid arthritis,DOID:676,FAS; HLA-A; HLA-B; HLA-DQA1; TRAF1; TYK2,6
+Epstein-Barr virus (strain AG876),Juvenile spinal muscular atrophy,DOID:12376,SMN1,1
+Epstein-Barr virus (strain AG876),Kennedy's disease,DOID:0060161,ATXN2; HTT; TBP,3
+Epstein-Barr virus (strain AG876),Lewy body dementia,DOID:12217,GRN; HTT; NEFL; TMEM175,4
+Epstein-Barr virus (strain AG876),Logopenic progressive aphasia,DOID:0081389,GRN,1
+Epstein-Barr virus (strain AG876),Multisystem proteinopathy,DOID:070355,HNRNPA1; HNRNPA2B1,2
+Epstein-Barr virus (strain AG876),Neuromyelitis optica,DOID:8869,CTNNA1; NEFL,2
+Epstein-Barr virus (strain AG876),Neuronal ceroid lipofuscinosis 11,DOID:0110732,GRN,1
+Epstein-Barr virus (strain AG876),Neuronal ceroid lipofuscinosis 2,DOID:0110726,TPP1,1
+Epstein-Barr virus (strain AG876),Neuronal ceroid lipofuscinosis 3,DOID:0110731,TPP1,1
+Epstein-Barr virus (strain AG876),Neuronal intranuclear inclusion disease,DOID:0081294,LRP12,1
+Epstein-Barr virus (strain AG876),Parkinson's disease 21,DOID:0111251,DNAJC13,1
+Epstein-Barr virus (strain AG876),Pemphigoid,DOID:0080841,LAMA3,1
+Epstein-Barr virus (strain AG876),Pick's disease,DOID:11870,GRN,1
+Epstein-Barr virus (strain AG876),Primary progressive multiple sclerosis,DOID:0050784,NEFL,1
+Epstein-Barr virus (strain AG876),Reactive arthritis,DOID:6196,HLA-B,1
+Epstein-Barr virus (strain AG876),Rhizomelic chondrodysplasia punctata type 1,DOID:0110851,PEX5,1
+Epstein-Barr virus (strain AG876),Secondary progressive multiple sclerosis,DOID:0050783,NEFL,1
+Epstein-Barr virus (strain AG876),Spinal muscular atrophy with lower extremity predominant 1,DOID:0070351,DYNC1H1,1
+Epstein-Barr virus (strain AG876),Spinocerebellar ataxia type 1,DOID:0050954,HTT,1
+Epstein-Barr virus (strain AG876),Spinocerebellar ataxia type 12,DOID:0050962,WWOX,1
+Epstein-Barr virus (strain AG876),Spinocerebellar ataxia type 17,DOID:0050967,TBP,1
+Epstein-Barr virus (strain AG876),Spinocerebellar ataxia with axonal neuropathy type 3,DOID:0070465,COA7,1
+Epstein-Barr virus (strain AG876),Ulcerative colitis,DOID:8577,AHR; GAPDH; ICAM1; IL10RA; JAK1; NFKB1; TP53; TYK2,8
+Epstein-Barr virus (strain AG876),Werdnig-Hoffmann disease,DOID:13137,SMN1,1
+Epstein-Barr virus (strain AG876),deafness-dystonia-optic neuronopathy syndrome,DOID:0050757,TIMM13; TIMM8A,2
+Epstein-Barr virus (strain AG876),dentatorubral-pallidoluysian atrophy,DOID:0060162,ATXN2; HTT; TBP,3
+Epstein-Barr virus (strain AG876),relapsing-remitting multiple sclerosis,DOID:2378,NEFL; S1PR3,2
+Epstein-Barr virus (strain B95-8),Amyotrophic lateral sclerosis type 8,DOID:0050752,RMDN3; VAPA,2
+Epstein-Barr virus (strain B95-8),"Autoimmune interstitial lung, joint, and kidney disease",DOID:0081242,COPA; SURF4,2
+Epstein-Barr virus (strain B95-8),Autoimmune lymphoproliferative syndrome type 2B,DOID:0110116,RIPK1,1
+Epstein-Barr virus (strain B95-8),Autoimmune thyroiditis,DOID:7188,ATP5PO,1
+Epstein-Barr virus (strain B95-8),Autosomal dominant distal hereditary motor neuronopathy 4,DOID:0111209,HSPB8,1
+Epstein-Barr virus (strain B95-8),Autosomal recessive spinocerebellar ataxia 12,DOID:0080060,WWOX,1
+Epstein-Barr virus (strain B95-8),Autosomal recessive spinocerebellar ataxia 16,DOID:0080029,STUB1,1
+Epstein-Barr virus (strain B95-8),Autosomal recessive spinocerebellar ataxia 7,DOID:0080059,TPP1,1
+Epstein-Barr virus (strain B95-8),Behcet's disease,DOID:13241,HLA-B; TNFAIP3,2
+Epstein-Barr virus (strain B95-8),Cerebellar ataxia type 48,DOID:0111746,STUB1,1
+Epstein-Barr virus (strain B95-8),Chediak-Higashi syndrome,DOID:2935,AP3B1; HPS6,2
+Epstein-Barr virus (strain B95-8),Chronic traumatic encephalopathy,DOID:0081291,NEFL,1
+Epstein-Barr virus (strain B95-8),Common variable immunodeficiency 10,DOID:0081152,NFKB2,1
+Epstein-Barr virus (strain B95-8),Epidermolysis bullosa acquisita,DOID:4313,LAMA3,1
+Epstein-Barr virus (strain B95-8),Episodic ataxia type 8,DOID:0050996,UBR4,1
+Epstein-Barr virus (strain B95-8),Fragile X-associated tremor/ataxia syndrome,DOID:0050879,KHDRBS1,1
+Epstein-Barr virus (strain B95-8),Frontotemporal dementia and/or amyotrophic lateral sclerosis 1,DOID:0060213,ATXN2; GRN; OPTN,3
+Epstein-Barr virus (strain B95-8),Hailey-Hailey disease,DOID:0050429,ATP2A2; ATP2C1,2
+Epstein-Barr virus (strain B95-8),Hereditary spastic paraplegia 13,DOID:0110766,HSPD1,1
+Epstein-Barr virus (strain B95-8),Hereditary spastic paraplegia 18,DOID:0110771,ERLIN1; ERLIN2,2
+Epstein-Barr virus (strain B95-8),Hereditary spastic paraplegia 28,DOID:0110779,PNPLA6,1
+Epstein-Barr virus (strain B95-8),Hereditary spastic paraplegia 76,DOID:0110821,CAPN1,1
+Epstein-Barr virus (strain B95-8),Hypomyelinating leukodystrophy 10,DOID:0060788,PYCR2,1
+Epstein-Barr virus (strain B95-8),Hypomyelinating leukodystrophy 4,DOID:0060789,HSPD1,1
+Epstein-Barr virus (strain B95-8),ITM2B-related cerebral amyloid angiopathy 1,DOID:0070029,CLU,1
+Epstein-Barr virus (strain B95-8),ITM2B-related cerebral amyloid angiopathy 2,DOID:0070030,CLU,1
+Epstein-Barr virus (strain B95-8),Juvenile rheumatoid arthritis,DOID:676,FAS; HLA-A; HLA-B; TNFAIP3; TRAF1,5
+Epstein-Barr virus (strain B95-8),Kennedy's disease,DOID:0060161,ATXN2; HTT,2
+Epstein-Barr virus (strain B95-8),Lewy body dementia,DOID:12217,GRN; HTT; NEFL; TMEM175,4
+Epstein-Barr virus (strain B95-8),Logopenic progressive aphasia,DOID:0081389,GRN,1
+Epstein-Barr virus (strain B95-8),Multisystem proteinopathy,DOID:070355,HNRNPA1; HNRNPA2B1,2
+Epstein-Barr virus (strain B95-8),Neuromyelitis optica,DOID:8869,CTNNA1; NEFL,2
+Epstein-Barr virus (strain B95-8),Neuronal ceroid lipofuscinosis 11,DOID:0110732,GRN,1
+Epstein-Barr virus (strain B95-8),Neuronal ceroid lipofuscinosis 2,DOID:0110726,TPP1,1
+Epstein-Barr virus (strain B95-8),Neuronal ceroid lipofuscinosis 3,DOID:0110731,TPP1,1
+Epstein-Barr virus (strain B95-8),Neuronal intranuclear inclusion disease,DOID:0081294,LRP12,1
+Epstein-Barr virus (strain B95-8),Parkinson's disease 21,DOID:0111251,DNAJC13,1
+Epstein-Barr virus (strain B95-8),Pemphigoid,DOID:0080841,LAMA3,1
+Epstein-Barr virus (strain B95-8),Pick's disease,DOID:11870,GRN,1
+Epstein-Barr virus (strain B95-8),Primary progressive multiple sclerosis,DOID:0050784,NEFL,1
+Epstein-Barr virus (strain B95-8),Reactive arthritis,DOID:6196,HLA-B,1
+Epstein-Barr virus (strain B95-8),Secondary progressive multiple sclerosis,DOID:0050783,NEFL,1
+Epstein-Barr virus (strain B95-8),Spinal muscular atrophy with lower extremity predominant 1,DOID:0070351,DYNC1H1,1
+Epstein-Barr virus (strain B95-8),Spinocerebellar ataxia type 1,DOID:0050954,HTT,1
+Epstein-Barr virus (strain B95-8),Spinocerebellar ataxia type 12,DOID:0050962,WWOX,1
+Epstein-Barr virus (strain B95-8),Spinocerebellar ataxia with axonal neuropathy type 3,DOID:0070465,COA7,1
+Epstein-Barr virus (strain B95-8),Ulcerative colitis,DOID:8577,ACTB; AHR; GAPDH; ICAM1; IL10RA; JAK1; NFKB1,7
+Epstein-Barr virus (strain B95-8),deafness-dystonia-optic neuronopathy syndrome,DOID:0050757,TIMM13; TIMM8A,2
+Epstein-Barr virus (strain B95-8),dentatorubral-pallidoluysian atrophy,DOID:0060162,ATXN2; HTT,2
+Epstein-Barr virus (strain B95-8),relapsing-remitting multiple sclerosis,DOID:2378,NEFL; S1PR3,2
+Epstein-Barr virus (strain GD1),Amyotrophic lateral sclerosis type 4,DOID:0060196,SETX,1
+Epstein-Barr virus (strain GD1),Amyotrophic lateral sclerosis type 8,DOID:0050752,SETX,1
+Epstein-Barr virus (strain GD1),Ataxia with oculomotor apraxia type 1,DOID:0050754,SETX,1
+Epstein-Barr virus (strain GD1),"Autoimmune interstitial lung, joint, and kidney disease",DOID:0081242,COPA; SURF4,2
+Epstein-Barr virus (strain GD1),Autoimmune thyroiditis,DOID:7188,ATP5PO; HLA-DRB1,2
+Epstein-Barr virus (strain GD1),Autosomal recessive spinocerebellar ataxia 16,DOID:0080029,STUB1,1
+Epstein-Barr virus (strain GD1),Behcet's disease,DOID:13241,HLA-B,1
+Epstein-Barr virus (strain GD1),Cerebellar ataxia type 48,DOID:0111746,STUB1,1
+Epstein-Barr virus (strain GD1),Chediak-Higashi syndrome,DOID:2935,HPS6,1
+Epstein-Barr virus (strain GD1),Common variable immunodeficiency 10,DOID:0081152,NFKB2,1
+Epstein-Barr virus (strain GD1),Episodic ataxia type 8,DOID:0050996,UBR4,1
+Epstein-Barr virus (strain GD1),Fragile X-associated tremor/ataxia syndrome,DOID:0050879,KHDRBS1,1
+Epstein-Barr virus (strain GD1),Frontotemporal dementia and/or amyotrophic lateral sclerosis 1,DOID:0060213,ATXN2; GRN,2
+Epstein-Barr virus (strain GD1),Hailey-Hailey disease,DOID:0050429,ATP2A2; ATP2C1,2
+Epstein-Barr virus (strain GD1),Hereditary spastic paraplegia 13,DOID:0110766,HSPD1,1
+Epstein-Barr virus (strain GD1),Hereditary spastic paraplegia 28,DOID:0110779,PNPLA6,1
+Epstein-Barr virus (strain GD1),Hereditary spastic paraplegia 76,DOID:0110821,CAPN1,1
+Epstein-Barr virus (strain GD1),Hirata disease,DOID:0040100,HLA-DRB1,1
+Epstein-Barr virus (strain GD1),Hypomyelinating leukodystrophy 10,DOID:0060788,PYCR2,1
+Epstein-Barr virus (strain GD1),Hypomyelinating leukodystrophy 4,DOID:0060789,HSPD1,1
+Epstein-Barr virus (strain GD1),Juvenile rheumatoid arthritis,DOID:676,FAS; HLA-A; HLA-B; HLA-DRB1; TRAF1,5
+Epstein-Barr virus (strain GD1),Kennedy's disease,DOID:0060161,ATXN2; HTT,2
+Epstein-Barr virus (strain GD1),Lewy body dementia,DOID:12217,GRN; HTT,2
+Epstein-Barr virus (strain GD1),Logopenic progressive aphasia,DOID:0081389,GRN,1
+Epstein-Barr virus (strain GD1),Mixed connective tissue disease,DOID:3492,SSB,1
+Epstein-Barr virus (strain GD1),Multisystem proteinopathy,DOID:070355,HNRNPA1; HNRNPA2B1,2
+Epstein-Barr virus (strain GD1),Neuromyelitis optica,DOID:8869,CTNNA1,1
+Epstein-Barr virus (strain GD1),Neuronal ceroid lipofuscinosis 11,DOID:0110732,GRN,1
+Epstein-Barr virus (strain GD1),Neuronal intranuclear inclusion disease,DOID:0081294,LRP12,1
+Epstein-Barr virus (strain GD1),Pick's disease,DOID:11870,GRN,1
+Epstein-Barr virus (strain GD1),Reactive arthritis,DOID:6196,HLA-B,1
+Epstein-Barr virus (strain GD1),Sjogren's syndrome,DOID:12894,SSB,1
+Epstein-Barr virus (strain GD1),Spinal muscular atrophy with lower extremity predominant 1,DOID:0070351,DYNC1H1,1
+Epstein-Barr virus (strain GD1),Spinocerebellar ataxia type 1,DOID:0050954,HTT,1
+Epstein-Barr virus (strain GD1),Spinocerebellar ataxia with axonal neuropathy 2,DOID:0050755,SETX,1
+Epstein-Barr virus (strain GD1),Ulcerative colitis,DOID:8577,ACTB; GAPDH; IL10RA; JAK1; NFKB1,5
+Epstein-Barr virus (strain GD1),dentatorubral-pallidoluysian atrophy,DOID:0060162,ATXN2; HTT,2
+Epstein-Barr virus (strain GD1),relapsing-remitting multiple sclerosis,DOID:2378,HLA-DRB1; S1PR3,2
+Equine herpesvirus 1 (strain Ab4p),Kennedy's disease,DOID:0060161,TBP,1
+Equine herpesvirus 1 (strain Ab4p),Spinocerebellar ataxia type 17,DOID:0050967,TBP,1
+Equine herpesvirus 1 (strain Ab4p),dentatorubral-pallidoluysian atrophy,DOID:0060162,TBP,1
+Equine herpesvirus 1 (strain Kentucky A),Kennedy's disease,DOID:0060161,TBP,1
+Equine herpesvirus 1 (strain Kentucky A),Spinocerebellar ataxia type 17,DOID:0050967,TBP,1
+Equine herpesvirus 1 (strain Kentucky A),dentatorubral-pallidoluysian atrophy,DOID:0060162,TBP,1
+Equine herpesvirus 2 (strain 86/87),Autoimmune lymphoproliferative syndrome type 2B,DOID:0110116,CASP8,1
+Human cytomegalovirus,Ulcerative colitis,DOID:8577,IL10RA,1
+Human cytomegalovirus (strain AD169),Chronic traumatic encephalopathy,DOID:0081291,YWHAQ,1
+Human cytomegalovirus (strain AD169),Multisystem proteinopathy,DOID:070355,HNRNPA1,1
+Human cytomegalovirus (strain AD169),Pick's disease,DOID:11870,YWHAQ,1
+Human cytomegalovirus (strain AD169),Ulcerative colitis,DOID:8577,IL10RA,1
+Human cytomegalovirus (strain Merlin),Abetalipoproteinemia,DOID:1386,APOB,1
+Human cytomegalovirus (strain Merlin),Aceruloplasminemia,DOID:0050711,COASY; CP,2
+Human cytomegalovirus (strain Merlin),Amyotrophic lateral sclerosis type 16,DOID:0060207,SIGMAR1,1
+Human cytomegalovirus (strain Merlin),Amyotrophic lateral sclerosis type 8,DOID:0050752,RMDN3,1
+Human cytomegalovirus (strain Merlin),Antisynthetase syndrome,DOID:0080744,AARS2; CKM; EXOSC10; HMGCR,4
+Human cytomegalovirus (strain Merlin),Autoimmune myocarditis,DOID:0080767,MYH6,1
+Human cytomegalovirus (strain Merlin),Autosomal recessive distal hereditary motor neuronopathy 1,DOID:0111064,LAS1L,1
+Human cytomegalovirus (strain Merlin),Autosomal recessive spinocerebellar ataxia 10,DOID:0050999,ANO10,1
+Human cytomegalovirus (strain Merlin),Autosomal recessive spinocerebellar ataxia 14,DOID:0080058,SPTBN2,1
+Human cytomegalovirus (strain Merlin),Autosomal recessive spinocerebellar ataxia 16,DOID:0080029,STUB1,1
+Human cytomegalovirus (strain Merlin),Autosomal recessive spinocerebellar ataxia 19,DOID:0080065,SLC9A1,1
+Human cytomegalovirus (strain Merlin),Autosomal recessive spinocerebellar ataxia 20,DOID:0080066,SNX13,1
+Human cytomegalovirus (strain Merlin),Behcet's disease,DOID:13241,HLA-B,1
+Human cytomegalovirus (strain Merlin),Bullous pemphigoid,DOID:8506,DPP4; DSG3; DST; PPL,4
+Human cytomegalovirus (strain Merlin),CINCA Syndrome,DOID:0090029,IL1RN; PYCARD,2
+Human cytomegalovirus (strain Merlin),Cerebellar ataxia type 48,DOID:0111746,STUB1,1
+Human cytomegalovirus (strain Merlin),Choreaacanthocytosis,DOID:0050766,VPS13C,1
+Human cytomegalovirus (strain Merlin),Chronic traumatic encephalopathy,DOID:0081291,APOE; APP; MAPT; YWHAQ,4
+Human cytomegalovirus (strain Merlin),Combined oxidative phosphorylation deficiency 12,DOID:0111493,AARS2,1
+Human cytomegalovirus (strain Merlin),Common variable immunodeficiency 10,DOID:0081152,NFKB2,1
+Human cytomegalovirus (strain Merlin),Developmental and epileptic encephalopathy 35,DOID:0080458,ITPA,1
+Human cytomegalovirus (strain Merlin),Epidermolysis bullosa acquisita,DOID:4313,COL18A1; DSG3; DST,3
+Human cytomegalovirus (strain Merlin),Evans' syndrome,DOID:8931,HP,1
+Human cytomegalovirus (strain Merlin),Felty's syndrome,DOID:11042,TNFRSF10A,1
+Human cytomegalovirus (strain Merlin),Fragile X-associated tremor/ataxia syndrome,DOID:0050879,MBNL1,1
+Human cytomegalovirus (strain Merlin),Frontotemporal dementia and/or amyotrophic lateral sclerosis 1,DOID:0060213,MAPT; VCP,2
+Human cytomegalovirus (strain Merlin),Frontotemporal dementia and/or amyotrophic lateral sclerosis 6,DOID:0060205,VCP,1
+Human cytomegalovirus (strain Merlin),Goodpasture syndrome,DOID:9808,COL18A1; MPO,2
+Human cytomegalovirus (strain Merlin),Granulomatosis with polyangiitis,DOID:12132,MPO,1
+Human cytomegalovirus (strain Merlin),Hailey-Hailey disease,DOID:0050429,ATP2C1,1
+Human cytomegalovirus (strain Merlin),Hereditary spastic paraplegia 10,DOID:0110763,KIF1A; RTN2; SPAST,3
+Human cytomegalovirus (strain Merlin),Hereditary spastic paraplegia 13,DOID:0110766,HSPD1; SPAST,2
+Human cytomegalovirus (strain Merlin),Hereditary spastic paraplegia 17,DOID:0110770,SPAST,1
+Human cytomegalovirus (strain Merlin),Hereditary spastic paraplegia 18,DOID:0110771,SPAST,1
+Human cytomegalovirus (strain Merlin),Hereditary spastic paraplegia 2,DOID:0110773,SPAST,1
+Human cytomegalovirus (strain Merlin),Hereditary spastic paraplegia 26,DOID:0110777,B4GALNT1; SPAST,2
+Human cytomegalovirus (strain Merlin),Hereditary spastic paraplegia 28,DOID:0110779,PNPLA6,1
+Human cytomegalovirus (strain Merlin),Hereditary spastic paraplegia 30,DOID:0110781,KIF1A; SPAST,2
+Human cytomegalovirus (strain Merlin),Hereditary spastic paraplegia 31,DOID:0110782,REEP4,1
+Human cytomegalovirus (strain Merlin),Hereditary spastic paraplegia 35,DOID:0110786,AP5Z1; COASY; SPAST,3
+Human cytomegalovirus (strain Merlin),Hereditary spastic paraplegia 4,DOID:0110792,SPAST,1
+Human cytomegalovirus (strain Merlin),Hereditary spastic paraplegia 42,DOID:0110794,SPAST,1
+Human cytomegalovirus (strain Merlin),Hereditary spastic paraplegia 43,DOID:0110795,SPAST,1
+Human cytomegalovirus (strain Merlin),Hereditary spastic paraplegia 48,DOID:0110800,AP5Z1,1
+Human cytomegalovirus (strain Merlin),Hereditary spastic paraplegia 50,DOID:0110802,ATG9A,1
+Human cytomegalovirus (strain Merlin),Hereditary spastic paraplegia 5A,DOID:0110810,SPAST,1
+Human cytomegalovirus (strain Merlin),Hereditary spastic paraplegia 61,DOID:0110812,RTN2,1
+Human cytomegalovirus (strain Merlin),Hereditary spastic paraplegia 73,DOID:0110818,SPAST,1
+Human cytomegalovirus (strain Merlin),Hereditary spastic paraplegia 76,DOID:0110821,SPAST,1
+Human cytomegalovirus (strain Merlin),Hirata disease,DOID:0040100,TNFRSF10A,1
+Human cytomegalovirus (strain Merlin),Huntington's disease-like 2,DOID:0090104,MBNL1; PPP2R2B,2
+Human cytomegalovirus (strain Merlin),Hypomyelinating leukodystrophy 14,DOID:0080296,UFM1,1
+Human cytomegalovirus (strain Merlin),Hypomyelinating leukodystrophy 16,DOID:0070405,TMEM106B,1
+Human cytomegalovirus (strain Merlin),Hypomyelinating leukodystrophy 4,DOID:0060789,HSPD1,1
+Human cytomegalovirus (strain Merlin),Hypomyelinating leukodystrophy 5,DOID:0060793,HYCC1,1
+Human cytomegalovirus (strain Merlin),ITM2B-related cerebral amyloid angiopathy 1,DOID:0070029,APOE; CLU; GPC1; HSPG2; ITM2B; SDC1; SERPINA3,7
+Human cytomegalovirus (strain Merlin),ITM2B-related cerebral amyloid angiopathy 2,DOID:0070030,APOE; APP; CLU; GPC1; HSPG2; ITM2B; SDC1; SERPINA3,8
+Human cytomegalovirus (strain Merlin),IgA pemphigus,DOID:0080851,DSG3; DST; PPL,3
+Human cytomegalovirus (strain Merlin),Inclusion body myopathy with early-onset Paget disease of bone with or without frontotemporal dementia 1,DOID:0111385,VCP,1
+Human cytomegalovirus (strain Merlin),Joubert syndrome 14,DOID:0110983,TMEM237,1
+Human cytomegalovirus (strain Merlin),Juvenile rheumatoid arthritis,DOID:676,FAS; HLA-B; IL1RN; UBE2L3,4
+Human cytomegalovirus (strain Merlin),Kennedy's disease,DOID:0060161,HTT,1
+Human cytomegalovirus (strain Merlin),Lewy body dementia,DOID:12217,APOE; APP; HTT; MAPT; PSEN1,5
+Human cytomegalovirus (strain Merlin),Limbic encephalitis,DOID:0080741,AK5,1
+Human cytomegalovirus (strain Merlin),Logopenic progressive aphasia,DOID:0081389,MAPT,1
+Human cytomegalovirus (strain Merlin),MASA syndrome,DOID:0060246,L1CAM,1
+Human cytomegalovirus (strain Merlin),Marinesco-Sjogren syndrome,DOID:0080195,SIL1,1
+Human cytomegalovirus (strain Merlin),Mixed connective tissue disease,DOID:3492,EXOSC10,1
+Human cytomegalovirus (strain Merlin),Multisystem proteinopathy,DOID:070355,VCP,1
+Human cytomegalovirus (strain Merlin),Neurodegeneration with brain iron accumulation 2a,DOID:0110735,COASY,1
+Human cytomegalovirus (strain Merlin),Neurodegeneration with brain iron accumulation 3,DOID:0110737,COASY; CP,2
+Human cytomegalovirus (strain Merlin),Neurodegeneration with brain iron accumulation 5,DOID:0110739,COASY,1
+Human cytomegalovirus (strain Merlin),Neurodegeneration with brain iron accumulation 6,DOID:0110740,COASY,1
+Human cytomegalovirus (strain Merlin),Neuromyelitis optica,DOID:8869,CTNNA1,1
+Human cytomegalovirus (strain Merlin),Neuronal ceroid lipofuscinosis 3,DOID:0110731,CLN3; DNAJC5,2
+Human cytomegalovirus (strain Merlin),Neuronal ceroid lipofuscinosis 4,DOID:0110720,DNAJC5,1
+Human cytomegalovirus (strain Merlin),PEHO syndrome,DOID:0080539,KIF1A,1
+Human cytomegalovirus (strain Merlin),Paraneoplastic pemphigus,DOID:0080852,A2ML1; DSG3; DST; EPPK1; EVPL; PPL,6
+Human cytomegalovirus (strain Merlin),Parkinson's disease 21,DOID:0111251,DNAJC6,1
+Human cytomegalovirus (strain Merlin),Parkinson's disease 22,DOID:0080504,CHCHD2,1
+Human cytomegalovirus (strain Merlin),Parkinson's disease 6,DOID:0060369,UCHL1,1
+Human cytomegalovirus (strain Merlin),Pemphigoid,DOID:0080841,DPP4; DSG3; DST; EVPL; PPL,5
+Human cytomegalovirus (strain Merlin),Pick's disease,DOID:11870,APP; MAPT; PSEN1; YWHAQ,4
+Human cytomegalovirus (strain Merlin),Polymyositis,DOID:0080745,CKM; EXOSC10; HMGCR; PIK3C2A,4
+Human cytomegalovirus (strain Merlin),Pontocerebellar hypoplasia type 11,DOID:0112324,TBC1D23,1
+Human cytomegalovirus (strain Merlin),Pontocerebellar hypoplasia type 12,DOID:0112327,COASY,1
+Human cytomegalovirus (strain Merlin),Pontocerebellar hypoplasia type 1B,DOID:0060266,EXOSC6,1
+Human cytomegalovirus (strain Merlin),Pontocerebellar hypoplasia type 1E,DOID:0112330,SLC25A46,1
+Human cytomegalovirus (strain Merlin),Pontocerebellar hypoplasia type 2E,DOID:0060271,VPS53,1
+Human cytomegalovirus (strain Merlin),Pontocerebellar hypoplasia type 6,DOID:0060275,RARS2,1
+Human cytomegalovirus (strain Merlin),Pontocerebellar hypoplasia type 9,DOID:0060278,AMPD2,1
+Human cytomegalovirus (strain Merlin),Primary coenzyme Q10 deficiency 4,DOID:0070241,COQ8A; COQ8B,2
+Human cytomegalovirus (strain Merlin),Progressive leukoencephalopathy with ovarian failure,DOID:0070396,AARS2; EIF2B2,2
+Human cytomegalovirus (strain Merlin),Pustular psoriasis 14,DOID:0080474,IL36RN,1
+Human cytomegalovirus (strain Merlin),RIDDLE syndrome,DOID:0090113,MDC1; UBE2N,2
+Human cytomegalovirus (strain Merlin),Reactive arthritis,DOID:6196,HLA-B,1
+Human cytomegalovirus (strain Merlin),Rhizomelic chondrodysplasia punctata type 1,DOID:0110851,FAR1,1
+Human cytomegalovirus (strain Merlin),STING-associated vasculopathy with onset in infancy,DOID:0111457,IRF3,1
+Human cytomegalovirus (strain Merlin),Scapuloperoneal spinal muscular atrophy,DOID:0111552,TRPV4,1
+Human cytomegalovirus (strain Merlin),Secondary progressive multiple sclerosis,DOID:0050783,SMS,1
+Human cytomegalovirus (strain Merlin),"Spinal muscular atrophy, Jokela type",DOID:0081356,CHCHD2,1
+Human cytomegalovirus (strain Merlin),Spinocerebellar ataxia type 1,DOID:0050954,HTT,1
+Human cytomegalovirus (strain Merlin),Spinocerebellar ataxia type 10,DOID:0050960,ANO10,1
+Human cytomegalovirus (strain Merlin),Spinocerebellar ataxia type 12,DOID:0050962,PPP2R2B,1
+Human cytomegalovirus (strain Merlin),Spinocerebellar ataxia type 15,DOID:0050965,ITPR1,1
+Human cytomegalovirus (strain Merlin),Spinocerebellar ataxia type 25,DOID:0050974,DPH2,1
+Human cytomegalovirus (strain Merlin),Spinocerebellar ataxia type 28,DOID:0050977,YME1L1,1
+Human cytomegalovirus (strain Merlin),Spinocerebellar ataxia type 29,DOID:0050978,ITPR1,1
+Human cytomegalovirus (strain Merlin),Spinocerebellar ataxia type 5,DOID:0050882,SPTBN2,1
+Human cytomegalovirus (strain Merlin),Spinocerebellar ataxia type 8,DOID:0050959,MBNL1,1
+Human cytomegalovirus (strain Merlin),Spinocerebellar ataxia with axonal neuropathy 1,DOID:0090115,LIG3,1
+Human cytomegalovirus (strain Merlin),Spinocerebellar ataxia with axonal neuropathy 2,DOID:0050755,WASF1,1
+Human cytomegalovirus (strain Merlin),Subcorneal pustular dermatosis,DOID:8508,DSG3,1
+Human cytomegalovirus (strain Merlin),Troyer syndrome,DOID:0050886,SPAST,1
+Human cytomegalovirus (strain Merlin),Ulcerative colitis,DOID:8577,AHR; CDH1; CTNNB1; IL10RA; JAK1; MPO; OCLN; STAT3; TP53,9
+Human cytomegalovirus (strain Merlin),Vogt-Koyanagi-Harada disease,DOID:12297,TNFRSF10A,1
+Human cytomegalovirus (strain Merlin),Woodhouse-Sakati syndrome,DOID:0112264,COASY,1
+Human cytomegalovirus (strain Merlin),X-linked distal spinal muscular atrophy 3,DOID:0111196,ATP7A,1
+Human cytomegalovirus (strain Merlin),adult-onset leukoencephalopathy with axonal spheroids and pigmented glia,DOID:0080523,AARS2,1
+Human cytomegalovirus (strain Merlin),deafness-dystonia-optic neuronopathy syndrome,DOID:0050757,TIMM13; TIMM8A,2
+Human cytomegalovirus (strain Merlin),dentatorubral-pallidoluysian atrophy,DOID:0060162,HTT; PPP2R2B; SPTBN2,3
+Human cytomegalovirus (strain Towne),Autoimmune lymphoproliferative syndrome type 2B,DOID:0110116,CASP8,1
+Human cytomegalovirus (strain Towne),Juvenile rheumatoid arthritis,DOID:676,HLA-A,1
+Human herpesvirus 1,Autoimmune lymphoproliferative syndrome type 2B,DOID:0110116,RIPK1; RIPK3,2
+Human herpesvirus 1,Frontotemporal dementia and/or amyotrophic lateral sclerosis 1,DOID:0060213,VCP,1
+Human herpesvirus 1,Frontotemporal dementia and/or amyotrophic lateral sclerosis 6,DOID:0060205,VCP,1
+Human herpesvirus 1,Inclusion body myopathy with early-onset Paget disease of bone with or without frontotemporal dementia 1,DOID:0111385,VCP,1
+Human herpesvirus 1,Multisystem proteinopathy,DOID:070355,VCP,1
+Human herpesvirus 1,Spinocerebellar ataxia type 7,DOID:0050958,TAF9,1
+Human herpesvirus 1,Ulcerative colitis,DOID:8577,ACTB; NFKBIA,2
+Human herpesvirus 1 (strain 17),Aceruloplasminemia,DOID:0050711,FA2H,1
+Human herpesvirus 1 (strain 17),Antisynthetase syndrome,DOID:0080744,CKB; IFIH1; TRIM21,3
+Human herpesvirus 1 (strain 17),Autosomal dominant distal hereditary motor neuronopathy 14,DOID:0111202,DCTN1,1
+Human herpesvirus 1 (strain 17),Autosomal recessive spinocerebellar ataxia 6,DOID:0111617,PRDM14,1
+Human herpesvirus 1 (strain 17),Autosomal recessive spinocerebellar ataxia 8,DOID:0111618,SYNE1,1
+Human herpesvirus 1 (strain 17),Behcet's disease,DOID:13241,SAA1,1
+Human herpesvirus 1 (strain 17),Bullous pemphigoid,DOID:8506,PPL,1
+Human herpesvirus 1 (strain 17),CINCA Syndrome,DOID:0090029,SAA1,1
+Human herpesvirus 1 (strain 17),Cerebral folate receptor alpha deficiency,DOID:0050719,FOLR1,1
+Human herpesvirus 1 (strain 17),Chediak-Higashi syndrome,DOID:2935,STX11,1
+Human herpesvirus 1 (strain 17),Chronic traumatic encephalopathy,DOID:0081291,YWHAQ,1
+Human herpesvirus 1 (strain 17),Frontotemporal dementia and/or amyotrophic lateral sclerosis 1,DOID:0060213,TBK1; VCP,2
+Human herpesvirus 1 (strain 17),Frontotemporal dementia and/or amyotrophic lateral sclerosis 6,DOID:0060205,VCP,1
+Human herpesvirus 1 (strain 17),Hereditary spastic paraplegia 13,DOID:0110766,HSPD1,1
+Human herpesvirus 1 (strain 17),Hereditary spastic paraplegia 35,DOID:0110786,FA2H,1
+Human herpesvirus 1 (strain 17),Hypomyelinating leukodystrophy 4,DOID:0060789,HSPD1,1
+Human herpesvirus 1 (strain 17),ITM2B-related cerebral amyloid angiopathy 1,DOID:0070029,ITM2B,1
+Human herpesvirus 1 (strain 17),ITM2B-related cerebral amyloid angiopathy 2,DOID:0070030,ITM2B,1
+Human herpesvirus 1 (strain 17),IgA pemphigus,DOID:0080851,PPL,1
+Human herpesvirus 1 (strain 17),Inclusion body myopathy with early-onset Paget disease of bone with or without frontotemporal dementia 1,DOID:0111385,VCP,1
+Human herpesvirus 1 (strain 17),Mixed connective tissue disease,DOID:3492,TRIM21,1
+Human herpesvirus 1 (strain 17),Multisystem proteinopathy,DOID:070355,HNRNPA1; VCP,2
+Human herpesvirus 1 (strain 17),Neurodegeneration with brain iron accumulation 2a,DOID:0110735,FA2H,1
+Human herpesvirus 1 (strain 17),Neurodegeneration with brain iron accumulation 3,DOID:0110737,FA2H,1
+Human herpesvirus 1 (strain 17),Neurodegeneration with brain iron accumulation 5,DOID:0110739,FA2H,1
+Human herpesvirus 1 (strain 17),Neuronal ceroid lipofuscinosis 10,DOID:0110725,CTSD,1
+Human herpesvirus 1 (strain 17),Neuronal ceroid lipofuscinosis 3,DOID:0110731,CTSD,1
+Human herpesvirus 1 (strain 17),Paraneoplastic pemphigus,DOID:0080852,PPL,1
+Human herpesvirus 1 (strain 17),Pemphigoid,DOID:0080841,PPL,1
+Human herpesvirus 1 (strain 17),Perry syndrome,DOID:0060486,DCTN1,1
+Human herpesvirus 1 (strain 17),Pick's disease,DOID:11870,YWHAQ,1
+Human herpesvirus 1 (strain 17),Polymyositis,DOID:0080745,CKB; IFIH1; TRIM21,3
+Human herpesvirus 1 (strain 17),RIDDLE syndrome,DOID:0090113,MDC1; RNF8; TP53BP1,3
+Human herpesvirus 1 (strain 17),STING-associated vasculopathy with onset in infancy,DOID:0111457,TBK1,1
+Human herpesvirus 1 (strain 17),Sjogren's syndrome,DOID:12894,TRIM21,1
+Human herpesvirus 1 (strain 17),Ulcerative colitis,DOID:8577,GAPDH; NFKB1; TP53,3
+Human herpesvirus 1 (strain 17),Woodhouse-Sakati syndrome,DOID:0112264,FA2H,1
+Human herpesvirus 2,Hereditary spastic paraplegia 10,DOID:0110763,KIF1A,1
+Human herpesvirus 2,Hereditary spastic paraplegia 30,DOID:0110781,KIF1A,1
+Human herpesvirus 2,PEHO syndrome,DOID:0080539,KIF1A,1
+Human herpesvirus 2,Spinocerebellar ataxia type 7,DOID:0050958,TAF9,1
+Human herpesvirus 2 (strain HG52),Autoimmune lymphoproliferative syndrome type 2B,DOID:0110116,RIPK1; RIPK3,2
+Human herpesvirus 2 (strain HG52),Hereditary spastic paraplegia 10,DOID:0110763,KIF1A,1
+Human herpesvirus 2 (strain HG52),Hereditary spastic paraplegia 30,DOID:0110781,KIF1A,1
+Human herpesvirus 2 (strain HG52),PEHO syndrome,DOID:0080539,KIF1A,1
+Human herpesvirus 6B (strain Z29),Autosomal recessive distal hereditary motor neuronopathy 1,DOID:0111064,ABT1,1
+Human herpesvirus 8,Alpers-Huttenlocher syndrome,DOID:0080122,TWNK,1
+Human herpesvirus 8,Autoimmune cholangitis,DOID:0080742,DLAT,1
+Human herpesvirus 8,Autoimmune lymphoproliferative syndrome type 2B,DOID:0110116,FADD,1
+Human herpesvirus 8,"Autosomal dominant cerebellar ataxia, deafness and narcolepsy",DOID:0050968,DNMT1,1
+Human herpesvirus 8,Autosomal recessive spinocerebellar ataxia 10,DOID:0050999,ANO10,1
+Human herpesvirus 8,Autosomal recessive spinocerebellar ataxia 12,DOID:0080060,WWOX,1
+Human herpesvirus 8,Autosomal recessive spinocerebellar ataxia 7,DOID:0080059,TPP1,1
+Human herpesvirus 8,Chronic traumatic encephalopathy,DOID:0081291,APP,1
+Human herpesvirus 8,Fragile X-associated tremor/ataxia syndrome,DOID:0050879,ATXN10; KHDRBS1,2
+Human herpesvirus 8,Hereditary sensory neuropathy type 1E,DOID:0070158,DNMT1,1
+Human herpesvirus 8,Hereditary spastic paraplegia 28,DOID:0110779,SEC23IP,1
+Human herpesvirus 8,Huntington's disease-like 2,DOID:0090104,ATXN10,1
+Human herpesvirus 8,ITM2B-related cerebral amyloid angiopathy 1,DOID:0070029,ITM2B; SDC2,2
+Human herpesvirus 8,ITM2B-related cerebral amyloid angiopathy 2,DOID:0070030,APP; ITM2B; SDC2,3
+Human herpesvirus 8,IgA pemphigus,DOID:0080851,DSC3,1
+Human herpesvirus 8,Joubert syndrome 3,DOID:0110998,NPHP1,1
+Human herpesvirus 8,Juvenile rheumatoid arthritis,DOID:676,HLA-A,1
+Human herpesvirus 8,Kennedy's disease,DOID:0060161,TBP,1
+Human herpesvirus 8,Lewy body dementia,DOID:12217,APP,1
+Human herpesvirus 8,Multiple mitochondrial dysfunctions syndrome 4,DOID:0080136,ISCA2,1
+Human herpesvirus 8,Neuromyelitis optica,DOID:8869,CTNNA1,1
+Human herpesvirus 8,Neuronal ceroid lipofuscinosis 1,DOID:0110721,PPT1,1
+Human herpesvirus 8,Neuronal ceroid lipofuscinosis 2,DOID:0110726,TPP1,1
+Human herpesvirus 8,Neuronal ceroid lipofuscinosis 3,DOID:0110731,PPT1; TPP1,2
+Human herpesvirus 8,Paraneoplastic pemphigus,DOID:0080852,DSC3; EPPK1,2
+Human herpesvirus 8,Parkinson's disease 21,DOID:0111251,DNAJC13,1
+Human herpesvirus 8,Parkinson's disease 22,DOID:0080504,CHCHD2,1
+Human herpesvirus 8,Parkinson's disease 6,DOID:0060369,HTRA2,1
+Human herpesvirus 8,Pick's disease,DOID:11870,APP; CDK5,2
+Human herpesvirus 8,Pontocerebellar hypoplasia type 9,DOID:0060278,AMPD2,1
+Human herpesvirus 8,Rhizomelic chondrodysplasia punctata type 1,DOID:0110851,GNPAT,1
+Human herpesvirus 8,"Spinal muscular atrophy, Jokela type",DOID:0081356,CHCHD2,1
+Human herpesvirus 8,Spinocerebellar ataxia type 10,DOID:0050960,ANO10; ATXN10,2
+Human herpesvirus 8,Spinocerebellar ataxia type 12,DOID:0050962,WWOX,1
+Human herpesvirus 8,Spinocerebellar ataxia type 17,DOID:0050967,TBP,1
+Human herpesvirus 8,Spinocerebellar ataxia type 8,DOID:0050959,TWNK,1
+Human herpesvirus 8,Spinocerebellar ataxia with axonal neuropathy 1,DOID:0090115,LIG3; TDP1; XRCC1,3
+Human herpesvirus 8,Spinocerebellar ataxia with axonal neuropathy 2,DOID:0050755,WASF1; XRCC1,2
+Human herpesvirus 8,Subcorneal pustular dermatosis,DOID:8508,DSC3,1
+Human herpesvirus 8,Ulcerative colitis,DOID:8577,NFKBIA; STAT3,2
+Human herpesvirus 8,childhood-onset dystonia with optic atrophy and basal ganglia abnormalities,DOID:0081419,MCAT,1
+Human herpesvirus 8,dentatorubral-pallidoluysian atrophy,DOID:0060162,ATXN10; TBP,2
+Human herpesvirus 8 type M,Autoimmune lymphoproliferative syndrome type 2B,DOID:0110116,RIPK1,1
+Human herpesvirus 8 type M,"Autosomal dominant cerebellar ataxia, deafness and narcolepsy",DOID:0050968,DNMT1,1
+Human herpesvirus 8 type M,Autosomal recessive spinocerebellar ataxia 12,DOID:0080060,WWOX,1
+Human herpesvirus 8 type M,Chronic traumatic encephalopathy,DOID:0081291,APP,1
+Human herpesvirus 8 type M,Hereditary sensory neuropathy type 1E,DOID:0070158,DNMT1,1
+Human herpesvirus 8 type M,ITM2B-related cerebral amyloid angiopathy 2,DOID:0070030,APP,1
+Human herpesvirus 8 type M,Kennedy's disease,DOID:0060161,TBP,1
+Human herpesvirus 8 type M,Lewy body dementia,DOID:12217,APP,1
+Human herpesvirus 8 type M,Multiple mitochondrial dysfunctions syndrome 4,DOID:0080136,ISCA2,1
+Human herpesvirus 8 type M,Neuronal ceroid lipofuscinosis 1,DOID:0110721,PPT1,1
+Human herpesvirus 8 type M,Neuronal ceroid lipofuscinosis 3,DOID:0110731,PPT1,1
+Human herpesvirus 8 type M,Paraneoplastic pemphigus,DOID:0080852,EPPK1,1
+Human herpesvirus 8 type M,Pick's disease,DOID:11870,APP,1
+Human herpesvirus 8 type M,Pontocerebellar hypoplasia type 9,DOID:0060278,AMPD2,1
+Human herpesvirus 8 type M,Spinocerebellar ataxia type 12,DOID:0050962,WWOX,1
+Human herpesvirus 8 type M,Spinocerebellar ataxia type 17,DOID:0050967,TBP,1
+Human herpesvirus 8 type M,Spinocerebellar ataxia with axonal neuropathy 2,DOID:0050755,WASF1,1
+Human herpesvirus 8 type M,dentatorubral-pallidoluysian atrophy,DOID:0060162,TBP,1
+Human herpesvirus 8 type P (isolate GK18),Alpers-Huttenlocher syndrome,DOID:0080122,TWNK,1
+Human herpesvirus 8 type P (isolate GK18),Antisynthetase syndrome,DOID:0080744,SNRNP70,1
+Human herpesvirus 8 type P (isolate GK18),Autoimmune cholangitis,DOID:0080742,DLAT,1
+Human herpesvirus 8 type P (isolate GK18),Autoimmune lymphoproliferative syndrome type 2B,DOID:0110116,CASP8; RIPK1,2
+Human herpesvirus 8 type P (isolate GK18),"Autosomal dominant cerebellar ataxia, deafness and narcolepsy",DOID:0050968,DNMT1,1
+Human herpesvirus 8 type P (isolate GK18),Autosomal recessive spinocerebellar ataxia 12,DOID:0080060,WWOX,1
+Human herpesvirus 8 type P (isolate GK18),Autosomal recessive spinocerebellar ataxia 7,DOID:0080059,TPP1,1
+Human herpesvirus 8 type P (isolate GK18),Fragile X-associated tremor/ataxia syndrome,DOID:0050879,ATXN10; KHDRBS1,2
+Human herpesvirus 8 type P (isolate GK18),Hereditary sensory neuropathy type 1E,DOID:0070158,DNMT1,1
+Human herpesvirus 8 type P (isolate GK18),Hereditary spastic paraplegia 28,DOID:0110779,SEC23IP,1
+Human herpesvirus 8 type P (isolate GK18),Hereditary spastic paraplegia 61,DOID:0110812,REEP2,1
+Human herpesvirus 8 type P (isolate GK18),Huntington's disease-like 2,DOID:0090104,ATXN10,1
+Human herpesvirus 8 type P (isolate GK18),ITM2B-related cerebral amyloid angiopathy 1,DOID:0070029,ITM2B,1
+Human herpesvirus 8 type P (isolate GK18),ITM2B-related cerebral amyloid angiopathy 2,DOID:0070030,ITM2B,1
+Human herpesvirus 8 type P (isolate GK18),IgA pemphigus,DOID:0080851,DSC3,1
+Human herpesvirus 8 type P (isolate GK18),Juvenile rheumatoid arthritis,DOID:676,IL6R,1
+Human herpesvirus 8 type P (isolate GK18),Mixed connective tissue disease,DOID:3492,SNRNP70,1
+Human herpesvirus 8 type P (isolate GK18),Neuromyelitis optica,DOID:8869,CTNNA1,1
+Human herpesvirus 8 type P (isolate GK18),Neuronal ceroid lipofuscinosis 2,DOID:0110726,TPP1,1
+Human herpesvirus 8 type P (isolate GK18),Neuronal ceroid lipofuscinosis 3,DOID:0110731,TPP1,1
+Human herpesvirus 8 type P (isolate GK18),Paraneoplastic pemphigus,DOID:0080852,DSC3,1
+Human herpesvirus 8 type P (isolate GK18),Pick's disease,DOID:11870,CDK5,1
+Human herpesvirus 8 type P (isolate GK18),Polymyositis,DOID:0080745,SNRNP70,1
+Human herpesvirus 8 type P (isolate GK18),STING-associated vasculopathy with onset in infancy,DOID:0111457,IRF3,1
+Human herpesvirus 8 type P (isolate GK18),Spinocerebellar ataxia type 10,DOID:0050960,ATXN10,1
+Human herpesvirus 8 type P (isolate GK18),Spinocerebellar ataxia type 12,DOID:0050962,WWOX,1
+Human herpesvirus 8 type P (isolate GK18),Spinocerebellar ataxia type 8,DOID:0050959,TWNK,1
+Human herpesvirus 8 type P (isolate GK18),Spinocerebellar ataxia with axonal neuropathy 1,DOID:0090115,LIG3; TDP1; XRCC1,3
+Human herpesvirus 8 type P (isolate GK18),Spinocerebellar ataxia with axonal neuropathy 2,DOID:0050755,XRCC1,1
+Human herpesvirus 8 type P (isolate GK18),Subcorneal pustular dermatosis,DOID:8508,DSC3,1
+Human herpesvirus 8 type P (isolate GK18),Ulcerative colitis,DOID:8577,STAT3; TP53,2
+Human herpesvirus 8 type P (isolate GK18),dentatorubral-pallidoluysian atrophy,DOID:0060162,ATXN10,1
+Murid herpesvirus 1,Autoimmune lymphoproliferative syndrome type 2B,DOID:0110116,RIPK1; RIPK3,2
+Murid herpesvirus 1 (strain K181),Autoimmune lymphoproliferative syndrome type 2B,DOID:0110116,RIPK3,1
+Murid herpesvirus 1 (strain K181),Lewy body dementia,DOID:12217,VPS35,1
+Murid herpesvirus 1 (strain K181),Parkinson's disease 6,DOID:0060369,VPS35,1
+Murid herpesvirus 4,Abetalipoproteinemia,DOID:1386,APOB,1
+Murid herpesvirus 4,Aceruloplasminemia,DOID:0050711,FTL,1
+Murid herpesvirus 4,Autoimmune myocarditis,DOID:0080767,MYH14,1
+Murid herpesvirus 4,Autosomal dominant distal hereditary motor neuronopathy 14,DOID:0111202,DCTN1,1
+Murid herpesvirus 4,Autosomal recessive spinocerebellar ataxia 14,DOID:0080058,SPTBN2,1
+Murid herpesvirus 4,Bullous pemphigoid,DOID:8506,DST,1
+Murid herpesvirus 4,Epidermolysis bullosa acquisita,DOID:4313,DST,1
+Murid herpesvirus 4,Fragile X-associated tremor/ataxia syndrome,DOID:0050879,NOTCH2NLA,1
+Murid herpesvirus 4,Frontotemporal dementia and/or amyotrophic lateral sclerosis 1,DOID:0060213,TBK1,1
+Murid herpesvirus 4,ITM2B-related cerebral amyloid angiopathy 1,DOID:0070029,SDC2,1
+Murid herpesvirus 4,ITM2B-related cerebral amyloid angiopathy 2,DOID:0070030,SDC2,1
+Murid herpesvirus 4,IgA pemphigus,DOID:0080851,DST,1
+Murid herpesvirus 4,Neurodegeneration with brain iron accumulation 3,DOID:0110737,FTL,1
+Murid herpesvirus 4,Neuronal intranuclear inclusion disease,DOID:0081294,NOTCH2NLA,1
+Murid herpesvirus 4,Paraneoplastic pemphigus,DOID:0080852,DST,1
+Murid herpesvirus 4,Pemphigoid,DOID:0080841,DST,1
+Murid herpesvirus 4,Perry syndrome,DOID:0060486,DCTN1,1
+Murid herpesvirus 4,STING-associated vasculopathy with onset in infancy,DOID:0111457,TBK1,1
+Murid herpesvirus 4,Spinocerebellar ataxia type 5,DOID:0050882,SPTAN1; SPTBN1; SPTBN2,3
+Murid herpesvirus 4,Spinocerebellar ataxia with axonal neuropathy 2,DOID:0050755,WASF1,1
+Murid herpesvirus 4,Ulcerative colitis,DOID:8577,ALB; CCL2; CTNNB1,3
+Murid herpesvirus 4,dentatorubral-pallidoluysian atrophy,DOID:0060162,SPTBN2,1
+Saimiriine herpesvirus 2 (strain 488),Autoimmune myocarditis,DOID:0080767,CD4,1
+Saimiriine herpesvirus 2 (strain 488),Autoimmune thrombocytopenic purpura,DOID:8924,CD4,1
+Saimiriine herpesvirus 2 (strain 488),Autoimmune thyroiditis,DOID:7188,CD4,1
+Saimiriine herpesvirus 2 (strain 488),Autoimmune uveitis,DOID:0040088,CD4,1
+Saimiriine herpesvirus 2 (strain 488),Behcet's disease,DOID:13241,CD4,1
+Saimiriine herpesvirus 2 (strain 488),Immune dysregulation-polyendocrinopathy-enteropathy-X-linked syndrome,DOID:0090110,CD4,1
+Saimiriine herpesvirus 2 (strain 488),Juvenile rheumatoid arthritis,DOID:676,CD4,1
+Saimiriine herpesvirus 2 (strain 488),Polymyositis,DOID:0080745,CD4,1
+Saimiriine herpesvirus 2 (strain 488),Primary progressive multiple sclerosis,DOID:0050784,CD4,1
+Saimiriine herpesvirus 2 (strain 488),Secondary progressive multiple sclerosis,DOID:0050783,CD4,1
+Saimiriine herpesvirus 2 (strain 488),Sjogren's syndrome,DOID:12894,CD4,1
+Saimiriine herpesvirus 2 (strain 488),Ulcerative colitis,DOID:8577,CD4,1
+Saimiriine herpesvirus 2 (strain 488),relapsing-remitting multiple sclerosis,DOID:2378,CD4,1
+Suid herpesvirus 1,Autosomal dominant distal hereditary motor neuronopathy 14,DOID:0111202,DCTN1,1
+Suid herpesvirus 1,Perry syndrome,DOID:0060486,DCTN1,1
+bovine alphaherpesvirus 1,Ulcerative colitis,DOID:8577,STAT1,1

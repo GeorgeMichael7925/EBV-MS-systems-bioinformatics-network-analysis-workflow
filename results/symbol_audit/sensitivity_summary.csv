@@ -1,0 +1,8 @@
+Scenario,Viral_entities,Viral_entities_not_in_main,Virus_gene_pairs,VV_edges,VV_edges_not_in_main,VV_edges_only_in_main,VV_edges_cosine_changed,Max_abs_cosine_change,Spearman_degree,Spearman_strength,Spearman_betweenness_weighted,Spearman_eigenvector,Table4_viruses_replaced,Table4_max_strength_rank_shift,MS_virus_links,MS_virus_links_not_in_main,MS_virus_links_only_in_main,MS_virus_links_count_changed
+main,50,0,6694,244,0,0,0,0,1,1,0.9999999999999999,1,0,0,11,0,0,0
+unresolved_kept,50,0,6763,244,0,0,204,0.023976730122574286,1,0.9997839086653341,0.9893595103834771,0.9996158463385354,0,1,11,0,0,0
+ambiguous_excluded,50,0,6672,244,0,0,181,0.003648361764076652,1,1,0.9999999999999999,1,0,0,11,0,0,0
+completeness_first,50,0,6699,244,0,0,115,0.0062371513432047734,1,0.999975990107921,0.9999999999999999,0.999975990107921,0,0,11,0,0,0
+no_accession_check,50,0,6693,244,0,0,31,5.319672015116628e-5,1,1,0.9999999999999999,1,0,0,11,0,0,0
+alphabetical_ties,50,0,6699,244,0,0,115,0.0062371513432047734,1,0.999975990107921,0.9999999999999999,0.999975990107921,0,0,11,0,0,0
+previous_rules,50,0,6761,244,0,0,204,0.023976730122574286,1,0.9997839086653341,0.9903941774187748,0.9996158463385354,0,1,11,0,0,0

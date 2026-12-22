@@ -1,0 +1,12 @@
+MS_subtype,Virus,Shared_genes_n,Gene_symbols
+RRMS,Epstein-Barr virus (strain AG876),2,NEFL; S1PR3
+RRMS,Epstein-Barr virus (strain B95-8),2,NEFL; S1PR3
+RRMS,Epstein-Barr virus (strain GD1),2,HLA-DRB1; S1PR3
+PPMS,Epstein-Barr virus (strain AG876),1,NEFL
+PPMS,Epstein-Barr virus (strain B95-8),1,NEFL
+PPMS,Saimiriine herpesvirus 2 (strain 488),1,CD4
+SPMS,Epstein-Barr virus (strain AG876),1,NEFL
+SPMS,Epstein-Barr virus (strain B95-8),1,NEFL
+SPMS,Human cytomegalovirus (strain Merlin),1,SMS
+SPMS,Saimiriine herpesvirus 2 (strain 488),1,CD4
+RRMS,Saimiriine herpesvirus 2 (strain 488),1,CD4

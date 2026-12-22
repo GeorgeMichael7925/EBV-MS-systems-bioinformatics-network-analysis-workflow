@@ -1,0 +1,5 @@
+Step,Records,Genes,Diseases
+DISEASES records (all diseases),12244426,28985,11499
+Records of the selected MONDO/DO diseases,120249,16632,571
+Confidence score >= 2.5,1580,764,340
+After HGNC standardisation,1565,755,338

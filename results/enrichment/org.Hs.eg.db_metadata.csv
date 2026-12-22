@@ -1,0 +1,30 @@
+name,value
+DBSCHEMAVERSION,2.1
+Db type,OrgDb
+Supporting package,AnnotationDbi
+DBSCHEMA,HUMAN_DB
+ORGANISM,Homo sapiens
+SPECIES,Human
+EGSOURCEDATE,2025-Feb22
+EGSOURCENAME,Entrez Gene
+EGSOURCEURL,ftp://ftp.ncbi.nlm.nih.gov/gene/DATA
+CENTRALID,EG
+TAXID,9606
+GOSOURCENAME,Gene Ontology
+GOSOURCEURL,http://current.geneontology.org/ontology/go-basic.obo
+GOSOURCEDATE,2025-02-06
+GOEGSOURCEDATE,2025-Feb22
+GOEGSOURCENAME,Entrez Gene
+GOEGSOURCEURL,ftp://ftp.ncbi.nlm.nih.gov/gene/DATA
+KEGGSOURCENAME,KEGG GENOME
+KEGGSOURCEURL,ftp://ftp.genome.jp/pub/kegg/genomes
+KEGGSOURCEDATE,2011-Mar15
+GPSOURCENAME,UCSC Genome Bioinformatics (Homo sapiens)
+GPSOURCEURL,ftp://hgdownload.cse.ucsc.edu/goldenPath/hg38/database
+GPSOURCEDATE,UTC-Mar1
+ENSOURCEDATE,2024-Oct17
+ENSOURCENAME,Ensembl
+ENSOURCEURL,ftp://ftp.ensembl.org/pub/current_fasta
+UPSOURCENAME,Uniprot
+UPSOURCEURL,http://www.UniProt.org/
+UPSOURCEDATE,Sat Mar  1 19:14:02 2025

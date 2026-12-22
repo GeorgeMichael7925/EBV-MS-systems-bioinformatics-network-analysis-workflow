@@ -1,0 +1,13 @@
+Resource,URL,Used_for,Version_recorded_in
+MONDO,https://mondo.monarchinitiative.org/,Disease selection (bottom-level autoimmune and neurodegenerative diseases),archive/input_manifest.csv
+Disease Ontology,https://disease-ontology.org/,Diseases not covered by MONDO,archive/input_manifest.csv
+DISEASES,https://diseases.jensenlab.org/,Gene-disease associations,archive/input_manifest.csv
+PHISTO,https://phisto.org/,Virus-host protein interactions,archive/input_manifest.csv
+VirHostNet,https://virhostnet.prabi.fr/,Virus-host protein interactions,archive/input_manifest.csv
+UniProt,https://www.uniprot.org/,Human protein accessions,archive/uniprot_to_hgnc_biomart.csv
+HGNChelper,https://cran.r-project.org/package=HGNChelper,HGNC symbol standardisation,archive/run_summary.txt
+HGNC complete set,https://www.genenames.org/,Symbols HGNChelper cannot resolve to one gene; ties between genes of one UniProt accession,archive/hgnc_complete_set.tsv.gz; archive/run_summary.txt
+Ensembl BioMart,https://e116.ensembl.org,UniProt to HGNC mapping,archive/run_summary.txt
+Gene Ontology,https://geneontology.org/,Enrichment (biological process),enrichment/GO_metadata.csv
+KEGG,https://www.kegg.jp/,"Enrichment (pathways, queried online)",enrichment/KEGG_metadata.txt
+Reactome,https://reactome.org/,Enrichment (pathways),enrichment/Reactome_metadata.csv

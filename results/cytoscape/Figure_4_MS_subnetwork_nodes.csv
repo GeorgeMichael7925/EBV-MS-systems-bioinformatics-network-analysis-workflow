@@ -1,0 +1,37 @@
+name,label,size,category,degree,plot_label,node_type,wrapped
+DOID:0040088,Autoimmune uveitis,7,Autoimmune,14,,Other disease,Autoimmune uveitis
+DOID:0040089,Autoimmune optic neuritis,1,Autoimmune,5,,Other disease,"Autoimmune optic
+neuritis"
+DOID:0040100,Hirata disease,3,Autoimmune,6,,Other disease,Hirata disease
+DOID:0050783,Secondary progressive multiple sclerosis,12,MS,18,Secondary progressive multiple sclerosis,MS subtype,"Secondary progressive
+multiple sclerosis"
+DOID:0050784,Primary progressive multiple sclerosis,5,MS,18,Primary progressive multiple sclerosis,MS subtype,"Primary progressive
+multiple sclerosis"
+DOID:0080741,Limbic encephalitis,24,Autoimmune,11,,Other disease,Limbic encephalitis
+DOID:0080745,Polymyositis,22,Autoimmune,14,,Other disease,Polymyositis
+DOID:0080767,Autoimmune myocarditis,3,Autoimmune,12,,Other disease,Autoimmune myocarditis
+DOID:0081291,Chronic traumatic encephalopathy,7,Neurodegenerative,15,,Other disease,"Chronic traumatic
+encephalopathy"
+DOID:0090029,CINCA Syndrome,19,Autoimmune,7,,Other disease,CINCA Syndrome
+DOID:0090110,Immune dysregulation-polyendocrinopathy-enteropathy-X-linked syndrome,11,Autoimmune,15,,Other disease,"Immune
+dysregulation-polyendocrinopathy-enteropathy-X-linked
+syndrome"
+DOID:0111457,STING-associated vasculopathy with onset in infancy,11,Autoimmune,6,,Other disease,"STING-associated
+vasculopathy with onset
+in infancy"
+DOID:12217,Lewy body dementia,31,Neurodegenerative,28,Lewy body dementia,Other disease,Lewy body dementia
+DOID:12894,Sjogren's syndrome,12,Autoimmune,20,,Other disease,Sjogren's syndrome
+DOID:13241,Behcet's disease,20,Autoimmune,22,,Other disease,Behcet's disease
+DOID:13375,Temporal arteritis,3,Autoimmune,12,,Other disease,Temporal arteritis
+DOID:14256,adult-onset Still's disease,7,Autoimmune,13,,Other disease,"adult-onset Still's
+disease"
+DOID:2378,relapsing-remitting multiple sclerosis,21,MS,23,relapsing-remitting multiple sclerosis,MS subtype,"relapsing-remitting
+multiple sclerosis"
+DOID:6196,Reactive arthritis,6,Autoimmune,11,,Other disease,Reactive arthritis
+DOID:676,Juvenile rheumatoid arthritis,44,Autoimmune,23,,Other disease,"Juvenile rheumatoid
+arthritis"
+DOID:7188,Autoimmune thyroiditis,27,Autoimmune,21,,Other disease,Autoimmune thyroiditis
+DOID:8577,Ulcerative colitis,76,Autoimmune,22,,Other disease,Ulcerative colitis
+DOID:8869,Neuromyelitis optica,10,Autoimmune,17,,Other disease,Neuromyelitis optica
+DOID:8924,Autoimmune thrombocytopenic purpura,5,Autoimmune,12,,Other disease,"Autoimmune
+thrombocytopenic purpura"

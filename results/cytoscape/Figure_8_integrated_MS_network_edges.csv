@@ -1,0 +1,319 @@
+from,to,weight,edge_type,cosine
+Autoimmune myocarditis,Autoimmune thrombocytopenic purpura,1,Disease-Disease,0.2581988897471611
+Autoimmune myocarditis,Autoimmune thyroiditis,1,Disease-Disease,0.1111111111111111
+Autoimmune myocarditis,Autoimmune uveitis,1,Disease-Disease,0.2182178902359924
+Autoimmune myocarditis,Behcet's disease,1,Disease-Disease,0.12909944487358055
+Autoimmune myocarditis,Immune dysregulation-polyendocrinopathy-enteropathy-X-linked syndrome,1,Disease-Disease,0.17407765595569785
+Autoimmune myocarditis,Juvenile rheumatoid arthritis,1,Disease-Disease,0.08703882797784893
+Autoimmune myocarditis,Polymyositis,1,Disease-Disease,0.12309149097933272
+Autoimmune myocarditis,Primary progressive multiple sclerosis,1,Disease-Disease,0.2581988897471611
+Autoimmune myocarditis,Secondary progressive multiple sclerosis,1,Disease-Disease,0.16666666666666666
+Autoimmune myocarditis,Sjogren's syndrome,1,Disease-Disease,0.16666666666666666
+Autoimmune myocarditis,Ulcerative colitis,1,Disease-Disease,0.06622661785325219
+Autoimmune myocarditis,relapsing-remitting multiple sclerosis,1,Disease-Disease,0.1259881576697424
+Autoimmune optic neuritis,Limbic encephalitis,1,Disease-Disease,0.20412414523193154
+Autoimmune optic neuritis,Neuromyelitis optica,1,Disease-Disease,0.31622776601683794
+Autoimmune optic neuritis,Primary progressive multiple sclerosis,1,Disease-Disease,0.44721359549995793
+Autoimmune optic neuritis,Secondary progressive multiple sclerosis,1,Disease-Disease,0.2886751345948129
+Autoimmune optic neuritis,relapsing-remitting multiple sclerosis,1,Disease-Disease,0.2182178902359924
+Autoimmune thrombocytopenic purpura,Autoimmune thyroiditis,1,Disease-Disease,0.08606629658238704
+Autoimmune thrombocytopenic purpura,Autoimmune uveitis,1,Disease-Disease,0.1690308509457033
+Autoimmune thrombocytopenic purpura,Behcet's disease,1,Disease-Disease,0.1
+Autoimmune thrombocytopenic purpura,Immune dysregulation-polyendocrinopathy-enteropathy-X-linked syndrome,1,Disease-Disease,0.13483997249264842
+Autoimmune thrombocytopenic purpura,Juvenile rheumatoid arthritis,1,Disease-Disease,0.06741998624632421
+Autoimmune thrombocytopenic purpura,Polymyositis,1,Disease-Disease,0.09534625892455924
+Autoimmune thrombocytopenic purpura,Primary progressive multiple sclerosis,1,Disease-Disease,0.2
+Autoimmune thrombocytopenic purpura,Secondary progressive multiple sclerosis,1,Disease-Disease,0.12909944487358055
+Autoimmune thrombocytopenic purpura,Sjogren's syndrome,1,Disease-Disease,0.12909944487358055
+Autoimmune thrombocytopenic purpura,Ulcerative colitis,1,Disease-Disease,0.051298917604257706
+Autoimmune thrombocytopenic purpura,relapsing-remitting multiple sclerosis,1,Disease-Disease,0.09759000729485333
+Autoimmune thyroiditis,Autoimmune uveitis,5,Disease-Disease,0.363696483726654
+Autoimmune thyroiditis,Behcet's disease,6,Disease-Disease,0.25819888974716115
+Autoimmune thyroiditis,Hirata disease,2,Disease-Disease,0.2222222222222222
+Autoimmune thyroiditis,Immune dysregulation-polyendocrinopathy-enteropathy-X-linked syndrome,6,Disease-Disease,0.3481553119113957
+Autoimmune thyroiditis,Juvenile rheumatoid arthritis,11,Disease-Disease,0.3191423692521127
+Autoimmune thyroiditis,Neuromyelitis optica,1,Disease-Disease,0.06085806194501846
+Autoimmune thyroiditis,Polymyositis,2,Disease-Disease,0.08206099398622181
+Autoimmune thyroiditis,Primary progressive multiple sclerosis,1,Disease-Disease,0.08606629658238704
+Autoimmune thyroiditis,Reactive arthritis,2,Disease-Disease,0.15713484026367722
+Autoimmune thyroiditis,Secondary progressive multiple sclerosis,3,Disease-Disease,0.16666666666666666
+Autoimmune thyroiditis,Sjogren's syndrome,6,Disease-Disease,0.3333333333333333
+Autoimmune thyroiditis,Temporal arteritis,1,Disease-Disease,0.1111111111111111
+Autoimmune thyroiditis,Ulcerative colitis,9,Disease-Disease,0.19867985355975656
+Autoimmune thyroiditis,relapsing-remitting multiple sclerosis,10,Disease-Disease,0.41996052556580804
+Autoimmune uveitis,Behcet's disease,5,Disease-Disease,0.4225771273642583
+Autoimmune uveitis,Immune dysregulation-polyendocrinopathy-enteropathy-X-linked syndrome,3,Disease-Disease,0.3418817293789138
+Autoimmune uveitis,Juvenile rheumatoid arthritis,4,Disease-Disease,0.2279211529192759
+Autoimmune uveitis,Polymyositis,1,Disease-Disease,0.08058229640253803
+Autoimmune uveitis,Primary progressive multiple sclerosis,1,Disease-Disease,0.1690308509457033
+Autoimmune uveitis,Reactive arthritis,1,Disease-Disease,0.1543033499620919
+Autoimmune uveitis,Secondary progressive multiple sclerosis,2,Disease-Disease,0.2182178902359924
+Autoimmune uveitis,Sjogren's syndrome,3,Disease-Disease,0.3273268353539886
+Autoimmune uveitis,Ulcerative colitis,5,Disease-Disease,0.21677749238102997
+Autoimmune uveitis,relapsing-remitting multiple sclerosis,5,Disease-Disease,0.4123930494211613
+Behcet's disease,CINCA Syndrome,5,Disease-Disease,0.25649458802128855
+Behcet's disease,Immune dysregulation-polyendocrinopathy-enteropathy-X-linked syndrome,2,Disease-Disease,0.13483997249264842
+Behcet's disease,Juvenile rheumatoid arthritis,12,Disease-Disease,0.40451991747794525
+Behcet's disease,Neuromyelitis optica,1,Disease-Disease,0.07071067811865475
+Behcet's disease,Polymyositis,1,Disease-Disease,0.04767312946227962
+Behcet's disease,Primary progressive multiple sclerosis,1,Disease-Disease,0.1
+Behcet's disease,Reactive arthritis,5,Disease-Disease,0.45643546458763845
+Behcet's disease,Secondary progressive multiple sclerosis,2,Disease-Disease,0.12909944487358055
+Behcet's disease,Sjogren's syndrome,6,Disease-Disease,0.3872983346207417
+Behcet's disease,Temporal arteritis,2,Disease-Disease,0.2581988897471611
+Behcet's disease,Ulcerative colitis,10,Disease-Disease,0.25649458802128855
+Behcet's disease,relapsing-remitting multiple sclerosis,7,Disease-Disease,0.34156502553198664
+CINCA Syndrome,Juvenile rheumatoid arthritis,6,Disease-Disease,0.2075143391598224
+CINCA Syndrome,Ulcerative colitis,6,Disease-Disease,0.15789473684210525
+CINCA Syndrome,relapsing-remitting multiple sclerosis,1,Disease-Disease,0.05006261743217589
+Chronic traumatic encephalopathy,Lewy body dementia,6,Disease-Disease,0.4073065399812784
+Chronic traumatic encephalopathy,Neuromyelitis optica,1,Disease-Disease,0.11952286093343936
+Chronic traumatic encephalopathy,Primary progressive multiple sclerosis,1,Disease-Disease,0.1690308509457033
+Chronic traumatic encephalopathy,Secondary progressive multiple sclerosis,1,Disease-Disease,0.1091089451179962
+Chronic traumatic encephalopathy,relapsing-remitting multiple sclerosis,1,Disease-Disease,0.08247860988423225
+Hirata disease,Juvenile rheumatoid arthritis,1,Disease-Disease,0.08703882797784893
+Hirata disease,relapsing-remitting multiple sclerosis,1,Disease-Disease,0.1259881576697424
+Immune dysregulation-polyendocrinopathy-enteropathy-X-linked syndrome,Juvenile rheumatoid arthritis,5,Disease-Disease,0.22727272727272727
+Immune dysregulation-polyendocrinopathy-enteropathy-X-linked syndrome,Polymyositis,1,Disease-Disease,0.0642824346533225
+Immune dysregulation-polyendocrinopathy-enteropathy-X-linked syndrome,Primary progressive multiple sclerosis,1,Disease-Disease,0.13483997249264842
+Immune dysregulation-polyendocrinopathy-enteropathy-X-linked syndrome,Secondary progressive multiple sclerosis,1,Disease-Disease,0.08703882797784893
+Immune dysregulation-polyendocrinopathy-enteropathy-X-linked syndrome,Sjogren's syndrome,1,Disease-Disease,0.08703882797784893
+Immune dysregulation-polyendocrinopathy-enteropathy-X-linked syndrome,Ulcerative colitis,4,Disease-Disease,0.13834289277321493
+Immune dysregulation-polyendocrinopathy-enteropathy-X-linked syndrome,relapsing-remitting multiple sclerosis,4,Disease-Disease,0.2631806779839076
+Juvenile rheumatoid arthritis,Neuromyelitis optica,1,Disease-Disease,0.04767312946227962
+Juvenile rheumatoid arthritis,Polymyositis,2,Disease-Disease,0.0642824346533225
+Juvenile rheumatoid arthritis,Primary progressive multiple sclerosis,1,Disease-Disease,0.06741998624632421
+Juvenile rheumatoid arthritis,Reactive arthritis,4,Disease-Disease,0.24618298195866545
+Juvenile rheumatoid arthritis,Secondary progressive multiple sclerosis,3,Disease-Disease,0.13055824196677338
+Juvenile rheumatoid arthritis,Sjogren's syndrome,7,Disease-Disease,0.3046358979224712
+Juvenile rheumatoid arthritis,Temporal arteritis,2,Disease-Disease,0.17407765595569785
+Juvenile rheumatoid arthritis,Ulcerative colitis,15,Disease-Disease,0.259392923949778
+Juvenile rheumatoid arthritis,relapsing-remitting multiple sclerosis,10,Disease-Disease,0.3289758474798845
+Lewy body dementia,Neuromyelitis optica,1,Disease-Disease,0.05679618342470648
+Lewy body dementia,Primary progressive multiple sclerosis,1,Disease-Disease,0.08032193289024989
+Lewy body dementia,Secondary progressive multiple sclerosis,1,Disease-Disease,0.05184758473652126
+Lewy body dementia,relapsing-remitting multiple sclerosis,1,Disease-Disease,0.03919309008348103
+Limbic encephalitis,Neuromyelitis optica,4,Disease-Disease,0.2581988897471611
+Limbic encephalitis,Primary progressive multiple sclerosis,1,Disease-Disease,0.09128709291752768
+Limbic encephalitis,Secondary progressive multiple sclerosis,1,Disease-Disease,0.05892556509887897
+Limbic encephalitis,relapsing-remitting multiple sclerosis,1,Disease-Disease,0.0445435403187374
+Neuromyelitis optica,Primary progressive multiple sclerosis,4,Disease-Disease,0.565685424949238
+Neuromyelitis optica,STING-associated vasculopathy with onset in infancy,1,Disease-Disease,0.09534625892455924
+Neuromyelitis optica,Secondary progressive multiple sclerosis,4,Disease-Disease,0.3651483716701107
+Neuromyelitis optica,Sjogren's syndrome,1,Disease-Disease,0.09128709291752768
+Neuromyelitis optica,Temporal arteritis,1,Disease-Disease,0.18257418583505536
+Neuromyelitis optica,Ulcerative colitis,1,Disease-Disease,0.03627381250550058
+Neuromyelitis optica,relapsing-remitting multiple sclerosis,6,Disease-Disease,0.41403933560541256
+Polymyositis,Primary progressive multiple sclerosis,1,Disease-Disease,0.09534625892455924
+Polymyositis,Secondary progressive multiple sclerosis,2,Disease-Disease,0.12309149097933272
+Polymyositis,Sjogren's syndrome,4,Disease-Disease,0.24618298195866545
+Polymyositis,Ulcerative colitis,2,Disease-Disease,0.04891159880445185
+Polymyositis,relapsing-remitting multiple sclerosis,2,Disease-Disease,0.09304842103984709
+Primary progressive multiple sclerosis,STING-associated vasculopathy with onset in infancy,1,Disease-Disease,0.13483997249264842
+Primary progressive multiple sclerosis,Secondary progressive multiple sclerosis,5,Disease-Disease,0.6454972243679028
+Primary progressive multiple sclerosis,Sjogren's syndrome,1,Disease-Disease,0.12909944487358055
+Primary progressive multiple sclerosis,Ulcerative colitis,1,Disease-Disease,0.051298917604257706
+Primary progressive multiple sclerosis,relapsing-remitting multiple sclerosis,5,Disease-Disease,0.4879500364742666
+Reactive arthritis,Sjogren's syndrome,3,Disease-Disease,0.3535533905932738
+Reactive arthritis,Temporal arteritis,1,Disease-Disease,0.23570226039551587
+Reactive arthritis,Ulcerative colitis,3,Disease-Disease,0.1404878717372541
+Reactive arthritis,relapsing-remitting multiple sclerosis,2,Disease-Disease,0.1781741612749496
+Secondary progressive multiple sclerosis,STING-associated vasculopathy with onset in infancy,1,Disease-Disease,0.08703882797784893
+Secondary progressive multiple sclerosis,Sjogren's syndrome,3,Disease-Disease,0.25
+Secondary progressive multiple sclerosis,Ulcerative colitis,3,Disease-Disease,0.09933992677987828
+Sjogren's syndrome,Temporal arteritis,2,Disease-Disease,0.3333333333333333
+Sjogren's syndrome,Ulcerative colitis,7,Disease-Disease,0.23179316248638265
+Temporal arteritis,Ulcerative colitis,2,Disease-Disease,0.13245323570650439
+Autoimmune thyroiditis,adult-onset Still's disease,1,Disease-Disease,0.07273929674533079
+Behcet's disease,adult-onset Still's disease,4,Disease-Disease,0.3380617018914066
+CINCA Syndrome,adult-onset Still's disease,4,Disease-Disease,0.346843987809648
+Juvenile rheumatoid arthritis,adult-onset Still's disease,6,Disease-Disease,0.3418817293789138
+Neuromyelitis optica,adult-onset Still's disease,1,Disease-Disease,0.11952286093343936
+Reactive arthritis,adult-onset Still's disease,1,Disease-Disease,0.1543033499620919
+Sjogren's syndrome,adult-onset Still's disease,2,Disease-Disease,0.2182178902359924
+Temporal arteritis,adult-onset Still's disease,2,Disease-Disease,0.4364357804719848
+adult-onset Still's disease,Ulcerative colitis,6,Disease-Disease,0.26013299085723596
+adult-onset Still's disease,relapsing-remitting multiple sclerosis,2,Disease-Disease,0.1649572197684645
+relapsing-remitting multiple sclerosis,STING-associated vasculopathy with onset in infancy,1,Disease-Disease,0.0657951694959769
+Secondary progressive multiple sclerosis,relapsing-remitting multiple sclerosis,8,Disease-Disease,0.5039526306789696
+Sjogren's syndrome,relapsing-remitting multiple sclerosis,6,Disease-Disease,0.3779644730092272
+Temporal arteritis,relapsing-remitting multiple sclerosis,1,Disease-Disease,0.1259881576697424
+relapsing-remitting multiple sclerosis,Ulcerative colitis,11,Disease-Disease,0.2753443958769674
+Autoimmune thyroiditis,Epstein-Barr virus (strain AG876),1,Virus-Disease,0.006153875284685681
+Behcet's disease,Epstein-Barr virus (strain AG876),1,Virus-Disease,0.00715015694766752
+Chronic traumatic encephalopathy,Epstein-Barr virus (strain AG876),1,Virus-Disease,0.012085971132595737
+Juvenile rheumatoid arthritis,Epstein-Barr virus (strain AG876),6,Virus-Disease,0.028923808984248223
+Lewy body dementia,Epstein-Barr virus (strain AG876),4,Virus-Disease,0.022972577060212183
+Neuromyelitis optica,Epstein-Barr virus (strain AG876),2,Virus-Disease,0.02022369785697524
+Primary progressive multiple sclerosis,Epstein-Barr virus (strain AG876),1,Virus-Disease,0.01430031389533504
+Reactive arthritis,Epstein-Barr virus (strain AG876),1,Virus-Disease,0.013054340833132621
+Secondary progressive multiple sclerosis,Epstein-Barr virus (strain AG876),1,Virus-Disease,0.009230812927028521
+Epstein-Barr virus (strain AG876),Ulcerative colitis,8,Virus-Disease,0.029343624969272557
+relapsing-remitting multiple sclerosis,Epstein-Barr virus (strain AG876),2,Virus-Disease,0.01395567737364439
+Autoimmune thyroiditis,Epstein-Barr virus (strain B95-8),1,Virus-Disease,0.0059994360795115435
+Behcet's disease,Epstein-Barr virus (strain B95-8),2,Virus-Disease,0.013941429613550474
+Chronic traumatic encephalopathy,Epstein-Barr virus (strain B95-8),1,Virus-Disease,0.011782658554890321
+Juvenile rheumatoid arthritis,Epstein-Barr virus (strain B95-8),5,Virus-Disease,0.02349827481999175
+Lewy body dementia,Epstein-Barr virus (strain B95-8),4,Virus-Disease,0.02239605147627487
+Neuromyelitis optica,Epstein-Barr virus (strain B95-8),2,Virus-Disease,0.01971615883835298
+Primary progressive multiple sclerosis,Epstein-Barr virus (strain B95-8),1,Virus-Disease,0.013941429613550474
+Reactive arthritis,Epstein-Barr virus (strain B95-8),1,Virus-Disease,0.012726725805353542
+Secondary progressive multiple sclerosis,Epstein-Barr virus (strain B95-8),1,Virus-Disease,0.008999154119267315
+Epstein-Barr virus (strain B95-8),Ulcerative colitis,7,Virus-Disease,0.025031308716087945
+relapsing-remitting multiple sclerosis,Epstein-Barr virus (strain B95-8),2,Virus-Disease,0.013605442176870748
+Autoimmune thyroiditis,Epstein-Barr virus (strain GD1),2,Virus-Disease,0.015940936661960347
+Behcet's disease,Epstein-Barr virus (strain GD1),1,Virus-Disease,0.009260847332207951
+Hirata disease,Epstein-Barr virus (strain GD1),1,Virus-Disease,0.023911404992940522
+Juvenile rheumatoid arthritis,Epstein-Barr virus (strain GD1),5,Virus-Disease,0.031218309988338418
+Lewy body dementia,Epstein-Barr virus (strain GD1),2,Virus-Disease,0.014876983158489133
+Neuromyelitis optica,Epstein-Barr virus (strain GD1),1,Virus-Disease,0.013096815896275179
+Reactive arthritis,Epstein-Barr virus (strain GD1),1,Virus-Disease,0.016907916618206113
+Sjogren's syndrome,Epstein-Barr virus (strain GD1),1,Virus-Disease,0.011955702496470261
+Epstein-Barr virus (strain GD1),Ulcerative colitis,5,Virus-Disease,0.02375357221202727
+relapsing-remitting multiple sclerosis,Epstein-Barr virus (strain GD1),2,Virus-Disease,0.018075323174133937
+Human cytomegalovirus,Ulcerative colitis,1,Virus-Disease,0.057353933467640436
+Chronic traumatic encephalopathy,Human cytomegalovirus (strain AD169),1,Virus-Disease,0.0668153104781061
+Human cytomegalovirus (strain AD169),Ulcerative colitis,1,Virus-Disease,0.020277677641345318
+Autoimmune myocarditis,Human cytomegalovirus (strain Merlin),1,Virus-Disease,0.012926112238824687
+Behcet's disease,Human cytomegalovirus (strain Merlin),1,Virus-Disease,0.005006261743217589
+CINCA Syndrome,Human cytomegalovirus (strain Merlin),2,Virus-Disease,0.010272632346826665
+Chronic traumatic encephalopathy,Human cytomegalovirus (strain Merlin),4,Virus-Disease,0.03384850730051956
+Hirata disease,Human cytomegalovirus (strain Merlin),1,Virus-Disease,0.012926112238824687
+Juvenile rheumatoid arthritis,Human cytomegalovirus (strain Merlin),4,Virus-Disease,0.013500883914929155
+Lewy body dementia,Human cytomegalovirus (strain Merlin),5,Virus-Disease,0.02010563098848743
+Limbic encephalitis,Human cytomegalovirus (strain Merlin),1,Virus-Disease,0.004570070809225682
+Neuromyelitis optica,Human cytomegalovirus (strain Merlin),1,Virus-Disease,0.007079923254047887
+Polymyositis,Human cytomegalovirus (strain Merlin),4,Virus-Disease,0.01909313313651758
+Reactive arthritis,Human cytomegalovirus (strain Merlin),1,Virus-Disease,0.009140141618451364
+Human cytomegalovirus (strain Merlin),STING-associated vasculopathy with onset in infancy,1,Virus-Disease,0.0067504419574645775
+Secondary progressive multiple sclerosis,Human cytomegalovirus (strain Merlin),1,Virus-Disease,0.006463056119412344
+Human cytomegalovirus (strain Merlin),Ulcerative colitis,9,Virus-Disease,0.023113422780359997
+Juvenile rheumatoid arthritis,Human cytomegalovirus (strain Towne),1,Virus-Disease,0.03214121732666125
+Human herpesvirus 1,Ulcerative colitis,2,Virus-Disease,0.039344473768231684
+Behcet's disease,Human herpesvirus 1 (strain 17),1,Virus-Disease,0.00939060283031685
+CINCA Syndrome,Human herpesvirus 1 (strain 17),1,Virus-Disease,0.009634555216934666
+Chronic traumatic encephalopathy,Human herpesvirus 1 (strain 17),1,Virus-Disease,0.015873015873015872
+Polymyositis,Human herpesvirus 1 (strain 17),3,Virus-Disease,0.026860765467512676
+Human herpesvirus 1 (strain 17),STING-associated vasculopathy with onset in infancy,1,Virus-Disease,0.012662286273293105
+Sjogren's syndrome,Human herpesvirus 1 (strain 17),1,Virus-Disease,0.012123216124221799
+Human herpesvirus 1 (strain 17),Ulcerative colitis,3,Virus-Disease,0.014451832825402
+Chronic traumatic encephalopathy,Human herpesvirus 8,1,Virus-Disease,0.01558699215971374
+Juvenile rheumatoid arthritis,Human herpesvirus 8,1,Virus-Disease,0.006217059141274923
+Lewy body dementia,Human herpesvirus 8,1,Virus-Disease,0.007406797819503038
+Neuromyelitis optica,Human herpesvirus 8,1,Virus-Disease,0.013041013273932527
+Human herpesvirus 8,Ulcerative colitis,2,Virus-Disease,0.009460945407607457
+Chronic traumatic encephalopathy,Human herpesvirus 8 type M,1,Virus-Disease,0.029974532466509034
+Lewy body dementia,Human herpesvirus 8 type M,1,Virus-Disease,0.014243626957572003
+Juvenile rheumatoid arthritis,Human herpesvirus 8 type P (isolate GK18),1,Virus-Disease,0.008092988520379088
+Neuromyelitis optica,Human herpesvirus 8 type P (isolate GK18),1,Virus-Disease,0.0169759959366261
+Polymyositis,Human herpesvirus 8 type P (isolate GK18),1,Virus-Disease,0.011445214125649873
+Human herpesvirus 8 type P (isolate GK18),STING-associated vasculopathy with onset in infancy,1,Virus-Disease,0.016185977040758175
+Human herpesvirus 8 type P (isolate GK18),Ulcerative colitis,2,Virus-Disease,0.012315681873986297
+Lewy body dementia,Murid herpesvirus 1 (strain K181),1,Virus-Disease,0.030802055181684874
+Autoimmune myocarditis,Murid herpesvirus 4,1,Virus-Disease,0.04003203845127178
+Murid herpesvirus 4,STING-associated vasculopathy with onset in infancy,1,Virus-Disease,0.02090605025017727
+Murid herpesvirus 4,Ulcerative colitis,3,Virus-Disease,0.023860678611591666
+Autoimmune myocarditis,Saimiriine herpesvirus 2 (strain 488),1,Virus-Disease,0.2886751345948129
+Autoimmune thrombocytopenic purpura,Saimiriine herpesvirus 2 (strain 488),1,Virus-Disease,0.22360679774997896
+Autoimmune thyroiditis,Saimiriine herpesvirus 2 (strain 488),1,Virus-Disease,0.09622504486493763
+Autoimmune uveitis,Saimiriine herpesvirus 2 (strain 488),1,Virus-Disease,0.1889822365046136
+Behcet's disease,Saimiriine herpesvirus 2 (strain 488),1,Virus-Disease,0.11180339887498948
+Immune dysregulation-polyendocrinopathy-enteropathy-X-linked syndrome,Saimiriine herpesvirus 2 (strain 488),1,Virus-Disease,0.15075567228888181
+Juvenile rheumatoid arthritis,Saimiriine herpesvirus 2 (strain 488),1,Virus-Disease,0.07537783614444091
+Polymyositis,Saimiriine herpesvirus 2 (strain 488),1,Virus-Disease,0.10660035817780521
+Primary progressive multiple sclerosis,Saimiriine herpesvirus 2 (strain 488),1,Virus-Disease,0.22360679774997896
+Secondary progressive multiple sclerosis,Saimiriine herpesvirus 2 (strain 488),1,Virus-Disease,0.14433756729740646
+Sjogren's syndrome,Saimiriine herpesvirus 2 (strain 488),1,Virus-Disease,0.14433756729740646
+Saimiriine herpesvirus 2 (strain 488),Ulcerative colitis,1,Virus-Disease,0.057353933467640436
+relapsing-remitting multiple sclerosis,Saimiriine herpesvirus 2 (strain 488),1,Virus-Disease,0.1091089451179962
+bovine alphaherpesvirus 1,Ulcerative colitis,1,Virus-Disease,0.08111071056538127
+Epstein-Barr virus (strain AG876),Epstein-Barr virus (strain B95-8),923,Virus-Virus,0.9200778725624122
+Epstein-Barr virus (strain AG876),Epstein-Barr virus (strain GD1),522,Virus-Virus,0.6913003841699661
+Epstein-Barr virus (strain AG876),Human cytomegalovirus,3,Virus-Virus,0.04796471095433095
+Epstein-Barr virus (strain AG876),Human cytomegalovirus (strain AD169),17,Virus-Virus,0.09609582172480359
+Epstein-Barr virus (strain AG876),Human cytomegalovirus (strain Merlin),286,Virus-Virus,0.20475058709882551
+Epstein-Barr virus (strain AG876),Human cytomegalovirus (strain Towne),9,Virus-Virus,0.06135666441151892
+Epstein-Barr virus (strain AG876),Human herpesvirus 1,9,Virus-Virus,0.049355280392622915
+Epstein-Barr virus (strain AG876),Human herpesvirus 1 (strain 17),121,Virus-Virus,0.16248916744934266
+Epstein-Barr virus (strain AG876),Human herpesvirus 8,93,Virus-Virus,0.12263794317337892
+Epstein-Barr virus (strain AG876),Human herpesvirus 8 type M,29,Virus-Virus,0.07354108082296622
+Epstein-Barr virus (strain AG876),Human herpesvirus 8 type P (isolate GK18),56,Virus-Virus,0.09612887554019837
+Epstein-Barr virus (strain AG876),Murid herpesvirus 1 (strain K181),7,Virus-Virus,0.03838744030537338
+Epstein-Barr virus (strain AG876),Murid herpesvirus 4,30,Virus-Virus,0.06651508644563443
+Epstein-Barr virus (strain AG876),Saimiriine herpesvirus 2 (strain 488),2,Virus-Virus,0.03197647396955397
+Epstein-Barr virus (strain B95-8),Epstein-Barr virus (strain GD1),546,Virus-Virus,0.7049376037912235
+Epstein-Barr virus (strain B95-8),Human cytomegalovirus,4,Virus-Virus,0.06234796863885496
+Epstein-Barr virus (strain B95-8),Human cytomegalovirus (strain AD169),20,Virus-Virus,0.11021667854435137
+Epstein-Barr virus (strain B95-8),Human cytomegalovirus (strain Merlin),304,Virus-Virus,0.21217511498903868
+Epstein-Barr virus (strain B95-8),Human cytomegalovirus (strain Towne),10,Virus-Virus,0.06646315788560507
+Epstein-Barr virus (strain B95-8),Human herpesvirus 1,11,Virus-Virus,0.05880923624440227
+Epstein-Barr virus (strain B95-8),Human herpesvirus 1 (strain 17),145,Virus-Virus,0.18983172116212185
+Epstein-Barr virus (strain B95-8),Human herpesvirus 8,91,Virus-Virus,0.1169890035504751
+Epstein-Barr virus (strain B95-8),Human herpesvirus 8 type M,29,Virus-Virus,0.07169547532325612
+Epstein-Barr virus (strain B95-8),Human herpesvirus 8 type P (isolate GK18),60,Virus-Virus,0.10041042969772646
+Epstein-Barr virus (strain B95-8),Murid herpesvirus 1 (strain K181),10,Virus-Virus,0.053462942040365696
+Epstein-Barr virus (strain B95-8),Murid herpesvirus 4,35,Virus-Virus,0.07565344158360031
+Epstein-Barr virus (strain GD1),Human cytomegalovirus,1,Virus-Virus,0.020707884164064553
+Epstein-Barr virus (strain GD1),Human cytomegalovirus (strain AD169),12,Virus-Virus,0.0878561118986134
+Epstein-Barr virus (strain GD1),Human cytomegalovirus (strain Merlin),171,Virus-Virus,0.15855881192481877
+Epstein-Barr virus (strain GD1),Human cytomegalovirus (strain Towne),7,Virus-Virus,0.0618091003318259
+Epstein-Barr virus (strain GD1),Human herpesvirus 1,7,Virus-Virus,0.0497192196960485
+Epstein-Barr virus (strain GD1),Human herpesvirus 1 (strain 17),95,Virus-Virus,0.16523338442103205
+Epstein-Barr virus (strain GD1),Human herpesvirus 8,47,Virus-Virus,0.08027400247630032
+Epstein-Barr virus (strain GD1),Human herpesvirus 8 type M,12,Virus-Virus,0.0394138088956297
+Epstein-Barr virus (strain GD1),Human herpesvirus 8 type P (isolate GK18),31,Virus-Virus,0.06892276296575135
+Epstein-Barr virus (strain GD1),Murid herpesvirus 1 (strain K181),8,Virus-Virus,0.05682196536691257
+Epstein-Barr virus (strain GD1),Murid herpesvirus 4,20,Virus-Virus,0.05743333704607962
+Human cytomegalovirus,Human cytomegalovirus (strain AD169),2,Virus-Virus,0.17677669529663687
+Human cytomegalovirus,Human cytomegalovirus (strain Merlin),4,Virus-Virus,0.044777366283964504
+Human cytomegalovirus,Human herpesvirus 1 (strain 17),1,Virus-Virus,0.0209980262782904
+Human cytomegalovirus,Human herpesvirus 8,2,Virus-Virus,0.041239304942116126
+Human cytomegalovirus,Human herpesvirus 8 type M,1,Virus-Virus,0.03965257928590721
+Human cytomegalovirus,Human herpesvirus 8 type P (isolate GK18),1,Virus-Virus,0.02684140635475095
+Human cytomegalovirus (strain AD169),Human cytomegalovirus (strain Merlin),14,Virus-Virus,0.05540916385036406
+Human cytomegalovirus (strain AD169),Human cytomegalovirus (strain Towne),1,Virus-Virus,0.037688918072220454
+Human cytomegalovirus (strain AD169),Human herpesvirus 1 (strain 17),10,Virus-Virus,0.07423923386456233
+Human cytomegalovirus (strain AD169),Human herpesvirus 8,7,Virus-Virus,0.05103103630798287
+Human cytomegalovirus (strain AD169),Human herpesvirus 8 type M,3,Virus-Virus,0.042057911556903325
+Human cytomegalovirus (strain AD169),Human herpesvirus 8 type P (isolate GK18),8,Virus-Virus,0.07591896180011233
+Human cytomegalovirus (strain AD169),Murid herpesvirus 1 (strain K181),1,Virus-Virus,0.03031695312954162
+Human cytomegalovirus (strain AD169),Murid herpesvirus 4,3,Virus-Virus,0.03677177533840951
+Human cytomegalovirus (strain Merlin),Human cytomegalovirus (strain Towne),10,Virus-Virus,0.04773283284129395
+Human cytomegalovirus (strain Merlin),Human herpesvirus 1,4,Virus-Virus,0.01535850992821558
+Human cytomegalovirus (strain Merlin),Human herpesvirus 1 (strain 17),112,Virus-Virus,0.10530646715717198
+Human cytomegalovirus (strain Merlin),Human herpesvirus 8,187,Virus-Virus,0.17265592776144406
+Human cytomegalovirus (strain Merlin),Human herpesvirus 8 type M,45,Virus-Virus,0.07989921300550547
+Human cytomegalovirus (strain Merlin),Human herpesvirus 8 type P (isolate GK18),100,Virus-Virus,0.12018874839234156
+Human cytomegalovirus (strain Merlin),Murid herpesvirus 1 (strain K181),13,Virus-Virus,0.049915157266700635
+Human cytomegalovirus (strain Merlin),Murid herpesvirus 4,41,Virus-Virus,0.06364741052692043
+Human cytomegalovirus (strain Merlin),Saimiriine herpesvirus 2 (strain 488),1,Virus-Virus,0.011194341570991126
+Human cytomegalovirus (strain Towne),Human herpesvirus 1 (strain 17),12,Virus-Virus,0.1074430618700507
+Human cytomegalovirus (strain Towne),Human herpesvirus 8,3,Virus-Virus,0.02637674806699987
+Human cytomegalovirus (strain Towne),Human herpesvirus 8 type P (isolate GK18),4,Virus-Virus,0.04578085650259949
+Human cytomegalovirus (strain Towne),Murid herpesvirus 1 (strain K181),6,Virus-Virus,0.21938172723813917
+Human cytomegalovirus (strain Towne),Murid herpesvirus 4,1,Virus-Virus,0.014782809899727065
+Human herpesvirus 1,Human herpesvirus 1 (strain 17),16,Virus-Virus,0.11523621752038478
+Human herpesvirus 1,Human herpesvirus 8,3,Virus-Virus,0.021217447349500165
+Human herpesvirus 1,Human herpesvirus 8 type M,1,Virus-Virus,0.013600722489568479
+Human herpesvirus 1,Human herpesvirus 8 type P (isolate GK18),5,Virus-Virus,0.04603263213074933
+Human herpesvirus 1,Murid herpesvirus 1 (strain K181),2,Virus-Virus,0.058823529411764705
+Human herpesvirus 1,Murid herpesvirus 4,1,Virus-Virus,0.011891287353862351
+Human herpesvirus 1 (strain 17),Human herpesvirus 8,37,Virus-Virus,0.06407985665660094
+Human herpesvirus 1 (strain 17),Human herpesvirus 8 type M,10,Virus-Virus,0.033305036073898925
+Human herpesvirus 1 (strain 17),Human herpesvirus 8 type P (isolate GK18),40,Virus-Virus,0.09017864895733302
+Human herpesvirus 1 (strain 17),Murid herpesvirus 1 (strain K181),20,Virus-Virus,0.14404527190048097
+Human herpesvirus 1 (strain 17),Murid herpesvirus 4,17,Virus-Virus,0.04950233951186836
+Human herpesvirus 1 (strain 17),Saimiriine herpesvirus 2 (strain 488),1,Virus-Virus,0.0209980262782904
+Human herpesvirus 8,Human herpesvirus 8 type M,145,Virus-Virus,0.47422099458475975
+Human herpesvirus 8,Human herpesvirus 8 type P (isolate GK18),233,Virus-Virus,0.5158251588502938
+Human herpesvirus 8,Murid herpesvirus 1 (strain K181),4,Virus-Virus,0.028289929799333553
+Human herpesvirus 8,Murid herpesvirus 4,13,Virus-Virus,0.0371726071333238
+Human herpesvirus 8,Saimiriine herpesvirus 2 (strain 488),1,Virus-Virus,0.020619652471058063
+Human herpesvirus 8 type M,Human herpesvirus 8 type P (isolate GK18),18,Virus-Virus,0.07663183154114511
+Human herpesvirus 8 type M,Murid herpesvirus 1 (strain K181),2,Virus-Virus,0.027201444979136957
+Human herpesvirus 8 type M,Murid herpesvirus 4,4,Virus-Virus,0.021995293510729184
+Human herpesvirus 8 type P (isolate GK18),Murid herpesvirus 1 (strain K181),6,Virus-Virus,0.0552391585568992
+Human herpesvirus 8 type P (isolate GK18),Murid herpesvirus 4,13,Virus-Virus,0.04838903345880976
+Murid herpesvirus 1 (strain K181),Murid herpesvirus 4,3,Virus-Virus,0.035673862061587056
+Human herpesvirus 1,bovine alphaherpesvirus 1,1,Virus-Virus,0.12126781251816648
+Human herpesvirus 1 (strain 17),bovine alphaherpesvirus 1,1,Virus-Virus,0.029695693545824933

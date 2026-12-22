@@ -1,0 +1,1323 @@
+disease,DOID,gene
+Neuronal ceroid lipofuscinosis 11,DOID:0110732,GRN
+Hereditary spastic paraplegia 35,DOID:0110786,FA2H
+Autoimmune thyroiditis,DOID:7188,TG
+Spinocerebellar ataxia with axonal neuropathy 2,DOID:0050755,SETX
+Abetalipoproteinemia,DOID:1386,APOB
+Neuronal ceroid lipofuscinosis 10,DOID:0110725,CTSD
+Sjogren's syndrome,DOID:12894,TTR
+Spinocerebellar ataxia type 1,DOID:0050954,ATXN1
+Neuronal ceroid lipofuscinosis 6A,DOID:0110729,CLN6
+Hereditary spastic paraplegia 15,DOID:0110768,ZFYVE26
+Lewy body dementia,DOID:12217,APOE
+ITM2B-related cerebral amyloid angiopathy 1,DOID:0070029,APOE
+ITM2B-related cerebral amyloid angiopathy 2,DOID:0070030,APOE
+X-linked sideroblastic anemia with ataxia,DOID:0050554,ABCB7
+ITM2B-related cerebral amyloid angiopathy 1,DOID:0070029,APCS
+ITM2B-related cerebral amyloid angiopathy 2,DOID:0070030,APCS
+Autosomal recessive distal hereditary motor neuronopathy 1,DOID:0111064,IGHMBP2
+Cerebrotendinous xanthomatosis,DOID:4810,CYP27A1
+Familial isolated deficiency of vitamin E,DOID:0090028,TTPA
+Hereditary spastic paraplegia 11,DOID:0110764,SPG11
+Spinocerebellar ataxia with axonal neuropathy 2,DOID:0050755,XRCC1
+ITM2B-related cerebral amyloid angiopathy 1,DOID:0070029,GPC1
+ITM2B-related cerebral amyloid angiopathy 2,DOID:0070030,GPC1
+Aceruloplasminemia,DOID:0050711,CP
+Marinesco-Sjogren syndrome,DOID:0080195,SIL1
+ITM2B-related cerebral amyloid angiopathy 2,DOID:0070030,APP
+Lewy body dementia,DOID:12217,APP
+adult-onset leukoencephalopathy with axonal spheroids and pigmented glia,DOID:0080523,CSF1R
+Autoimmune polyendocrine syndrome type 1,DOID:0050167,AIRE
+Blau syndrome,DOID:0050678,NOD2
+Abetalipoproteinemia,DOID:1386,PCSK9
+ITM2B-related cerebral amyloid angiopathy 1,DOID:0070029,SDC2
+ITM2B-related cerebral amyloid angiopathy 2,DOID:0070030,SDC2
+Hereditary spastic paraplegia 5A,DOID:0110810,CYP7B1
+Lewy body dementia,DOID:12217,GBA1
+ITM2B-related cerebral amyloid angiopathy 1,DOID:0070029,CLU
+ITM2B-related cerebral amyloid angiopathy 2,DOID:0070030,CLU
+Hereditary spastic paraplegia 8,DOID:0110823,WASHC5
+Optic atrophy 3,DOID:0111433,OPA3
+Spinocerebellar ataxia with axonal neuropathy 2,DOID:0050755,PNKP
+Neurodegeneration with brain iron accumulation 2b,DOID:0110736,PLA2G6
+X-linked spinal muscular atrophy 2,DOID:0111827,UBA1
+Pick's disease,DOID:11870,MAPT
+ITM2B-related cerebral amyloid angiopathy 1,DOID:0070029,SDC3
+ITM2B-related cerebral amyloid angiopathy 2,DOID:0070030,SDC3
+Sjogren-Larsson syndrome,DOID:14501,ALDH3A2
+Neurodegeneration with brain iron accumulation 5,DOID:0110739,WDR45
+"GM2 gangliosidosis, AB variant",DOID:4795,GM2A
+Hereditary spastic paraplegia 3A,DOID:0110791,ATL1
+Hereditary spastic paraplegia 49,DOID:0110801,TECPR2
+Hereditary sensory neuropathy type 1E,DOID:0070158,DNMT1
+Autoimmune thyroiditis,DOID:7188,PTPN22
+Autoimmune thyroiditis,DOID:7188,HLA-DRB1
+Choreaacanthocytosis,DOID:0050766,VPS13A
+Hereditary spastic paraplegia 17,DOID:0110770,BSCL2
+Neuronal ceroid lipofuscinosis 4,DOID:0110720,DNAJC5
+Perry syndrome,DOID:0060486,DCTN1
+Hypomyelinating leukodystrophy 2,DOID:0060787,GJC2
+Autosomal recessive spinocerebellar ataxia 8,DOID:0111618,SYNE1
+MASA syndrome,DOID:0060246,L1CAM
+Fragile X-associated tremor/ataxia syndrome,DOID:0050879,FMR1
+Abetalipoproteinemia,DOID:1386,ANGPTL3
+deafness-dystonia-optic neuronopathy syndrome,DOID:0050757,TIMM8A
+Kennedy's disease,DOID:0060161,AR
+ITM2B-related cerebral amyloid angiopathy 1,DOID:0070029,HSPG2
+ITM2B-related cerebral amyloid angiopathy 2,DOID:0070030,HSPG2
+Woodhouse-Sakati syndrome,DOID:0112264,DCAF17
+Immune dysregulation-polyendocrinopathy-enteropathy-X-linked syndrome,DOID:0090110,FOXP3
+Autoimmune thyroiditis,DOID:7188,FOXP3
+Neurodegeneration with brain iron accumulation 3,DOID:0110737,FTL
+McLeod syndrome,DOID:0112107,XK
+ITM2B-related cerebral amyloid angiopathy 1,DOID:0070029,AGRN
+ITM2B-related cerebral amyloid angiopathy 2,DOID:0070030,AGRN
+Spinocerebellar ataxia with axonal neuropathy 2,DOID:0050755,APTX
+ITM2B-related cerebral amyloid angiopathy 1,DOID:0070029,SDC1
+ITM2B-related cerebral amyloid angiopathy 2,DOID:0070030,SDC1
+Spinocerebellar ataxia type 36,DOID:0050983,NOP56
+Spinal muscular atrophy with progressive myoclonic epilepsy,DOID:0111527,ASAH1
+Charlevoix-Saguenay spastic ataxia,DOID:0050946,SACS
+Chediak-Higashi syndrome,DOID:2935,LYST
+Neurodegeneration with brain iron accumulation 4,DOID:0110738,C19orf12
+Cerebral folate receptor alpha deficiency,DOID:0050719,FOLR1
+Lewy body dementia,DOID:12217,SNCB
+dentatorubral-pallidoluysian atrophy,DOID:0060162,ATN1
+ITM2B-related cerebral amyloid angiopathy 1,DOID:0070029,CST3
+ITM2B-related cerebral amyloid angiopathy 2,DOID:0070030,CST3
+Hereditary spastic paraplegia 31,DOID:0110782,REEP1
+Spinocerebellar ataxia with axonal neuropathy 2,DOID:0050755,PIK3R5
+Fatal familial insomnia,DOID:0050433,PRNP
+Kuru,DOID:648,PRNP
+Alpers-Huttenlocher syndrome,DOID:0080122,POLG
+Troyer syndrome,DOID:0050886,SPART
+Hailey-Hailey disease,DOID:0050429,ATP2C1
+RNASET2-deficient cystic leukoencephalopathy,DOID:0081007,RNASET2
+Abetalipoproteinemia,DOID:1386,MTTP
+ITM2B-related cerebral amyloid angiopathy 1,DOID:0070029,SERPINA3
+ITM2B-related cerebral amyloid angiopathy 2,DOID:0070030,SERPINA3
+Neuronal ceroid lipofuscinosis 3,DOID:0110731,CLN3
+Combined oxidative phosphorylation deficiency 12,DOID:0111493,EARS2
+Hereditary spastic paraplegia 2,DOID:0110773,PLP1
+Spinocerebellar ataxia type 6,DOID:0050956,CACNA1A
+Neuronal ceroid lipofuscinosis 1,DOID:0110721,PPT1
+Neuronal ceroid lipofuscinosis 7,DOID:0110722,MFSD8
+Fazio-Londe disease,DOID:0080632,SLC52A3
+Autoimmune thyroiditis,DOID:7188,SLC26A4
+Hereditary spastic paraplegia 7,DOID:0110816,SPG7
+Fazio-Londe disease,DOID:0080632,SLC52A2
+Autoimmune thyroiditis,DOID:7188,CTLA4
+ITM2B-related cerebral amyloid angiopathy 1,DOID:0070029,ITM2B
+ITM2B-related cerebral amyloid angiopathy 2,DOID:0070030,ITM2B
+Neuronal ceroid lipofuscinosis 5,DOID:0110728,CLN5
+Lewy body dementia,DOID:12217,SNCA
+Spinocerebellar ataxia type 8,DOID:0050959,ATXN8OS
+dentatorubral-pallidoluysian atrophy,DOID:0060162,ATXN8OS
+relapsing-remitting multiple sclerosis,DOID:2378,CD4
+Immune dysregulation-polyendocrinopathy-enteropathy-X-linked syndrome,DOID:0090110,CD4
+Autoimmune thyroiditis,DOID:7188,CD4
+Sjogren's syndrome,DOID:12894,CD4
+Autoimmune uveitis,DOID:0040088,CD4
+Secondary progressive multiple sclerosis,DOID:0050783,CD4
+Autoimmune myocarditis,DOID:0080767,CD4
+Primary progressive multiple sclerosis,DOID:0050784,CD4
+Autoimmune thrombocytopenic purpura,DOID:8924,CD4
+Frontotemporal dementia and/or amyotrophic lateral sclerosis 1,DOID:0060213,GRN
+Logopenic progressive aphasia,DOID:0081389,GRN
+Lewy body dementia,DOID:12217,GRN
+Pick's disease,DOID:11870,GRN
+Spinocerebellar ataxia type 35,DOID:0050982,TGM6
+Mast syndrome,DOID:0060245,SPG21
+Hereditary spastic paraplegia 11,DOID:0110764,SPG21
+Hereditary spastic paraplegia 35,DOID:0110786,SPG21
+Hereditary spastic paraplegia 18,DOID:0110771,SPG21
+Hereditary spastic paraplegia 27,DOID:0110778,SPG21
+Hereditary spastic paraplegia 36,DOID:0110787,SPG21
+Hereditary spastic paraplegia 23,DOID:0110774,SPG21
+Hereditary spastic paraplegia 30,DOID:0110781,SPG21
+Hereditary spastic paraplegia 44,DOID:0110796,SPG21
+Hereditary spastic paraplegia 49,DOID:0110801,SPG21
+Hereditary spastic paraplegia 10,DOID:0110763,SPG21
+Chediak-Higashi syndrome,DOID:2935,UNC13D
+deafness-dystonia-optic neuronopathy syndrome,DOID:0050757,TIMM13
+Autosomal recessive spinocerebellar ataxia 16,DOID:0080029,ST13
+Infantile cerebellar-retinal degeneration,DOID:0050883,ACO2
+Optic atrophy 9,DOID:0111442,ACO2
+Autoimmune lymphoproliferative syndrome type 2B,DOID:0110116,RIPK3
+Hereditary spastic paraplegia 50,DOID:0110802,AP4S1
+Hereditary spastic paraplegia 52,DOID:0110804,AP4S1
+Pontocerebellar hypoplasia type 1A,DOID:0060265,VRK1
+Autoimmune gastritis,DOID:0040090,ATP12A
+Optic atrophy 8,DOID:0111439,CFAP263
+Neurodegeneration with brain iron accumulation 2a,DOID:0110735,FA2H
+Neurodegeneration with brain iron accumulation 3,DOID:0110737,FA2H
+Woodhouse-Sakati syndrome,DOID:0112264,FA2H
+Neurodegeneration with brain iron accumulation 5,DOID:0110739,FA2H
+Aceruloplasminemia,DOID:0050711,FA2H
+Autosomal recessive spinocerebellar ataxia 16,DOID:0080029,STUB1
+Cerebellar ataxia type 48,DOID:0111746,STUB1
+Blau syndrome,DOID:0050678,MEFV
+Graves ophthalmopathy,DOID:0081120,TG
+Blau syndrome,DOID:0050678,RIPK2
+Hirata disease,DOID:0040100,TNFRSF10A
+Felty's syndrome,DOID:11042,TNFRSF10A
+Pontocerebellar hypoplasia type 1B,DOID:0060266,EXOSC5
+Spinocerebellar ataxia type 5,DOID:0050882,SLC1A6
+Blau syndrome,DOID:0050678,NOD1
+Hypomyelinating leukodystrophy 17,DOID:0070404,AIMP2
+Amyotrophic lateral sclerosis type 4,DOID:0060196,SETX
+Amyotrophic lateral sclerosis type 8,DOID:0050752,SETX
+Ataxia with oculomotor apraxia type 1,DOID:0050754,SETX
+Goodpasture syndrome,DOID:9808,MPO
+Immune dysregulation-polyendocrinopathy-enteropathy-X-linked syndrome,DOID:0090110,IL2
+Autoimmune thyroiditis,DOID:7188,IL2
+relapsing-remitting multiple sclerosis,DOID:2378,IL2
+Hypomyelinating leukodystrophy 8,DOID:0060797,POLR3B
+relapsing-remitting multiple sclerosis,DOID:2378,IFNG
+Autoimmune thyroiditis,DOID:7188,IFNG
+Autoimmune uveitis,DOID:0040088,IFNG
+Sjogren's syndrome,DOID:12894,IFNG
+Secondary progressive multiple sclerosis,DOID:0050783,IFNG
+Amyotrophic lateral sclerosis type 11,DOID:0060202,FIG4
+dentatorubral-pallidoluysian atrophy,DOID:0060162,TBP
+Spinocerebellar ataxia type 17,DOID:0050967,TBP
+Kennedy's disease,DOID:0060161,TBP
+relapsing-remitting multiple sclerosis,DOID:2378,IL4
+Secondary progressive multiple sclerosis,DOID:0050783,ODC1
+Goodpasture syndrome,DOID:9808,PRTN3
+Neuronal ceroid lipofuscinosis 3,DOID:0110731,CTSD
+Lewy body dementia,DOID:12217,TARDBP
+Frontotemporal dementia and/or amyotrophic lateral sclerosis 1,DOID:0060213,TARDBP
+Pick's disease,DOID:11870,TARDBP
+Logopenic progressive aphasia,DOID:0081389,TARDBP
+Perry syndrome,DOID:0060486,TARDBP
+Kennedy's disease,DOID:0060161,TARDBP
+Peroxisome biogenesis disorder 8A,DOID:0080483,PEX16
+Aceruloplasminemia,DOID:0050711,ATP7B
+Progressive leukoencephalopathy with ovarian failure,DOID:0070396,AARS2
+adult-onset leukoencephalopathy with axonal spheroids and pigmented glia,DOID:0080523,AARS2
+Combined oxidative phosphorylation deficiency 12,DOID:0111493,AARS2
+dentatorubral-pallidoluysian atrophy,DOID:0060162,ATXN1
+Kennedy's disease,DOID:0060161,ATXN1
+Hereditary spastic paraplegia 61,DOID:0110812,RTN2
+Hereditary spastic paraplegia 10,DOID:0110763,RTN2
+Peroxisome biogenesis disorder 1B,DOID:0081240,PEX1
+Peroxisome biogenesis disorder 1A,DOID:0080476,PEX1
+Neuronal ceroid lipofuscinosis 3,DOID:0110731,CLN6
+Neuronal ceroid lipofuscinosis 8 northern epilepsy variant,DOID:0110724,CLN6
+Hereditary spastic paraplegia 49,DOID:0110801,ZFYVE26
+Hereditary spastic paraplegia 10,DOID:0110763,ZFYVE26
+Hereditary spastic paraplegia 5A,DOID:0110810,ZFYVE26
+Hereditary spastic paraplegia 35,DOID:0110786,ZFYVE26
+Hereditary spastic paraplegia 78,DOID:0112348,ZFYVE26
+Hereditary spastic paraplegia 18,DOID:0110771,ZFYVE26
+Autoimmune thyroiditis,DOID:7188,PXDN
+Spinocerebellar ataxia type 10,DOID:0050960,ATXN10
+dentatorubral-pallidoluysian atrophy,DOID:0060162,ATXN10
+Huntington's disease-like 2,DOID:0090104,ATXN10
+Fragile X-associated tremor/ataxia syndrome,DOID:0050879,ATXN10
+Frontotemporal dementia and/or amyotrophic lateral sclerosis 1,DOID:0060213,FUS
+Pick's disease,DOID:11870,FUS
+Lewy body dementia,DOID:12217,FUS
+Sjogren's syndrome,DOID:12894,TRIM21
+Mixed connective tissue disease,DOID:3492,TRIM21
+Sjogren's syndrome,DOID:12894,CRP
+Spinocerebellar ataxia type 25,DOID:0050974,DPH2
+Chediak-Higashi syndrome,DOID:2935,AP3B1
+Paraneoplastic pemphigus,DOID:0080852,DSG3
+Pemphigoid,DOID:0080841,DSG3
+IgA pemphigus,DOID:0080851,DSG3
+Bullous pemphigoid,DOID:8506,DSG3
+Epidermolysis bullosa acquisita,DOID:4313,DSG3
+Subcorneal pustular dermatosis,DOID:8508,DSG3
+Paraneoplastic pemphigus,DOID:0080852,DSG1
+Pemphigoid,DOID:0080841,DSG1
+IgA pemphigus,DOID:0080851,DSG1
+Bullous pemphigoid,DOID:8506,DSG1
+Epidermolysis bullosa acquisita,DOID:4313,DSG1
+Subcorneal pustular dermatosis,DOID:8508,DSG1
+IgA pemphigus,DOID:0080851,DSC1
+Subcorneal pustular dermatosis,DOID:8508,DSC1
+Paraneoplastic pemphigus,DOID:0080852,DSC1
+deafness-dystonia-optic neuronopathy syndrome,DOID:0050757,TIMM10
+Joubert syndrome 20,DOID:0110989,TMEM231
+Hereditary spastic paraplegia 87,DOID:0070456,TMEM63B
+Spinocerebellar ataxia type 11,DOID:0050961,TTBK1
+Autoimmune lymphoproliferative syndrome type 2B,DOID:0110116,RIPK1
+Abetalipoproteinemia,DOID:1386,TTPA
+Amyotrophic lateral sclerosis type 8,DOID:0050752,RMDN3
+Aceruloplasminemia,DOID:0050711,SLC40A1
+Developmental and epileptic encephalopathy 29,DOID:0080451,AARS1
+Spinocerebellar ataxia 45,DOID:0080287,FAT2
+Hereditary spastic paraplegia 50,DOID:0110802,AP4E1
+Hereditary spastic paraplegia 35,DOID:0110786,SPG11
+Hereditary spastic paraplegia 10,DOID:0110763,SPG11
+Hereditary spastic paraplegia 30,DOID:0110781,SPG11
+Hereditary spastic paraplegia 15,DOID:0110768,SPG11
+Hereditary spastic paraplegia 78,DOID:0112348,SPG11
+Hereditary spastic paraplegia 49,DOID:0110801,SPG11
+Hereditary spastic paraplegia 18,DOID:0110771,SPG11
+Hereditary spastic paraplegia 5A,DOID:0110810,SPG11
+Hereditary spastic paraplegia 26,DOID:0110777,SPG11
+Hereditary spastic paraplegia 28,DOID:0110779,SPG11
+Hereditary spastic paraplegia 44,DOID:0110796,SPG11
+Hereditary spastic paraplegia 2,DOID:0110773,SPG11
+Hereditary spastic paraplegia 76,DOID:0110821,SPG11
+Hereditary spastic paraplegia 43,DOID:0110795,SPG11
+Hereditary spastic paraplegia 42,DOID:0110794,SPG11
+Neurodegeneration with brain iron accumulation 5,DOID:0110739,WIPI1
+Autoimmune thrombocytopenic purpura,DOID:8924,ITGA2B
+Primary coenzyme Q10 deficiency 4,DOID:0070241,COQ9
+Autoimmune gastritis,DOID:0040090,ATP4A
+Spinocerebellar ataxia with axonal neuropathy 1,DOID:0090115,XRCC1
+Rhizomelic chondrodysplasia punctata type 1,DOID:0110851,PHYH
+relapsing-remitting multiple sclerosis,DOID:2378,IL1B
+Spinocerebellar ataxia type 14,DOID:0050964,PRKCG
+Cerebellar ataxia type 41,DOID:0111744,PRKCG
+dentatorubral-pallidoluysian atrophy,DOID:0060162,PRKCG
+X-linked spinocerebellar ataxia 1,DOID:0111829,ATP2B3
+childhood-onset dystonia with optic atrophy and basal ganglia abnormalities,DOID:0081419,MECR
+Frontotemporal dementia and/or amyotrophic lateral sclerosis 1,DOID:0060213,CHMP2B
+Pick's disease,DOID:11870,CHMP2B
+Autosomal recessive spinocerebellar ataxia 19,DOID:0080065,SLC9A1
+Hypomyelinating leukodystrophy 6,DOID:0060798,TUBB4A
+Alpers-Huttenlocher syndrome,DOID:0080122,DGUOK
+Rhizomelic chondrodysplasia punctata type 1,DOID:0110851,AGPS
+Amyotrophic lateral sclerosis type 2,DOID:0060194,ALS2
+Amyotrophic lateral sclerosis type 4,DOID:0060196,ALS2
+Amyotrophic lateral sclerosis type 8,DOID:0050752,ALS2
+Amyotrophic lateral sclerosis type 11,DOID:0060202,ALS2
+Amyotrophic lateral sclerosis type 6,DOID:0060198,ALS2
+Lewy body dementia,DOID:12217,BCHE
+Chediak-Higashi syndrome,DOID:2935,MLPH
+Neurodegeneration with brain iron accumulation 3,DOID:0110737,CP
+Hypomyelinating leukodystrophy 14,DOID:0080296,UFSP2
+Lewy body dementia,DOID:12217,TMEM175
+Pontocerebellar hypoplasia type 1B,DOID:0060266,EXOSC7
+Pontocerebellar hypoplasia type 1C,DOID:0112334,EXOSC7
+Joubert syndrome 3,DOID:0110998,AHI1
+Autosomal recessive spinocerebellar ataxia 20,DOID:0080066,SNX19
+Chediak-Higashi syndrome,DOID:2935,HPS5
+Spinocerebellar ataxia type 13,DOID:0050963,KCNC1
+Progressive leukoencephalopathy with ovarian failure,DOID:0070396,EIF2B2
+Autosomal recessive distal hereditary motor neuronopathy 8,DOID:0081427,SORD
+Spinocerebellar ataxia type 11,DOID:0050961,TTBK2
+Spinocerebellar ataxia type 28,DOID:0050977,AFG3L2
+Frontotemporal dementia and/or amyotrophic lateral sclerosis 1,DOID:0060213,SOD1
+Amyotrophic lateral sclerosis type 8,DOID:0050752,SOD1
+Kennedy's disease,DOID:0060161,SOD1
+Amyotrophic lateral sclerosis type 4,DOID:0060196,SOD1
+Lewy body dementia,DOID:12217,SLC6A3
+Autosomal recessive distal hereditary motor neuronopathy 1,DOID:0111064,ABT1
+Hereditary spastic paraplegia 51,DOID:0110803,RIPPLY1
+Autosomal recessive spinocerebellar ataxia 6,DOID:0111617,PRDM14
+Neuronal intranuclear inclusion disease,DOID:0081294,LRP12
+Amyotrophic lateral sclerosis type 16,DOID:0060207,SIGMAR1
+Hypomyelinating leukodystrophy 13,DOID:0060795,HIKESHI
+Hypomyelinating leukodystrophy 16,DOID:0070405,HIKESHI
+Hypomyelinating leukodystrophy 17,DOID:0070404,HIKESHI
+Spinocerebellar ataxia type 11,DOID:0050961,CEP164
+Autoimmune cholangitis,DOID:0080742,DLAT
+Autosomal dominant distal hereditary motor neuronopathy 4,DOID:0111209,HSPB8
+Autosomal recessive spinocerebellar ataxia 18,DOID:0080042,GRID2
+Spinocerebellar ataxia type 18,DOID:0050969,GRID2
+Neurodegeneration with brain iron accumulation 5,DOID:0110739,EPG5
+Spinocerebellar ataxia type 8,DOID:0050959,MBNL1
+Huntington's disease-like 2,DOID:0090104,MBNL1
+Fragile X-associated tremor/ataxia syndrome,DOID:0050879,MBNL1
+Autosomal recessive spinocerebellar ataxia 13,DOID:0080062,GRM1
+Goodpasture syndrome,DOID:9808,PLA2R1
+Huntington's disease-like 2,DOID:0090104,JPH3
+dentatorubral-pallidoluysian atrophy,DOID:0060162,JPH3
+Choreaacanthocytosis,DOID:0050766,JPH3
+Lewy body dementia,DOID:12217,NRGN
+Pick's disease,DOID:11870,APP
+Primary coenzyme Q10 deficiency 4,DOID:0070241,COQ5
+Peroxisome biogenesis disorder 6B,DOID:0081435,PEX10
+Neurodegeneration with brain iron accumulation 5,DOID:0110739,WIPI2
+Autoimmune thyroiditis,DOID:7188,ATP5PO
+childhood-onset dystonia with optic atrophy and basal ganglia abnormalities,DOID:0081419,MCAT
+Autoimmune gastritis,DOID:0040090,TFF2
+Immune dysregulation-polyendocrinopathy-enteropathy-X-linked syndrome,DOID:0090110,AIRE
+Autoimmune thyroiditis,DOID:7188,AIRE
+Autoimmune polyendocrine syndrome type 2,DOID:0050168,AIRE
+Autosomal recessive spinocerebellar ataxia 10,DOID:0050999,ANO10
+Spinocerebellar ataxia type 10,DOID:0050960,ANO10
+Mast syndrome,DOID:0060245,ALDH16A1
+Latent autoimmune diabetes in adults,DOID:0080846,PTPRN
+Spinocerebellar ataxia type 7,DOID:0050958,ATXN7
+dentatorubral-pallidoluysian atrophy,DOID:0060162,ATXN7
+Kennedy's disease,DOID:0060161,ATXN7
+Spinocerebellar ataxia type 1,DOID:0050954,ATXN7
+Olivopontocerebellar atrophy,DOID:14784,ATXN7
+Huntington's disease-like 2,DOID:0090104,ATXN7
+Chediak-Higashi syndrome,DOID:2935,HPS3
+Frontotemporal dementia and/or amyotrophic lateral sclerosis 1,DOID:0060213,WDR41
+Megalencephalic leukoencephalopathy with subcortical cysts 2A,DOID:0080318,HEPACAM
+Megalencephalic leukoencephalopathy with subcortical cysts 2B,DOID:0080317,HEPACAM
+Hereditary spastic paraplegia 87,DOID:0070456,TMEM63C
+Lewy body dementia,DOID:12217,LRRK2
+Lewy body dementia,DOID:12217,VPS35
+Chediak-Higashi syndrome,DOID:2935,HPS6
+Neuronal ceroid lipofuscinosis 3,DOID:0110731,TPP1
+Autosomal recessive spinocerebellar ataxia 7,DOID:0080059,TPP1
+Neuronal ceroid lipofuscinosis 2,DOID:0110726,TPP1
+Paraneoplastic pemphigus,DOID:0080852,A2ML1
+Primary coenzyme Q10 deficiency 4,DOID:0070241,COQ4
+Cerebrotendinous xanthomatosis,DOID:4810,CYP7A1
+Autoimmune lymphoproliferative syndrome type 2B,DOID:0110116,FADD
+Neurodegeneration with brain iron accumulation 3,DOID:0110737,PANK1
+Autosomal recessive spinocerebellar ataxia 20,DOID:0080066,MDM1
+Lewy body dementia,DOID:12217,ACHE
+Hereditary spastic paraplegia 31,DOID:0110782,REEP4
+Peroxisome biogenesis disorder 4A,DOID:0080479,PEX6
+Woodhouse-Sakati syndrome,DOID:0112264,GTPBP2
+relapsing-remitting multiple sclerosis,DOID:2378,S1PR1
+Immune dysregulation-polyendocrinopathy-enteropathy-X-linked syndrome,DOID:0090110,IL7R
+Spinocerebellar ataxia type 15,DOID:0050965,ITPR1
+Spinocerebellar ataxia type 29,DOID:0050978,ITPR1
+Hereditary spastic paraplegia 61,DOID:0110812,ARL6IP1
+Pemphigoid,DOID:0080841,DST
+Bullous pemphigoid,DOID:8506,DST
+Epidermolysis bullosa acquisita,DOID:4313,DST
+Paraneoplastic pemphigus,DOID:0080852,DST
+IgA pemphigus,DOID:0080851,DST
+Autoimmune lymphoproliferative syndrome type 2B,DOID:0110116,MLKL
+Spinocerebellar ataxia type 8,DOID:0050959,TWNK
+Alpers-Huttenlocher syndrome,DOID:0080122,TWNK
+Cerebrotendinous xanthomatosis,DOID:4810,CYP7B1
+Neuronal ceroid lipofuscinosis 3,DOID:0110731,CTSF
+Autosomal recessive spinocerebellar ataxia 20,DOID:0080066,SNX14
+Neurodegeneration with brain iron accumulation 5,DOID:0110739,SNX14
+Hereditary spastic paraplegia 49,DOID:0110801,SNX14
+Joubert syndrome 3,DOID:0110998,NPHP1
+Neurodegeneration with brain iron accumulation 3,DOID:0110737,PANK2
+Neurodegeneration with brain iron accumulation 2a,DOID:0110735,PANK2
+Aceruloplasminemia,DOID:0050711,PANK2
+Hereditary spastic paraplegia 35,DOID:0110786,PANK2
+Neurodegeneration with brain iron accumulation 5,DOID:0110739,PANK2
+Woodhouse-Sakati syndrome,DOID:0112264,PANK2
+relapsing-remitting multiple sclerosis,DOID:2378,CD19
+Fragile X-associated tremor/ataxia syndrome,DOID:0050879,KHDRBS1
+Spinocerebellar ataxia type 37,DOID:0050984,SAMD12
+Primary coenzyme Q10 deficiency 4,DOID:0070241,COQ8B
+Pontocerebellar hypoplasia type 1B,DOID:0060266,EXOSC4
+Rhizomelic chondrodysplasia punctata type 1,DOID:0110851,PEX7
+Peroxisome biogenesis disorder 9B,DOID:0081438,PEX7
+RIDDLE syndrome,DOID:0090113,UBE2N
+Hereditary spastic paraplegia 77,DOID:0110822,FARS2
+Alpers-Huttenlocher syndrome,DOID:0080122,FARS2
+Hypomyelinating leukodystrophy 18,DOID:0070399,DEGS1
+Spinocerebellar ataxia type 5,DOID:0050882,SPTBN5
+Hereditary spastic paraplegia 10,DOID:0110763,WASHC5
+Hereditary spastic paraplegia 42,DOID:0110794,WASHC5
+Hereditary spastic paraplegia 30,DOID:0110781,WASHC5
+Spinocerebellar ataxia type 28,DOID:0050977,YME1L1
+Lewy body dementia,DOID:12217,BACE1
+Spinocerebellar ataxia type 19/22,DOID:0050970,KCND3
+Optic atrophy 4,DOID:0111440,OPA3
+Chediak-Higashi syndrome,DOID:2935,STX19
+Spastic ataxia 2,DOID:0050941,KIF1C
+Hereditary spastic paraplegia 30,DOID:0110781,KIF1C
+Hereditary spastic paraplegia 10,DOID:0110763,KIF1C
+Hereditary spastic paraplegia 76,DOID:0110821,KIF1C
+Hereditary spastic paraplegia 10,DOID:0110763,SPAST
+Hereditary spastic paraplegia 4,DOID:0110792,SPAST
+Hereditary spastic paraplegia 30,DOID:0110781,SPAST
+Hereditary spastic paraplegia 2,DOID:0110773,SPAST
+Hereditary spastic paraplegia 35,DOID:0110786,SPAST
+Hereditary spastic paraplegia 17,DOID:0110770,SPAST
+Hereditary spastic paraplegia 13,DOID:0110766,SPAST
+Hereditary spastic paraplegia 42,DOID:0110794,SPAST
+Hereditary spastic paraplegia 5A,DOID:0110810,SPAST
+Hereditary spastic paraplegia 18,DOID:0110771,SPAST
+Hereditary spastic paraplegia 73,DOID:0110818,SPAST
+Hereditary spastic paraplegia 43,DOID:0110795,SPAST
+Hereditary spastic paraplegia 76,DOID:0110821,SPAST
+Troyer syndrome,DOID:0050886,SPAST
+Hereditary spastic paraplegia 26,DOID:0110777,SPAST
+RIDDLE syndrome,DOID:0090113,RNF168
+Primary coenzyme Q10 deficiency 4,DOID:0070241,COQ7
+Pontocerebellar hypoplasia type 1B,DOID:0060266,EXOSC3
+Pontocerebellar hypoplasia type 1C,DOID:0112334,EXOSC3
+Spinocerebellar ataxia with axonal neuropathy 1,DOID:0090115,PNKP
+ataxia-oculomotor apraxia type 4,DOID:0081383,PNKP
+Ataxia with oculomotor apraxia type 1,DOID:0050754,PNKP
+Paraneoplastic pemphigus,DOID:0080852,PLEC
+Pemphigoid,DOID:0080841,PLEC
+Bullous pemphigoid,DOID:8506,PLEC
+Pemphigoid,DOID:0080841,LAMA3
+Epidermolysis bullosa acquisita,DOID:4313,LAMA3
+Lewy body dementia,DOID:12217,PSEN1
+Pick's disease,DOID:11870,PSEN1
+Autosomal recessive spinocerebellar ataxia 17,DOID:0080064,CWF19L1
+Hereditary spastic paraplegia 78,DOID:0112348,ATP13A2
+Lewy body dementia,DOID:12217,ATP13A2
+Neurodegeneration with brain iron accumulation 3,DOID:0110737,ATP13A2
+Pontocerebellar hypoplasia type 2A,DOID:0060267,TSEN54
+Neuronal ceroid lipofuscinosis 8 northern epilepsy variant,DOID:0110724,CLN8
+Neuronal ceroid lipofuscinosis 3,DOID:0110731,CLN8
+Immune dysregulation-polyendocrinopathy-enteropathy-X-linked syndrome,DOID:0090110,TNFRSF18
+relapsing-remitting multiple sclerosis,DOID:2378,S1PR5
+Secondary progressive multiple sclerosis,DOID:0050783,S1PR5
+X-linked sideroblastic anemia with ataxia,DOID:0050554,GLRX5
+Autoimmune thyroiditis,DOID:7188,TPO
+Frontotemporal dementia and/or amyotrophic lateral sclerosis 1,DOID:0060213,TBK1
+Autoimmune gastritis,DOID:0040090,GAST
+Fragile X-associated tremor/ataxia syndrome,DOID:0050879,PURA
+Neurodegeneration with brain iron accumulation 2a,DOID:0110735,PLA2G6
+Neurodegeneration with brain iron accumulation 3,DOID:0110737,PLA2G6
+Hereditary spastic paraplegia 35,DOID:0110786,PLA2G6
+Neurodegeneration with brain iron accumulation 5,DOID:0110739,PLA2G6
+Aceruloplasminemia,DOID:0050711,PLA2G6
+Hereditary spastic paraplegia 56,DOID:0110808,CYP2U1
+Hereditary spastic paraplegia 28,DOID:0110779,CYP2U1
+Hailey-Hailey disease,DOID:0050429,DNAH8
+Primary coenzyme Q10 deficiency 4,DOID:0070241,COQ6
+Joubert syndrome 2,DOID:0110988,TMEM216
+Aceruloplasminemia,DOID:0050711,HJV
+Spinocerebellar ataxia with axonal neuropathy 1,DOID:0090115,TDP1
+Blau syndrome,DOID:0050678,NLRP3
+Autoimmune polyendocrine syndrome type 1,DOID:0050167,IL17F
+Hereditary spastic paraplegia 6,DOID:0110811,NIPA1
+Hereditary spastic paraplegia 10,DOID:0110763,NIPA1
+Inclusion body myopathy with early-onset Paget disease of bone with or without frontotemporal dementia 1,DOID:0111385,ATAD1
+Hereditary spastic paraplegia 45,DOID:0110797,NT5C2
+Hereditary spastic paraplegia 13,DOID:0110766,HSPD1
+Hypomyelinating leukodystrophy 4,DOID:0060789,HSPD1
+Hereditary spastic paraplegia 50,DOID:0110802,SERINC3
+Lewy body dementia,DOID:12217,PARK7
+Paraneoplastic pemphigus,DOID:0080852,PPL
+Pemphigoid,DOID:0080841,PPL
+IgA pemphigus,DOID:0080851,PPL
+Bullous pemphigoid,DOID:8506,PPL
+Lewy body dementia,DOID:12217,MAPT
+Frontotemporal dementia and/or amyotrophic lateral sclerosis 1,DOID:0060213,MAPT
+Logopenic progressive aphasia,DOID:0081389,MAPT
+Hereditary spastic paraplegia 26,DOID:0110777,B4GALNT1
+Autosomal dominant distal hereditary motor neuronopathy 6,DOID:0111210,FBXO38
+Hypomyelinating leukodystrophy 10,DOID:0060788,PYCR2
+Spinocerebellar ataxia type 11,DOID:0050961,CEP97
+Autosomal recessive spinocerebellar ataxia 6,DOID:0111617,PROZ
+Frontotemporal dementia and/or amyotrophic lateral sclerosis 1,DOID:0060213,UBQLN2
+Amyotrophic lateral sclerosis type 8,DOID:0050752,VAPA
+Autoimmune thyroiditis,DOID:7188,TOR1A
+X-linked distal spinal muscular atrophy 3,DOID:0111196,ATP7A
+short-rib thoracic dysplasia 14 with polydactyly,DOID:0110096,KIAA0586
+Rhizomelic chondrodysplasia punctata type 1,DOID:0110851,FAR1
+Kennedy's disease,DOID:0060161,HTT
+dentatorubral-pallidoluysian atrophy,DOID:0060162,HTT
+Lewy body dementia,DOID:12217,HTT
+Spinocerebellar ataxia type 1,DOID:0050954,HTT
+McLeod syndrome,DOID:0112107,KEL
+Autoimmune thyroiditis,DOID:7188,RET
+Neuronal ceroid lipofuscinosis 4,DOID:0110720,SLIRP-OT1
+Neuronal ceroid lipofuscinosis 1,DOID:0110721,SLIRP-OT1
+Evans' syndrome,DOID:8931,HP
+Autoimmune epilepsy,DOID:0080994,AMPH
+Autoimmune thyroiditis,DOID:7188,PXDNL
+Neurodegeneration with brain iron accumulation 2a,DOID:0110735,WDR45
+Hereditary spastic paraplegia 35,DOID:0110786,WDR45
+Neurodegeneration with brain iron accumulation 3,DOID:0110737,WDR45
+Spinal muscular atrophy with lower extremity predominant 1,DOID:0070351,DYNC1H1
+Spinocerebellar ataxia type 5,DOID:0050882,SPTBN1
+Immune dysregulation-polyendocrinopathy-enteropathy-X-linked syndrome,DOID:0090110,LRBA
+Evans' syndrome,DOID:8931,LRBA
+Hereditary spastic paraplegia 10,DOID:0110763,ATL1
+Hereditary spastic paraplegia 2,DOID:0110773,ATL1
+Hereditary spastic paraplegia 17,DOID:0110770,ATL1
+Hereditary spastic paraplegia 30,DOID:0110781,ATL1
+Hereditary spastic paraplegia 61,DOID:0110812,ATL1
+Hereditary spastic paraplegia 13,DOID:0110766,ATL1
+Autoimmune lymphoproliferative syndrome type 2B,DOID:0110116,CASP8
+Choreaacanthocytosis,DOID:0050766,VPS13B
+Frontotemporal dementia and/or amyotrophic lateral sclerosis 1,DOID:0060213,VCP
+Inclusion body myopathy with early-onset Paget disease of bone with or without frontotemporal dementia 1,DOID:0111385,VCP
+Frontotemporal dementia and/or amyotrophic lateral sclerosis 6,DOID:0060205,VCP
+"Autosomal dominant cerebellar ataxia, deafness and narcolepsy",DOID:0050968,DNMT1
+Goodpasture syndrome,DOID:9808,COL18A1
+Epidermolysis bullosa acquisita,DOID:4313,COL18A1
+relapsing-remitting multiple sclerosis,DOID:2378,HLA-DRB1
+Hirata disease,DOID:0040100,HLA-DRB1
+McLeod syndrome,DOID:0112107,VPS13A
+Huntington's disease-like 2,DOID:0090104,VPS13A
+Leukoencephalopathy with vanishing white matter 5,DOID:0070367,EIF2B3
+IgA pemphigus,DOID:0080851,DSC3
+Subcorneal pustular dermatosis,DOID:8508,DSC3
+Paraneoplastic pemphigus,DOID:0080852,DSC3
+Spinocerebellar ataxia type 4,DOID:0050957,PLEKHG4
+dentatorubral-pallidoluysian atrophy,DOID:0060162,PLEKHG4
+Bullous pemphigoid,DOID:8506,DPP4
+Pemphigoid,DOID:0080841,DPP4
+Neuronal ceroid lipofuscinosis 3,DOID:0110731,DNAJC5
+Autoimmune thyroiditis,DOID:7188,PRSS3
+Peroxisome biogenesis disorder 3A,DOID:0080478,SLFN12L
+Spinocerebellar ataxia type 6,DOID:0050956,ATP1A2
+Spinocerebellar ataxia with axonal neuropathy 1,DOID:0090115,TOP1
+Leber hereditary optic neuropathy and dystonia,DOID:0111755,MT-ND6
+Autoimmune epilepsy,DOID:0080994,CNTNAP2
+Autosomal dominant distal hereditary motor neuronopathy 14,DOID:0111202,DCTN1
+Neuronal intranuclear inclusion disease,DOID:0081294,NOTCH2NLA
+Fragile X-associated tremor/ataxia syndrome,DOID:0050879,NOTCH2NLA
+Charlevoix-Saguenay spastic ataxia,DOID:0050946,ARHGEF15
+Leber hereditary optic neuropathy and dystonia,DOID:0111755,MT-ND3
+Rhizomelic chondrodysplasia punctata type 1,DOID:0110851,GNPAT
+Hereditary spastic paraplegia 44,DOID:0110796,GJC2
+Hereditary spastic paraplegia 2,DOID:0110773,GJC2
+Hypomyelinating leukodystrophy 5,DOID:0060793,GJC2
+Primary coenzyme Q10 deficiency 4,DOID:0070241,COQ8A
+Lewy body dementia,DOID:12217,PSEN2
+Hypomyelinating leukodystrophy 19,DOID:0070400,TMEM63A
+Hereditary spastic paraplegia 87,DOID:0070456,TMEM63A
+Hypomyelinating leukodystrophy 16,DOID:0070405,TMEM63A
+Hypomyelinating leukodystrophy 18,DOID:0070399,TMEM63A
+Lewy body dementia,DOID:12217,PRKN
+Latent autoimmune diabetes in adults,DOID:0080846,SLC30A10
+Pick's disease,DOID:11870,RD3
+Hereditary spastic paraplegia 23,DOID:0110774,DSTYK
+Sjogren's syndrome,DOID:12894,RO60
+Mixed connective tissue disease,DOID:3492,RO60
+Chediak-Higashi syndrome,DOID:2935,STX11
+Hypomyelinating leukodystrophy 14,DOID:0080296,UFC1
+Primary coenzyme Q10 deficiency 4,DOID:0070241,PDSS2
+Optic atrophy 10,DOID:0111434,RTN4IP1
+Hereditary spastic paraplegia 28,DOID:0110779,SEC23IP
+Peroxisome biogenesis disorder 14B,DOID:0081274,PEX11B
+Autosomal recessive spinocerebellar ataxia 27,DOID:0111616,GDAP2
+Hereditary spastic paraplegia 50,DOID:0110802,AP4B1
+Hereditary spastic paraplegia 47,DOID:0110799,AP4B1
+Spinocerebellar ataxia type 34,DOID:0050981,ELOVL4
+Spinocerebellar ataxia type 7,DOID:0050958,ATXN7L2
+dentatorubral-pallidoluysian atrophy,DOID:0060162,ATXN7L2
+Epidermolysis bullosa acquisita,DOID:4313,DR1
+Pontocerebellar hypoplasia type 1B,DOID:0060266,EXOSC1
+Pontocerebellar hypoplasia type 1C,DOID:0112334,EXOSC1
+Spinocerebellar ataxia type 38,DOID:0050985,ELOVL5
+Chediak-Higashi syndrome,DOID:2935,SH2D1A
+Spinocerebellar ataxia type 37,DOID:0050984,DAB1
+Alpers-Huttenlocher syndrome,DOID:0080122,PARS2
+Autoimmune epilepsy,DOID:0080994,LGI1
+Spinocerebellar ataxia with axonal neuropathy type 3,DOID:0070465,COA7
+Autosomal recessive spinocerebellar ataxia 2,DOID:0080061,PMPCA
+Autoimmune lymphoproliferative syndrome type 2B,DOID:0110116,COL5A1
+Autoimmune thrombocytopenic purpura,DOID:8924,ADAMTS13
+Lewy body dementia,DOID:12217,SNCG
+Pontocerebellar hypoplasia type 1B,DOID:0060266,EXOSC2
+Pontocerebellar hypoplasia type 1C,DOID:0112334,EXOSC2
+Autoimmune thrombocytopenic purpura,DOID:8924,MPL
+McLeod syndrome,DOID:0112107,XKRX
+Lewy body dementia,DOID:12217,TREM2
+adult-onset leukoencephalopathy with axonal spheroids and pigmented glia,DOID:0080523,TREM2
+stress-induced childhood-onset neurodegeneration with variable ataxia and seizures,DOID:0070352,ADPRS
+Secondary progressive multiple sclerosis,DOID:0050783,AZIN2
+RIDDLE syndrome,DOID:0090113,RNF8
+relapsing-remitting multiple sclerosis,DOID:2378,CD52
+Neonatal myasthenia gravis,DOID:14043,MUSK
+Pick's disease,DOID:11870,PHF1
+Autosomal recessive distal hereditary motor neuronopathy 1,DOID:0111064,LAS1L
+Autoimmune lymphoproliferative syndrome type 2B,DOID:0110116,COL5A2
+Autoimmune epilepsy,DOID:0080994,APEX2
+Lewy body dementia,DOID:12217,PINK1
+Joubert syndrome 14,DOID:0110983,TMEM94
+Neurodegeneration with brain iron accumulation 3,DOID:0110737,DCAF17
+Neurodegeneration with brain iron accumulation 2a,DOID:0110735,DCAF17
+Mixed connective tissue disease,DOID:3492,LSM2
+Pontocerebellar hypoplasia type 2D,DOID:0060270,SECISBP2
+relapsing-remitting multiple sclerosis,DOID:2378,S1PR3
+Sjogren's syndrome,DOID:12894,TNFSF13B
+Autoimmune polyendocrine syndrome type 2,DOID:0050168,NUDT10
+Autoimmune thyroiditis,DOID:7188,NUDT10
+Autoimmune polyendocrine syndrome type 1,DOID:0050167,NUDT10
+Spinocerebellar ataxia type 27,DOID:0050976,FGF14
+relapsing-remitting multiple sclerosis,DOID:2378,FOXP3
+Autoimmune uveitis,DOID:0040088,FOXP3
+Primary coenzyme Q10 deficiency 4,DOID:0070241,PDSS1
+Latent autoimmune diabetes in adults,DOID:0080846,GAD2
+Autoimmune epilepsy,DOID:0080994,GAD2
+RIDDLE syndrome,DOID:0090113,MDC1
+Spinocerebellar ataxia with axonal neuropathy 2,DOID:0050755,WAS
+relapsing-remitting multiple sclerosis,DOID:2378,MOG
+Secondary progressive multiple sclerosis,DOID:0050783,MOG
+Primary progressive multiple sclerosis,DOID:0050784,MOG
+Autoimmune optic neuritis,DOID:0040089,MOG
+Mixed connective tissue disease,DOID:3492,EXOSC10
+Secondary progressive multiple sclerosis,DOID:0050783,SRM
+Aceruloplasminemia,DOID:0050711,FTL
+Peroxisome biogenesis disorder 2A,DOID:0080477,KRTAP4-2
+Autoimmune thyroiditis,DOID:7188,TNFRSF25
+Lewy body dementia,DOID:12217,MAOB
+Hereditary spastic paraplegia 46,DOID:0110798,GBA2
+Spinocerebellar ataxia with axonal neuropathy 1,DOID:0090115,TDP2
+Hereditary spastic paraplegia 61,DOID:0110812,REEP2
+Spinocerebellar ataxia with axonal neuropathy 1,DOID:0090115,LIG3
+Spinocerebellar ataxia type 21,DOID:0050972,TMEM240
+Autosomal recessive spinocerebellar ataxia 21,DOID:0111155,TMEM240
+Frontotemporal dementia and/or amyotrophic lateral sclerosis 1,DOID:0060213,OPTN
+Friedreich ataxia 2,DOID:0111219,FTHL17
+MASA syndrome,DOID:0060246,NRCAM
+Cerebellar ataxia type 41,DOID:0111744,TRPC3
+Hypomyelinating leukodystrophy 14,DOID:0080296,UFM1
+Pontocerebellar hypoplasia type 1B,DOID:0060266,EXOSC9
+Pontocerebellar hypoplasia type 1C,DOID:0112334,EXOSC9
+CREST syndrome,DOID:0060218,CENPB
+Mixed connective tissue disease,DOID:3492,CENPB
+Paraneoplastic pemphigus,DOID:0080852,DSP
+Ataxia with oculomotor apraxia type 1,DOID:0050754,APTX
+Spinocerebellar ataxia with axonal neuropathy 1,DOID:0090115,APTX
+Immune dysregulation-polyendocrinopathy-enteropathy-X-linked syndrome,DOID:0090110,IL2RA
+Alpers-Huttenlocher syndrome,DOID:0080122,MPV17
+Developmental and epileptic encephalopathy 35,DOID:0080458,ITPA
+relapsing-remitting multiple sclerosis,DOID:2378,IFNB1
+Secondary progressive multiple sclerosis,DOID:0050783,IFNB1
+Primary progressive multiple sclerosis,DOID:0050784,IFNB1
+Central pontine myelinolysis,DOID:636,AVP
+dentatorubral-pallidoluysian atrophy,DOID:0060162,ATXN3L
+Kennedy's disease,DOID:0060161,ATXN3L
+Werdnig-Hoffmann disease,DOID:13137,SMN1
+Intermediate spinal muscular atrophy,DOID:0050530,SMN1
+Juvenile spinal muscular atrophy,DOID:12376,SMN1
+Werdnig-Hoffmann disease,DOID:13137,SMN2
+Intermediate spinal muscular atrophy,DOID:0050530,SMN2
+Juvenile spinal muscular atrophy,DOID:12376,SMN2
+Spinocerebellar ataxia type 7,DOID:0050958,TAF9
+Lewy body dementia,DOID:12217,TH
+dentatorubral-pallidoluysian atrophy,DOID:0060162,NOP56
+Pick's disease,DOID:11870,YWHAQ
+RIDDLE syndrome,DOID:0090113,TP53BP1
+Nonprogressive cerebellar ataxia with mental retardation,DOID:0050998,VLDLR
+Pontocerebellar hypoplasia type 2D,DOID:0060270,SEPSECS
+Pontocerebellar hypoplasia type 1C,DOID:0112334,EXOSC8
+Pontocerebellar hypoplasia type 1B,DOID:0060266,EXOSC8
+Frontotemporal dementia and/or amyotrophic lateral sclerosis 1,DOID:0060213,SQSTM1
+Spinocerebellar ataxia type 40,DOID:0050986,CCDC88C
+Autoimmune polyendocrine syndrome type 1,DOID:0050167,NLRP5
+Blau syndrome,DOID:0050678,NLRP12
+SPOAN syndrome,DOID:0060491,KLC3
+Hereditary spastic paraplegia 43,DOID:0110795,C19orf12
+Neurodegeneration with brain iron accumulation 2a,DOID:0110735,C19orf12
+Hereditary spastic paraplegia 35,DOID:0110786,C19orf12
+Neurodegeneration with brain iron accumulation 3,DOID:0110737,C19orf12
+Neurodegeneration with brain iron accumulation 5,DOID:0110739,C19orf12
+Woodhouse-Sakati syndrome,DOID:0112264,C19orf12
+Aceruloplasminemia,DOID:0050711,C19orf12
+Neurodegeneration with brain iron accumulation 5,DOID:0110739,WDR45B
+Hereditary spastic paraplegia 73,DOID:0110818,CPT1C
+Spinocerebellar ataxia with axonal neuropathy 2,DOID:0050755,WASF1
+Joubert syndrome 28,DOID:0110997,MKS1
+Spinocerebellar ataxia type 12,DOID:0050962,PPP2R2B
+dentatorubral-pallidoluysian atrophy,DOID:0060162,PPP2R2B
+Huntington's disease-like 2,DOID:0090104,PPP2R2B
+Hypomyelinating leukodystrophy 3,DOID:0060790,AIMP1
+Infantile hypotonia with psychomotor retardation and characteristic facies-3,DOID:0060935,TBCK
+Frontotemporal dementia and/or amyotrophic lateral sclerosis 1,DOID:0060213,MATR3
+Aceruloplasminemia,DOID:0050711,SLC11A2
+deafness-dystonia-optic neuronopathy syndrome,DOID:0050757,TIMM9
+"Spinal muscular atrophy, Jokela type",DOID:0081356,CHCHD2
+Chediak-Higashi syndrome,DOID:2935,RAB27A
+Goodpasture syndrome,DOID:9808,COL4A3
+Hypomyelinating leukodystrophy 16,DOID:0070405,TMEM106B
+Kennedy's disease,DOID:0060161,ATN1
+Huntington's disease-like 2,DOID:0090104,JPH4
+Hereditary spastic paraplegia 28,DOID:0110779,DDHD2
+Hereditary spastic paraplegia 54,DOID:0110806,DDHD2
+Hereditary spastic paraplegia 35,DOID:0110786,DDHD2
+Latent autoimmune diabetes in adults,DOID:0080846,INS
+Hirata disease,DOID:0040100,INS
+Autoimmune thyroiditis,DOID:7188,INS
+Spastic ataxia 2,DOID:0050941,BICDL1
+relapsing-remitting multiple sclerosis,DOID:2378,MBP
+Secondary progressive multiple sclerosis,DOID:0050783,MBP
+Primary progressive multiple sclerosis,DOID:0050784,MBP
+Chediak-Higashi syndrome,DOID:2935,MYO5A
+Autosomal dominant adult-onset proximal spinal muscular atrophy,DOID:0111194,SGSM1
+stress-induced childhood-onset neurodegeneration with variable ataxia and seizures,DOID:0070352,PARG
+"Spinal muscular atrophy, Jokela type",DOID:0081356,CHCHD10
+Frontotemporal dementia and/or amyotrophic lateral sclerosis 1,DOID:0060213,CHCHD10
+Frontotemporal dementia and/or amyotrophic lateral sclerosis 1,DOID:0060213,SMCR8
+Amyotrophic lateral sclerosis type 2,DOID:0060194,FLACC1
+Abetalipoproteinemia,DOID:1386,SAR1B
+Peroxisome biogenesis disorder 11A,DOID:0080485,SANBR
+relapsing-remitting multiple sclerosis,DOID:2378,IL6
+Sjogren's syndrome,DOID:12894,IL6
+Autoimmune thyroiditis,DOID:7188,IL6
+Secondary progressive multiple sclerosis,DOID:0050783,SMS
+Autoimmune myocarditis,DOID:0080767,MYH6
+Joubert syndrome 14,DOID:0110983,TMEM237
+Autoimmune uveitis,DOID:0040088,SAG
+relapsing-remitting multiple sclerosis,DOID:2378,CD8A
+Autoimmune thyroiditis,DOID:7188,CD8A
+Sjogren's syndrome,DOID:12894,CD8A
+Secondary progressive multiple sclerosis,DOID:0050783,CD8A
+Sjogren's syndrome,DOID:12894,SSB
+Mixed connective tissue disease,DOID:3492,SSB
+Hereditary spastic paraplegia 50,DOID:0110802,ATG9A
+Spinocerebellar ataxia type 1,DOID:0050954,RBM17
+Miller Fisher syndrome,DOID:12889,ACE2
+Joubert syndrome 3,DOID:0110998,TMEM67
+Hereditary spastic paraplegia 55,DOID:0110807,MTRFR
+Cayman type cerebellar ataxia,DOID:0060694,ATCAY
+Peroxisome biogenesis disorder 3A,DOID:0080478,SLFN14
+Rhizomelic chondrodysplasia punctata type 1,DOID:0110851,PEX5
+Cerebellar ataxia type 47,DOID:0111743,PUM1
+Hereditary spastic paraplegia 10,DOID:0110763,REEP1
+Hereditary spastic paraplegia 17,DOID:0110770,REEP1
+Hereditary spastic paraplegia 30,DOID:0110781,REEP1
+Hereditary spastic paraplegia 61,DOID:0110812,REEP1
+Hereditary spastic paraplegia 18,DOID:0110771,REEP1
+Hereditary spastic paraplegia 5A,DOID:0110810,REEP1
+Hereditary spastic paraplegia 13,DOID:0110766,REEP1
+Hereditary spastic paraplegia 35,DOID:0110786,REEP1
+Hereditary spastic paraplegia 2,DOID:0110773,REEP1
+Hereditary spastic paraplegia 26,DOID:0110777,REEP1
+Hereditary spastic paraplegia 10,DOID:0110763,KIF5C
+Hereditary spastic paraplegia 50,DOID:0110802,RUSC2
+Immune dysregulation-polyendocrinopathy-enteropathy-X-linked syndrome,DOID:0090110,DOCK8
+adult-onset leukoencephalopathy with axonal spheroids and pigmented glia,DOID:0080523,IL34
+Hailey-Hailey disease,DOID:0050429,ATP2C2
+Chediak-Higashi syndrome,DOID:2935,PRF1
+Pontocerebellar hypoplasia type 1B,DOID:0060266,EXOSC6
+relapsing-remitting multiple sclerosis,DOID:2378,TNF
+Sjogren's syndrome,DOID:12894,TNF
+Autoimmune thyroiditis,DOID:7188,TNF
+Peroxisome biogenesis disorder 11A,DOID:0080485,C2orf74
+Autosomal recessive spinocerebellar ataxia 20,DOID:0080066,SNX13
+Lewy body dementia,DOID:12217,PRNP
+Pick's disease,DOID:11870,PRNP
+SPOAN syndrome,DOID:0060491,KLC2
+Fazio-Londe disease,DOID:0080632,SLC52A1
+Spinocerebellar ataxia type 25,DOID:0050974,PNPT1
+Hypomyelinating leukodystrophy 5,DOID:0060793,HYCC1
+Joubert syndrome 9,DOID:0111004,CC2D2A
+Joubert syndrome 3,DOID:0110998,CC2D2A
+TANGO2-related metabolic encephalopathy and arrythmias,DOID:0081386,TANGO2
+Hereditary spastic paraplegia 50,DOID:0110802,AP4M1
+Scapuloperoneal spinal muscular atrophy,DOID:0111552,TRPV4
+Hereditary spastic paraplegia 28,DOID:0110779,PNPLA6
+Hereditary spastic paraplegia 10,DOID:0110763,KIF5A
+Hereditary spastic paraplegia 30,DOID:0110781,KIF5A
+Hereditary spastic paraplegia 10,DOID:0110763,ZFYVE27
+Spinocerebellar ataxia type 7,DOID:0050958,ATXN7L1
+dentatorubral-pallidoluysian atrophy,DOID:0060162,ATXN7L1
+Hereditary spastic paraplegia 18,DOID:0110771,ERLIN1
+relapsing-remitting multiple sclerosis,DOID:2378,IL10
+Autoimmune uveitis,DOID:0040088,IL10
+Immune dysregulation-polyendocrinopathy-enteropathy-X-linked syndrome,DOID:0090110,IL10
+Autoimmune thyroiditis,DOID:7188,IL10
+Chediak-Higashi syndrome,DOID:2935,STXBP2
+Hereditary spastic paraplegia 17,DOID:0110770,SPART
+Hereditary spastic paraplegia 10,DOID:0110763,SPART
+Latent autoimmune diabetes in adults,DOID:0080846,SLC30A8
+Chediak-Higashi syndrome,DOID:2935,NBEAL2
+Spinocerebellar ataxia type 1,DOID:0050954,ATXN1L
+Progressive leukoencephalopathy with ovarian failure,DOID:0070396,EIF2B1
+Leukoencephalopathy with vanishing white matter 5,DOID:0070367,EIF2B1
+Amyotrophic lateral sclerosis type 8,DOID:0050752,VAPB
+Neuronal ceroid lipofuscinosis 8 northern epilepsy variant,DOID:0110724,VWA1
+Aceruloplasminemia,DOID:0050711,HFE
+Autoimmune thyroiditis,DOID:7188,BRAF
+dentatorubral-pallidoluysian atrophy,DOID:0060162,FXN
+Pick's disease,DOID:11870,CDK5
+Aceruloplasminemia,DOID:0050711,TFR2
+Charcot-Marie-Tooth disease type 5,DOID:0080067,PRPS1L1
+Autosomal recessive spinocerebellar ataxia 20,DOID:0080066,SNX25
+Hereditary spastic paraplegia 18,DOID:0110771,ERLIN2
+Progressive leukoencephalopathy with ovarian failure,DOID:0070396,EIF2B4
+Leukoencephalopathy with vanishing white matter 5,DOID:0070367,EIF2B4
+Frontotemporal dementia and/or amyotrophic lateral sclerosis 1,DOID:0060213,UNC13A
+Spinocerebellar ataxia type 7,DOID:0050958,ATXN7L3B
+Hereditary spastic paraplegia 76,DOID:0110821,CAPN1
+Autosomal recessive spinocerebellar ataxia 2,DOID:0080061,BRK1
+Spinocerebellar ataxia type 5,DOID:0050882,SPTBN2
+Autosomal recessive spinocerebellar ataxia 14,DOID:0080058,SPTBN2
+dentatorubral-pallidoluysian atrophy,DOID:0060162,SPTBN2
+Spinocerebellar ataxia type 13,DOID:0050963,KCNC3
+dentatorubral-pallidoluysian atrophy,DOID:0060162,KCNC3
+Hereditary spastic paraplegia 30,DOID:0110781,KIF1A
+PEHO syndrome,DOID:0080539,KIF1A
+Hereditary spastic paraplegia 10,DOID:0110763,KIF1A
+Autosomal recessive distal hereditary motor neuronopathy 4,DOID:0111213,PLEKHG5
+Hailey-Hailey disease,DOID:0050429,ATP2A2
+Spinocerebellar ataxia type 23,DOID:0050973,PDYN
+Graves ophthalmopathy,DOID:0081120,TSHR
+Autoimmune thyroiditis,DOID:7188,TSHR
+Alpers-Huttenlocher syndrome,DOID:0080122,POLG2
+Spinocerebellar ataxia type 31,DOID:0050980,BEAN1
+Hereditary spastic paraplegia 85,DOID:0112345,RNF170
+dentatorubral-pallidoluysian atrophy,DOID:0060162,ATXN2
+Frontotemporal dementia and/or amyotrophic lateral sclerosis 1,DOID:0060213,ATXN2
+Kennedy's disease,DOID:0060161,ATXN2
+Multiple mitochondrial dysfunctions syndrome 4,DOID:0080136,ISCA2
+Autosomal recessive spinocerebellar ataxia 12,DOID:0080060,WWOX
+Spinocerebellar ataxia type 12,DOID:0050962,WWOX
+Neuronal intranuclear inclusion disease,DOID:0081294,NOTCH2NLC
+Fragile X-associated tremor/ataxia syndrome,DOID:0050879,NOTCH2NLC
+Fatal familial insomnia,DOID:0050433,MSMB
+Autoimmune uveitis,DOID:0040088,RBP3
+Neurodegeneration with brain iron accumulation 2a,DOID:0110735,COASY
+Hereditary spastic paraplegia 35,DOID:0110786,COASY
+Woodhouse-Sakati syndrome,DOID:0112264,COASY
+Neurodegeneration with brain iron accumulation 5,DOID:0110739,COASY
+Neurodegeneration with brain iron accumulation 3,DOID:0110737,COASY
+Neurodegeneration with brain iron accumulation 6,DOID:0110740,COASY
+Aceruloplasminemia,DOID:0050711,COASY
+Paraneoplastic pemphigus,DOID:0080852,EVPL
+Pemphigoid,DOID:0080841,EVPL
+Spinocerebellar ataxia type 5,DOID:0050882,SPTBN4
+Aceruloplasminemia,DOID:0050711,HAMP
+Mixed connective tissue disease,DOID:3492,SNRNP70
+Choreaacanthocytosis,DOID:0050766,VPS13D
+Spinocerebellar ataxia type 4,DOID:0050957,VPS13D
+Autosomal recessive spinocerebellar ataxia 4,DOID:0111611,VPS13D
+Chediak-Higashi syndrome,DOID:2935,LRMDA
+Hypomyelinating leukodystrophy 2,DOID:0060787,PLP1
+relapsing-remitting multiple sclerosis,DOID:2378,NEFL
+Secondary progressive multiple sclerosis,DOID:0050783,NEFL
+Lewy body dementia,DOID:12217,NEFL
+Primary progressive multiple sclerosis,DOID:0050784,NEFL
+Frontotemporal dementia and/or amyotrophic lateral sclerosis 1,DOID:0060213,C9orf72
+Lewy body dementia,DOID:12217,C9orf72
+Fragile X-associated tremor/ataxia syndrome,DOID:0050879,C9orf72
+Pick's disease,DOID:11870,C9orf72
+Logopenic progressive aphasia,DOID:0081389,C9orf72
+Spinocerebellar ataxia type 8,DOID:0050959,C9orf72
+Kennedy's disease,DOID:0060161,C9orf72
+Paraneoplastic pemphigus,DOID:0080852,EPPK1
+PEHO syndrome,DOID:0080539,ZNHIT3
+Spinocerebellar ataxia type 5,DOID:0050882,SPTAN1
+dentatorubral-pallidoluysian atrophy,DOID:0060162,CACNA1A
+Kennedy's disease,DOID:0060161,CACNA1A
+Olivopontocerebellar atrophy,DOID:14784,CACNA1A
+Hereditary spastic paraplegia 50,DOID:0110802,TEPSIN
+Progressive myoclonus epilepsy 3,DOID:0111446,KCTD7
+Neuronal ceroid lipofuscinosis 3,DOID:0110731,KCTD7
+Neuronal ceroid lipofuscinosis 3,DOID:0110731,PPT1
+Neuronal ceroid lipofuscinosis 3,DOID:0110731,MFSD8
+Spinocerebellar ataxia type 4,DOID:0050957,ZFHX3
+Choreaacanthocytosis,DOID:0050766,VPS13C
+Autoimmune myocarditis,DOID:0080767,MYH14
+Autoimmune thrombocytopenic purpura,DOID:8924,THPO
+Spinocerebellar ataxia type 28,DOID:0050977,SPG7
+Hereditary spastic paraplegia 10,DOID:0110763,SPG7
+Hereditary spastic paraplegia 30,DOID:0110781,SPG7
+Hereditary spastic paraplegia 35,DOID:0110786,SPG7
+Hereditary spastic paraplegia 13,DOID:0110766,SPG7
+Hereditary spastic paraplegia 18,DOID:0110771,SPG7
+Hereditary spastic paraplegia 5A,DOID:0110810,SPG7
+Hereditary spastic paraplegia 2,DOID:0110773,SPG7
+Hereditary spastic paraplegia 76,DOID:0110821,SPG7
+Hereditary spastic paraplegia 28,DOID:0110779,SPG7
+Hypomyelinating leukodystrophy 11,DOID:0060792,POLR1C
+Brown-Vialetto-Van Laere syndrome 2,DOID:0080786,SLC52A2
+Hereditary spastic paraplegia 42,DOID:0110794,SLC33A1
+dentatorubral-pallidoluysian atrophy,DOID:0060162,ATXN3
+Kennedy's disease,DOID:0060161,ATXN3
+Graves ophthalmopathy,DOID:0081120,IGF1R
+Immune dysregulation-polyendocrinopathy-enteropathy-X-linked syndrome,DOID:0090110,CTLA4
+Progressive leukoencephalopathy with ovarian failure,DOID:0070396,EIF2B5
+Leukoencephalopathy with vanishing white matter 5,DOID:0070367,EIF2B5
+Combined oxidative phosphorylation deficiency 12,DOID:0111493,DARS2
+Pemphigoid,DOID:0080841,COL17A1
+Bullous pemphigoid,DOID:8506,COL17A1
+Epidermolysis bullosa acquisita,DOID:4313,COL17A1
+Paraneoplastic pemphigus,DOID:0080852,COL17A1
+Hereditary spastic paraplegia 48,DOID:0110800,AP5Z1
+Hereditary spastic paraplegia 35,DOID:0110786,AP5Z1
+relapsing-remitting multiple sclerosis,DOID:2378,IL17A
+Autoimmune uveitis,DOID:0040088,IL17A
+Sjogren's syndrome,DOID:12894,IL17A
+Autoimmune thyroiditis,DOID:7188,IL17A
+Neuronal ceroid lipofuscinosis 3,DOID:0110731,CLN5
+Neuronal ceroid lipofuscinosis 8 northern epilepsy variant,DOID:0110724,CLN5
+Neuronal intranuclear inclusion disease,DOID:0081294,NBPF19
+Hereditary spastic paraplegia 28,DOID:0110779,DDHD1
+Pick's disease,DOID:11870,SNCA
+Olivopontocerebellar atrophy,DOID:14784,SNCA
+Fragile X-associated tremor/ataxia syndrome,DOID:0050879,FMR1-AS1
+Neuronal intranuclear inclusion disease,DOID:0081294,NUTM2B-AS1
+Spinocerebellar ataxia type 7,DOID:0050958,SCAANT1
+Spinocerebellar ataxia type 8,DOID:0050959,SCAANT1
+Peroxisome biogenesis disorder 3A,DOID:0080478,SNORD7
+Juvenile rheumatoid arthritis,DOID:676,MIF
+Juvenile rheumatoid arthritis,DOID:676,IL2RB
+Ulcerative colitis,DOID:8577,IL10RA
+Juvenile rheumatoid arthritis,DOID:676,SLC11A1
+Ulcerative colitis,DOID:8577,IL10RB
+Familial encephalopathy with neuroserpin inclusion bodies,DOID:0050831,SERPINI1
+Juvenile rheumatoid arthritis,DOID:676,RUNX1
+Juvenile rheumatoid arthritis,DOID:676,PTPN2
+Ulcerative colitis,DOID:8577,PTPN2
+Ulcerative colitis,DOID:8577,IL23R
+CINCA Syndrome,DOID:0090029,NLRP3
+Juvenile rheumatoid arthritis,DOID:676,ZFP36L1
+Juvenile rheumatoid arthritis,DOID:676,HLA-DQA1
+Juvenile rheumatoid arthritis,DOID:676,ANKRD55
+Juvenile rheumatoid arthritis,DOID:676,STAT4
+Juvenile rheumatoid arthritis,DOID:676,PTPN22
+Juvenile rheumatoid arthritis,DOID:676,HLA-DRB1
+Juvenile rheumatoid arthritis,DOID:676,CD247
+Juvenile rheumatoid arthritis,DOID:676,CCN6
+Juvenile rheumatoid arthritis,DOID:676,TRAF1
+Juvenile rheumatoid arthritis,DOID:676,HLA-DQB1
+Juvenile rheumatoid arthritis,DOID:676,HLA-G
+Juvenile rheumatoid arthritis,DOID:676,IL2RA
+Juvenile rheumatoid arthritis,DOID:676,HLA-A
+CINCA Syndrome,DOID:0090029,SAA1
+Behcet's disease,DOID:13241,SAA1
+Juvenile rheumatoid arthritis,DOID:676,IL6
+Juvenile rheumatoid arthritis,DOID:676,LACC1
+Juvenile rheumatoid arthritis,DOID:676,TNF
+Behcet's disease,DOID:13241,HLA-B
+Juvenile rheumatoid arthritis,DOID:676,HLA-B
+Juvenile rheumatoid arthritis,DOID:676,UBE2L3
+Granulomatosis with polyangiitis,DOID:12132,HLA-DPB1
+Juvenile rheumatoid arthritis,DOID:676,HLA-DPB1
+Ulcerative colitis,DOID:8577,IRF5
+Juvenile rheumatoid arthritis,DOID:676,TYK2
+CINCA Syndrome,DOID:0090029,SAA2
+Behcet's disease,DOID:13241,SAA2
+Ulcerative colitis,DOID:8577,ABCB1
+Juvenile rheumatoid arthritis,DOID:676,TNFAIP3
+Juvenile rheumatoid arthritis,DOID:676,CTLA4
+Juvenile rheumatoid arthritis,DOID:676,FAS
+STING-associated vasculopathy with onset in infancy,DOID:0111457,STING1
+Ulcerative colitis,DOID:8577,CD4
+Juvenile rheumatoid arthritis,DOID:676,CD4
+Behcet's disease,DOID:13241,CD4
+Polymyositis,DOID:0080745,CD4
+Ulcerative colitis,DOID:8577,TBX21
+Juvenile rheumatoid arthritis,DOID:676,UNC13D
+Ulcerative colitis,DOID:8577,MADCAM1
+Ulcerative colitis,DOID:8577,NFKBIA
+PFAPA syndrome,DOID:0081451,MEFV
+CINCA Syndrome,DOID:0090029,MEFV
+Behcet's disease,DOID:13241,MEFV
+Juvenile rheumatoid arthritis,DOID:676,MEFV
+Vogt-Koyanagi-Harada disease,DOID:12297,TNFRSF10A
+Polymyositis,DOID:0080745,CKM
+Antisynthetase syndrome,DOID:0080744,CKM
+STING-associated vasculopathy with onset in infancy,DOID:0111457,RNASEH2A
+Episodic ataxia type 6,DOID:0050994,SLC1A6
+Ulcerative colitis,DOID:8577,TGFB1
+Granulomatosis with polyangiitis,DOID:12132,MPO
+Ulcerative colitis,DOID:8577,MPO
+Ulcerative colitis,DOID:8577,CCL2
+Ulcerative colitis,DOID:8577,NFKB1
+Ulcerative colitis,DOID:8577,IL2
+Juvenile rheumatoid arthritis,DOID:676,IL2
+PFAPA syndrome,DOID:0081451,MVK
+CINCA Syndrome,DOID:0090029,MVK
+Ulcerative colitis,DOID:8577,IFNG
+Juvenile rheumatoid arthritis,DOID:676,IFNG
+Behcet's disease,DOID:13241,IFNG
+Ulcerative colitis,DOID:8577,IL4
+Granulomatosis with polyangiitis,DOID:12132,IL5
+Ulcerative colitis,DOID:8577,IL5
+Ulcerative colitis,DOID:8577,LTF
+Granulomatosis with polyangiitis,DOID:12132,PRTN3
+Temporal arteritis,DOID:13375,PRTN3
+Polymyositis,DOID:0080745,NT5C1A
+Antisynthetase syndrome,DOID:0080744,NT5C1A
+"Neurodevelopmental disorder with regression, abnormal movements, loss of speech, and seizures",DOID:0081327,IRF2BPL
+Chronic traumatic encephalopathy,DOID:0081291,TARDBP
+Multisystem proteinopathy,DOID:070355,TARDBP
+Ulcerative colitis,DOID:8577,AHR
+Antisynthetase syndrome,DOID:0080744,AARS2
+CINCA Syndrome,DOID:0090029,PYCARD
+Chronic traumatic encephalopathy,DOID:0081291,APOE
+Multisystem proteinopathy,DOID:070355,FUS
+Antisynthetase syndrome,DOID:0080744,TRIM21
+Polymyositis,DOID:0080745,TRIM21
+Ulcerative colitis,DOID:8577,CRP
+Temporal arteritis,DOID:13375,CRP
+Juvenile rheumatoid arthritis,DOID:676,CRP
+Polymyalgia rheumatica,DOID:853,CRP
+Behcet's disease,DOID:13241,CRP
+Granulomatosis with polyangiitis,DOID:12132,CRP
+adult-onset Still's disease,DOID:14256,CRP
+Reactive arthritis,DOID:6196,CRP
+Parkinson's disease 6,DOID:0060369,HTRA2
+CINCA Syndrome,DOID:0090029,IL1RN
+Juvenile rheumatoid arthritis,DOID:676,IL1RN
+Pustular psoriasis 14,DOID:0080474,IL36RN
+Ulcerative colitis,DOID:8577,TLR2
+Parkinson's disease 21,DOID:0111251,DNAJC13
+Ulcerative colitis,DOID:8577,CDH1
+Antisynthetase syndrome,DOID:0080744,AARS1
+Behcet's disease,DOID:13241,IL12RB2
+Spastic ataxia 4,DOID:0050943,MTPAP
+Ulcerative colitis,DOID:8577,ITGAE
+Juvenile rheumatoid arthritis,DOID:676,IL1A
+Ulcerative colitis,DOID:8577,IL1A
+CINCA Syndrome,DOID:0090029,IL1A
+adult-onset Still's disease,DOID:14256,IL1A
+Behcet's disease,DOID:13241,IL1A
+Ulcerative colitis,DOID:8577,IL1B
+CINCA Syndrome,DOID:0090029,IL1B
+Juvenile rheumatoid arthritis,DOID:676,IL1B
+adult-onset Still's disease,DOID:14256,IL1B
+Behcet's disease,DOID:13241,IL1B
+Pustular psoriasis 14,DOID:0080474,IL1RL2
+Limbic encephalitis,DOID:0080741,ADAM23
+Ulcerative colitis,DOID:8577,STAT3
+Ulcerative colitis,DOID:8577,ICAM1
+Episodic ataxia type 6,DOID:0050994,SLC1A3
+Limbic encephalitis,DOID:0080741,ADAM22
+Limbic encephalitis,DOID:0080741,ADAM28
+Polymyositis,DOID:0080745,PIK3C2A
+Parkinson's disease 15,DOID:0060372,FBXO7
+Parkinson's disease 6,DOID:0060369,FBXO7
+Spastic ataxia 5,DOID:0050944,AFG3L2
+Ulcerative colitis,DOID:8577,TP53
+STING-associated vasculopathy with onset in infancy,DOID:0111457,IFNAR1
+Antisynthetase syndrome,DOID:0080744,SAE1
+Limbic encephalitis,DOID:0080741,IGLON5
+Pontocerebellar hypoplasia type 2E,DOID:0060271,VPS54
+Ulcerative colitis,DOID:8577,REG3G
+Behcet's disease,DOID:13241,IFNA1
+adult-onset Still's disease,DOID:14256,IL18
+CINCA Syndrome,DOID:0090029,IL18
+Ulcerative colitis,DOID:8577,IL18
+Juvenile rheumatoid arthritis,DOID:676,IL18
+Limbic encephalitis,DOID:0080741,GRM1
+Parkinson's disease 6,DOID:0060369,UCHL1
+Chronic traumatic encephalopathy,DOID:0081291,APP
+Ulcerative colitis,DOID:8577,PPARG
+Polymyositis,DOID:0080745,HMGCR
+Antisynthetase syndrome,DOID:0080744,HMGCR
+Limbic encephalitis,DOID:0080741,DPYSL5
+Lambert-Eaton myasthenic syndrome,DOID:0050214,DPYSL5
+Neuromyelitis optica,DOID:8869,DPYSL5
+Spastic ataxia 5,DOID:0050944,MAIP1
+Ulcerative colitis,DOID:8577,CLDN1
+Ulcerative colitis,DOID:8577,ALB
+Behcet's disease,DOID:13241,ERAP1
+Reactive arthritis,DOID:6196,ERAP1
+Ulcerative colitis,DOID:8577,CSF2
+Parkinson's disease 6,DOID:0060369,LRRK2
+Parkinson's disease 6,DOID:0060369,VPS35
+Polymyositis,DOID:0080745,CKB
+Antisynthetase syndrome,DOID:0080744,CKB
+Polymyositis,DOID:0080745,CKMT1B
+Antisynthetase syndrome,DOID:0080744,CKMT1B
+Ulcerative colitis,DOID:8577,NOD2
+CINCA Syndrome,DOID:0090029,NOD2
+Multisystem proteinopathy,DOID:070355,UBXN6
+Parkinson's disease 25,DOID:0070486,LGALS4
+childhood-onset neurodegeneration with brain atrophy,DOID:0070474,UBTF
+Neuromyelitis optica,DOID:8869,CTNNA1
+Ulcerative colitis,DOID:8577,IL13
+Limbic encephalitis,DOID:0080741,GRM5
+Ulcerative colitis,DOID:8577,CXCL8
+STING-associated vasculopathy with onset in infancy,DOID:0111457,RNASEH2C
+Anterior horn cell disease,DOID:4873,GLE1
+Behcet's disease,DOID:13241,KLRC4
+Neuromyelitis optica,DOID:8869,CD19
+Limbic encephalitis,DOID:0080741,KLHL11
+Limbic encephalitis,DOID:0080741,BIN1
+Lambert-Eaton myasthenic syndrome,DOID:0050214,BIN1
+Type 1 diabetes mellitus 5,DOID:0110744,SUMO4
+Behcet's disease,DOID:13241,IL23R
+Pontocerebellar hypoplasia type 1D,DOID:0112323,EXOSC3
+Parkinson's disease 6,DOID:0060369,PARL
+Parkinson's disease 6,DOID:0060369,ATP13A2
+Parkinson's disease 15,DOID:0060372,ATP13A2
+Pontocerebellar hypoplasia type 5,DOID:0060274,TSEN54
+Pontocerebellar hypoplasia type 4,DOID:0060273,TSEN54
+Episodic ataxia type 1,DOID:0050989,KCNA4
+STING-associated vasculopathy with onset in infancy,DOID:0111457,TBK1
+Lambert-Eaton myasthenic syndrome,DOID:0050214,SOX1
+Limbic encephalitis,DOID:0080741,SOX1
+Limbic encephalitis,DOID:0080741,CNTN2
+Parkinson's disease 6,DOID:0060369,PLA2G6
+Pontocerebellar hypoplasia type 3,DOID:0060272,PCLO
+Psoriasis 4,DOID:0111280,LCE3C
+Psoriasis 4,DOID:0111280,LCE3A
+Psoriasis 4,DOID:0111280,LCE3B
+Ulcerative colitis,DOID:8577,CLDN2
+Type 1 diabetes mellitus 11,DOID:0110750,SEL1L
+Ulcerative colitis,DOID:8577,NLRP3
+Juvenile rheumatoid arthritis,DOID:676,NLRP3
+adult-onset Still's disease,DOID:14256,NLRP3
+Ulcerative colitis,DOID:8577,IL17F
+STING-associated vasculopathy with onset in infancy,DOID:0111457,RNASEH2B
+Antisynthetase syndrome,DOID:0080744,TARS3
+Polymyositis,DOID:0080745,TARS3
+Relapsing polychondritis,DOID:2556,UBA1
+Parkinson's disease 6,DOID:0060369,PARK7
+Parkinson's disease 7,DOID:0060370,PARK7
+Chronic traumatic encephalopathy,DOID:0081291,MAPT
+Parkinson's disease 21,DOID:0111251,TMEM230
+Multisystem proteinopathy,DOID:070355,HNRNPA1
+Limbic encephalitis,DOID:0080741,DNER
+Limbic encephalitis,DOID:0080741,AK5
+Multisystem proteinopathy,DOID:070355,HNRNPA2B1
+Ulcerative colitis,DOID:8577,OCLN
+Pontocerebellar hypoplasia type 1E,DOID:0112330,SLC25A46
+Ulcerative colitis,DOID:8577,TJP1
+Limbic encephalitis,DOID:0080741,AMPH
+Lambert-Eaton myasthenic syndrome,DOID:0050214,AMPH
+Antisynthetase syndrome,DOID:0080744,TRIM33
+Polymyositis,DOID:0080745,TRIM33
+Multisystem proteinopathy,DOID:070355,VCP
+Ulcerative colitis,DOID:8577,CLDN7
+Ulcerative colitis,DOID:8577,STAT1
+Episodic ataxia type 2,DOID:0050990,ATP1A2
+Limbic encephalitis,DOID:0080741,CNTNAP2
+Neuromyelitis optica,DOID:8869,CNTNAP2
+Lambert-Eaton myasthenic syndrome,DOID:0050214,CNTNAP2
+Parkinson's disease 6,DOID:0060369,PRKN
+Parkinson's disease 25,DOID:0070486,PRKN
+Antisynthetase syndrome,DOID:0080744,IARS2
+Lambert-Eaton myasthenic syndrome,DOID:0050214,SYT2
+Polymyositis,DOID:0080745,RO60
+Ulcerative colitis,DOID:8577,PTGS2
+Pontocerebellar hypoplasia type 7,DOID:0060276,DEDD
+"Autoimmune interstitial lung, joint, and kidney disease",DOID:0081242,COPA
+CINCA Syndrome,DOID:0090029,AIM2
+Juvenile rheumatoid arthritis,DOID:676,IL6R
+Juvenile rheumatoid arthritis,DOID:676,S100A12
+Antisynthetase syndrome,DOID:0080744,TARS2
+Polymyositis,DOID:0080745,TARS2
+Pontocerebellar hypoplasia type 6,DOID:0060275,RARS2
+Episodic ataxia type 1,DOID:0050989,KCNA3
+Common variable immunodeficiency 10,DOID:0081152,NFKB2
+STING-associated vasculopathy with onset in infancy,DOID:0111457,CGAS
+Pontocerebellar hypoplasia type 1F,DOID:0112331,EXOSC1
+Parkinson's disease 21,DOID:0111251,DNAJC6
+Limbic encephalitis,DOID:0080741,LGI1
+Neuromyelitis optica,DOID:8869,LGI1
+Lambert-Eaton myasthenic syndrome,DOID:0050214,LGI1
+Ulcerative colitis,DOID:8577,CARD9
+"Autoimmune interstitial lung, joint, and kidney disease",DOID:0081242,SURF4
+Pontocerebellar hypoplasia type 7,DOID:0060276,TOE1
+Pontocerebellar hypoplasia type 1D,DOID:0112323,EXOSC2
+Ulcerative colitis,DOID:8577,TLR4
+Ulcerative colitis,DOID:8577,TNFSF15
+Lambert-Eaton myasthenic syndrome,DOID:0050214,MUSK
+Parkinson's disease 6,DOID:0060369,PINK1
+Episodic ataxia type 8,DOID:0050996,UBR4
+Ulcerative colitis,DOID:8577,FOXP3
+Limbic encephalitis,DOID:0080741,GAD2
+Psoriasis 4,DOID:0111280,CDSN
+Neuromyelitis optica,DOID:8869,MOG
+Limbic encephalitis,DOID:0080741,MOG
+Polymyositis,DOID:0080745,EXOSC10
+Antisynthetase syndrome,DOID:0080744,EXOSC10
+Limbic encephalitis,DOID:0080741,DPP6
+Lambert-Eaton myasthenic syndrome,DOID:0050214,AGRN
+Pontocerebellar hypoplasia type 1D,DOID:0112323,EXOSC9
+Neuromyelitis optica,DOID:8869,IFNB1
+STING-associated vasculopathy with onset in infancy,DOID:0111457,IFNB1
+Ulcerative colitis,DOID:8577,IL33
+Ulcerative colitis,DOID:8577,JAK2
+Chronic traumatic encephalopathy,DOID:0081291,YWHAQ
+Episodic ataxia type 1,DOID:0050989,KCNA1
+Limbic encephalitis,DOID:0080741,KCNA1
+Episodic ataxia type 2,DOID:0050990,KCNA1
+Pontocerebellar hypoplasia type 1D,DOID:0112323,EXOSC8
+Multisystem proteinopathy,DOID:070355,SQSTM1
+CINCA Syndrome,DOID:0090029,NLRP12
+Ulcerative colitis,DOID:8577,ATG16L1
+Parkinson's disease 15,DOID:0060372,C19orf12
+Type 1 diabetes mellitus 17,DOID:0110754,VWA2
+Limbic encephalitis,DOID:0080741,DPP10
+Pontocerebellar hypoplasia type 11,DOID:0112324,TBC1D23
+Multisystem proteinopathy,DOID:070355,MATR3
+Parkinson's disease 22,DOID:0080504,CHCHD2
+Ulcerative colitis,DOID:8577,CXCL1
+Spastic ataxia 1,DOID:0050772,VAMP1
+Pustular psoriasis 14,DOID:0080474,AP1S3
+Psoriasis 15,DOID:0111281,AP1S3
+Ulcerative colitis,DOID:8577,GAPDH
+Neuromyelitis optica,DOID:8869,MBP
+Pontocerebellar hypoplasia type 8,DOID:0060277,CHMP1A
+Reactive arthritis,DOID:6196,MRAP
+Antisynthetase syndrome,DOID:0080744,MORC3
+Polymyositis,DOID:0080745,MORC3
+CINCA Syndrome,DOID:0090029,NLRC4
+Ulcerative colitis,DOID:8577,IL6
+Temporal arteritis,DOID:13375,IL6
+Behcet's disease,DOID:13241,IL6
+adult-onset Still's disease,DOID:14256,IL6
+Neuromyelitis optica,DOID:8869,IL6
+CINCA Syndrome,DOID:0090029,IL1R1
+Ulcerative colitis,DOID:8577,CD8A
+Polymyositis,DOID:0080745,CD8A
+Juvenile rheumatoid arthritis,DOID:676,CD8A
+Polymyositis,DOID:0080745,DYSF
+Parkinson's disease 6,DOID:0060369,GIGYF2
+Antisynthetase syndrome,DOID:0080744,TARS1
+Polymyositis,DOID:0080745,TARS1
+Ulcerative colitis,DOID:8577,TNF
+Behcet's disease,DOID:13241,TNF
+Reactive arthritis,DOID:6196,TNF
+Reactive arthritis,DOID:6196,HLA-B
+Multisystem proteinopathy,DOID:070355,TIA1
+Pontocerebellar hypoplasia type 2E,DOID:0060271,VPS53
+Polymyositis,DOID:0080745,CKMT2
+Antisynthetase syndrome,DOID:0080744,CKMT2
+Ulcerative colitis,DOID:8577,PTPRC
+Granulomatosis with polyangiitis,DOID:12132,IL5RA
+Ulcerative colitis,DOID:8577,IL10
+Behcet's disease,DOID:13241,IL10
+Juvenile rheumatoid arthritis,DOID:676,IL10
+Antisynthetase syndrome,DOID:0080744,HARS1
+Polymyositis,DOID:0080745,HARS1
+Ulcerative colitis,DOID:8577,IRGM
+Limbic encephalitis,DOID:0080741,PNMA2
+Lambert-Eaton myasthenic syndrome,DOID:0050214,PNMA2
+Ulcerative colitis,DOID:8577,TYK2
+Ulcerative colitis,DOID:8577,JAK3
+CINCA Syndrome,DOID:0090029,CASP1
+Ulcerative colitis,DOID:8577,CASP1
+CINCA Syndrome,DOID:0090029,GSDMD
+Episodic ataxia type 1,DOID:0050989,KCNC3
+adult-onset Still's disease,DOID:14256,IL18BP
+Pontocerebellar hypoplasia type 10,DOID:0060279,CLP1
+Limbic encephalitis,DOID:0080741,ZIC4
+Episodic ataxia type 5,DOID:0050993,CACNB4
+Ulcerative colitis,DOID:8577,IL22
+Ulcerative colitis,DOID:8577,AKT1
+CINCA Syndrome,DOID:0090029,PSTPIP1
+Ulcerative colitis,DOID:8577,ITGAX
+CINCA Syndrome,DOID:0090029,NLRP1
+Vogt-Koyanagi-Harada disease,DOID:12297,RBP3
+Behcet's disease,DOID:13241,RBP3
+Pontocerebellar hypoplasia type 12,DOID:0112327,COASY
+STING-associated vasculopathy with onset in infancy,DOID:0111457,IRF3
+Polymyositis,DOID:0080745,SNRNP70
+Antisynthetase syndrome,DOID:0080744,SNRNP70
+Ulcerative colitis,DOID:8577,FFAR2
+Primary biliary cholangitis 1,DOID:0070358,SLC38A3
+Behcet's disease,DOID:13241,TNFAIP3
+Pontocerebellar hypoplasia type 11,DOID:0112324,TBC1D2
+Chronic traumatic encephalopathy,DOID:0081291,NEFL
+Neuromyelitis optica,DOID:8869,NEFL
+Multisystem proteinopathy,DOID:070355,HNRNPDL
+STING-associated vasculopathy with onset in infancy,DOID:0111457,TREX1
+Episodic ataxia type 1,DOID:0050989,KCNA2
+Episodic ataxia type 2,DOID:0050990,CACNA1A
+Episodic ataxia type 1,DOID:0050989,CACNA1A
+STING-associated vasculopathy with onset in infancy,DOID:0111457,SAMHD1
+Ulcerative colitis,DOID:8577,MUC2
+Ulcerative colitis,DOID:8577,ACTB
+Antisynthetase syndrome,DOID:0080744,HARS2
+Polymyositis,DOID:0080745,HARS2
+Ulcerative colitis,DOID:8577,CTNNB1
+Ulcerative colitis,DOID:8577,TLR5
+Ulcerative colitis,DOID:8577,ITGAM
+Antisynthetase syndrome,DOID:0080744,IFIH1
+Polymyositis,DOID:0080745,IFIH1
+Ulcerative colitis,DOID:8577,IL17A
+Behcet's disease,DOID:13241,IL17A
+Juvenile rheumatoid arthritis,DOID:676,IL17A
+Reactive arthritis,DOID:6196,IL17A
+Pustular psoriasis 14,DOID:0080474,CARD14
+Psoriasis 4,DOID:0111280,CARD14
+Ulcerative colitis,DOID:8577,MYD88
+"Autoimmune interstitial lung, joint, and kidney disease",DOID:0081242,STING1
+Pontocerebellar hypoplasia type 9,DOID:0060278,AMPD2
+Ulcerative colitis,DOID:8577,JAK1
+Parkinson's disease 6,DOID:0060369,SNCA
+Chronic traumatic encephalopathy,DOID:0081291,SNCA
+Limbic encephalitis,DOID:0080741,PCAT2

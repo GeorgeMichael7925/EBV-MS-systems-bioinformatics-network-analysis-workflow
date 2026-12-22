@@ -1,0 +1,21 @@
+Measure,Value
+UniProt accessions in the virus data,3911
+Accessions with an HGNC symbol in BioMart,3831
+Accessions mapped to two or more HGNC genes,40
+Decided by: Only candidate with a valid HGNC symbol,5
+Decided by: Gene HGNC links to the accession,14
+Decided by: Reviewed (Swiss-Prot) cross-reference,0
+Decided by: Ensembl gene ID matches HGNC,0
+Decided by: Not a readthrough locus,0
+Decided by: Symbol and Ensembl gene ID present,0
+"Decided by: Tie, identical protein: HGNC links the accession to every tied gene (first alphabetically)",13
+"Decided by: Tie, unresolved: no HGNC evidence (kept only through a single HGNC accession link)",8
+Decided by: Selected row without a symbol (UniProt entry name used),0
+Identical-protein ties with another tied gene in a disease gene set,2
+Accessions whose gene differs from the completeness-first order,8
+Accessions whose gene differs from the earlier alphabetical rule,14
+Virus-host records with these accessions,"106 of 14,122 (0.8%)"
+Accessions in EBV records,11
+Accessions in human CMV records,12
+Accessions with a candidate gene in an MS subtype gene set,0
+Accessions whose gene is in Table 5,0

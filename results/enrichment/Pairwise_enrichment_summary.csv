@@ -1,0 +1,8 @@
+Disease,MS_subtype,Subtype,Shared_genes,GO,KEGG,Reactome,Status
+Autoimmune thyroiditis,relapsing-remitting multiple sclerosis,RRMS,10,967,63,34,ok
+Autoimmune thyroiditis,Secondary progressive multiple sclerosis,SPMS,3,376,19,27,ok
+Sjogren's syndrome,relapsing-remitting multiple sclerosis,RRMS,6,800,63,17,ok
+Sjogren's syndrome,Secondary progressive multiple sclerosis,SPMS,3,376,19,27,ok
+Neuromyelitis optica,relapsing-remitting multiple sclerosis,RRMS,6,278,22,17,ok
+Neuromyelitis optica,Secondary progressive multiple sclerosis,SPMS,4,105,0,14,ok
+Neuromyelitis optica,Primary progressive multiple sclerosis,PPMS,4,105,0,14,ok

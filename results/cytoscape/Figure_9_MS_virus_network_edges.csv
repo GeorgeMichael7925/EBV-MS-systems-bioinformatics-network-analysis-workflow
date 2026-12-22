@@ -1,0 +1,12 @@
+from,to,weight,genes
+relapsing-remitting multiple sclerosis,Epstein-Barr virus (strain AG876),2,NEFL; S1PR3
+relapsing-remitting multiple sclerosis,Epstein-Barr virus (strain B95-8),2,NEFL; S1PR3
+relapsing-remitting multiple sclerosis,Epstein-Barr virus (strain GD1),2,HLA-DRB1; S1PR3
+Primary progressive multiple sclerosis,Epstein-Barr virus (strain AG876),1,NEFL
+Primary progressive multiple sclerosis,Epstein-Barr virus (strain B95-8),1,NEFL
+Primary progressive multiple sclerosis,Saimiriine herpesvirus 2 (strain 488),1,CD4
+Secondary progressive multiple sclerosis,Epstein-Barr virus (strain AG876),1,NEFL
+Secondary progressive multiple sclerosis,Epstein-Barr virus (strain B95-8),1,NEFL
+Secondary progressive multiple sclerosis,Human cytomegalovirus (strain Merlin),1,SMS
+Secondary progressive multiple sclerosis,Saimiriine herpesvirus 2 (strain 488),1,CD4
+relapsing-remitting multiple sclerosis,Saimiriine herpesvirus 2 (strain 488),1,CD4

@@ -1,0 +1,12 @@
+Measure,Value
+Virus-host interaction records,14122
+Viral entities in the records,51
+Records resolved through the HGNC reference,51
+Records removed (no single HGNC gene),97
+Removed records without any symbol,1
+Records of accessions mapped to several genes without HGNC evidence,20
+Records whose HGNChelper symbol conflicts with the HGNC accession link,1
+Viral entities with at least one host gene,50
+Unique human host genes,3693
+Unique virus-gene pairs,6694
+Virus-gene pairs removed / added by the SMS correction,0 / 0

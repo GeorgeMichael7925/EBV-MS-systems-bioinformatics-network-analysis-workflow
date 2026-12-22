@@ -1,0 +1,22 @@
+Run date: 2026-12-22 12:05:46.677186
+KEGG online metadata queried after enrichment:
+pathway	KEGG pathway maps
+path	588 entries
+	Last update 2026/12/18
+	Kanehisa Laboratories
+
+linked db	module
+	ko
+	<org>
+	genome
+	compound
+	glycan
+	reaction
+	rclass
+	rmodule
+	enzyme
+	network
+	ntmap
+	disease
+	drug
+	pubmed
