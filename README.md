@@ -166,8 +166,6 @@ If you use this code or data, please cite the article and this repository:
 > Bioinformatics Investigation of the EBV–MS Axis: Integrative Network Analysis of
 > Epstein–Barr Virus and Multiple Sclerosis Subtypes.
 
-See `CITATION.cff` for machine-readable metadata.
-
 ## Contact
 
 George M. Spyrou — georges@cing.ac.cy
