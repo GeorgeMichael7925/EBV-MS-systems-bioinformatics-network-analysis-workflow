@@ -1,6 +1,6 @@
 # EBV–MS systems bioinformatics: network analysis workflow
 
-Analyses, figures and tables for the article **_"Systems Bioinformatics Investigation of
+This repository contains the analyses, figures and tables for the article **_"Systems Bioinformatics Investigation of
 the EBV–MS Axis: Integrative Network Analysis of Epstein–Barr Virus and Multiple
 Sclerosis Subtypes"_**.
 
